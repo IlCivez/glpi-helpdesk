@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="it" data-glpi-theme="auror" data-glpi-theme-dark="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Chiamata - Account bloccato dopo troppi tentativi · Demo helpdesk GLPI</title>
+<link rel="stylesheet" href="risorse/lib_base.min.css">
+<link rel="stylesheet" href="risorse/lib_leaflet.min.css">
+<link rel="stylesheet" href="risorse/lib_flatpickr.min.css">
+<link rel="stylesheet" href="risorse/lib_flatpickr_themes_dark.min.css">
+<link rel="stylesheet" href="risorse/lib_photoswipe.min.css">
+<link rel="stylesheet" href="risorse/css_compiled_css_standalone_dashboard.min.css">
+<link rel="stylesheet" href="risorse/lib_gridstack.min.css">
+<link rel="stylesheet" href="risorse/lib_tabler.min.css">
+<link rel="stylesheet" href="risorse/css_compiled_css_glpi.min.css">
+<link rel="stylesheet" href="risorse/css_compiled_css_core_palettes.min.css">
+<link rel="stylesheet" href="risorse/css_tinymce_empty_skin_skin.min.css">
+<style> </style>
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class=" vertical-layout  central">
+<p class="demo-barra"><span><strong>Demo in sola lettura.</strong> Azienda e richieste inventate, situazione all'11 dicembre 2026.</span> <a href="https://github.com/IlCivez/glpi-helpdesk">Come è configurato</a></p>
+
+   <div class="skip-links">
+      <a class="visually-hidden-focusable skip-link" href="#page">Vai al contenuto principale</a>
+   </div>
+   <div class="page">
+            <aside class="navbar navbar-vertical navbar-expand-lg sticky-lg-top sidebar" data-testid="sidebar" aria-label="Barra laterale">
+         <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-label="Attiva/disattiva la navigazione" id="apri-menu" aria-expanded="false">
+               <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+            <a href="index.html" accesskey="1" title="Pagina principale" class="navbar-brand">
+               <span class="glpi-logo"></span>
+               <span class="visually-hidden">Pagina principale</span>
+            </a>
+                           <span class="d-none d-lg-inline-block">
+               </span>
+                                          <div class="d-lg-none">
+<div class="btn-group">
+         </div>
+               </div>
+                           <nav class="collapse navbar-collapse" id="navbar-menu" aria-label="Navigazione principale" tabindex="-1">
+                   <span class="d-inline-block d-lg-none ms-2">
+                   </span>
+<ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="index.html"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i><span class="menu-label">Chiamate aperte</span></a></li><li class="nav-item active"><a class="nav-link active" href="tutte.html" aria-current="page"><i class="ti ti-list me-1" aria-hidden="true"></i><span class="menu-label">Tutte le chiamate</span></a></li><li class="nav-item"><a class="nav-link" href="cruscotto.html"><i class="ti ti-dashboard me-1" aria-hidden="true"></i><span class="menu-label">Cruscotto</span></a></li><li class="nav-item"><a class="nav-link" href="statistiche.html"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i><span class="menu-label">Statistiche</span></a></li><li class="nav-item"><a class="nav-link" href="regole.html"><i class="ti ti-book me-1" aria-hidden="true"></i><span class="menu-label">Regole</span></a></li><li class="nav-item"><a class="nav-link" href="tempi.html"><i class="ti ti-clock me-1" aria-hidden="true"></i><span class="menu-label">Tempi di risposta</span></a></li><li class="nav-item"><a class="nav-link" href="categorie.html"><i class="ti ti-tags me-1" aria-hidden="true"></i><span class="menu-label">Categorie</span></a></li><li class="nav-item"><a class="nav-link" href="guida-1.html"><i class="ti ti-lifebuoy me-1" aria-hidden="true"></i><span class="menu-label">Guide</span></a></li></ul>
+                                                      <p class="text-start">
+                  </p>
+               </nav>
+                     </div>
+      </aside>
+      <header class="navbar d-print-none sticky-lg-top shadow-sm navbar-light navbar-expand-md" data-testid="main-header" role="banner">
+                  <div class="header-container container-fluid flex-xl-nowrap pe-xl-0 ">
+<nav aria-label="Percorso di navigazione">
+   <ol class="breadcrumb breadcrumb-alternate pe-1 pe-sm-3">
+      <li class="breadcrumb-item text-truncate">
+      <a href="index.html" class="d-inline-flex align-items-center gap-1">
+            <i class="ti ti-home-2" aria-hidden="true"></i>
+            Pagina principale
+         </a>
+      </li>
+            <li class="breadcrumb-item text-truncate">
+      <a href="tutte.html" class="d-inline-flex align-items-center gap-1">
+                            <i class="ti ti-headset" aria-hidden="true"></i>
+                        Assistenza
+         </a>
+      </li>
+                                       <li class="breadcrumb-item text-truncate">
+            <a href="tutte.html" class="d-inline-flex align-items-center gap-1" aria-current="page">
+                                  <i class="ti ti-alert-circle" aria-hidden="true"></i>
+                              Chiamate
+            </a>
+         </li>
+         </ol>
+</nav>
+                <div class="ms-lg-auto d-none d-lg-block flex-grow-1 flex-lg-grow-0">
+                </div>
+            <div class="ms-md-4 d-none d-lg-block">
+<div class="btn-group">
+         </div>
+            </div>
+         </div>
+      </header>
+      <div class="page-wrapper mb-0">
+         <div class="page-body container-fluid ">
+            <main role="main" id="page" class="legacy" tabindex="-1">
+<div class="d-flex flex-column"><div class="row">
+<div class="col"><div id="navigationheader" class="navigationheader justify-content-sm-between "><div class="pagination-left"><a href="chiamata-20.html" class="btn btn-sm btn-icon btn-ghost-secondary me-2 " data-bs-toggle="tooltip" data-bs-placement="bottom" aria-label="Primo">
+                 <i class="fs-2 ti ti-chevrons-left" aria-hidden="true"></i>
+              </a><a href="chiamata-10.html" id="previouspage" class="btn btn-sm btn-icon btn-ghost-secondary me-2 " data-bs-toggle="tooltip" data-bs-placement="bottom" aria-label="Precedente">
+                 <i class="fs-2 ti ti-chevron-left" aria-hidden="true"></i>
+              </a><a class="btn btn-sm btn-icon btn-ghost-secondary me-2 demo-off" data-bs-placement="bottom" aria-label="Lista" aria-disabled="true" tabindex="-1">
+                  <i class="ti ti-list-search fs-2" aria-hidden="true"></i>
+               </a></div><h1 class="navigationheader-title strong fs-3 d-flex align-items-center order-2"><span class="me-1"><span><i class="itilstatus ti ti-circle solved me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Risolto"></i><span class="visually-hidden">Risolto</span></span></span>Account bloccato dopo troppi tentativi (11)</h1><div class="pagination-right"><span class="py-1 px-3 ">11/20</span><a href="chiamata-9.html" id="nextpage" class="btn btn-sm btn-icon btn-ghost-secondary ms-2 " data-bs-toggle="tooltip" data-bs-placement="bottom" aria-label="Successivo"><i class="fs-2 ti ti-chevron-right" aria-hidden="true"></i>
+                </a><a href="chiamata-1.html" class="btn btn-sm btn-icon btn-ghost-secondary ms-2 " data-bs-toggle="tooltip" data-bs-placement="bottom" aria-label="Ultimo"><i class="fs-2 ti ti-chevrons-right" aria-hidden="true"></i></a></div></div><div class="row"><div class="col"><div class="d-flex card-tabs flex-column flex-md-row vertical"><ul class="nav nav-tabs flex-row flex-md-column d-none d-md-block" id="tabspanel" style="min-width: 200px" role="tablist">
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 active" data-bs-toggle="tab" href="chiamata-11.html" data-bs-target="#tab-Ticket_main-1406663332" aria-label="Chiamata (1)" aria-selected="true" role="tab"><span class="d-flex align-items-center"><i class="ti ti-alert-circle me-2" aria-hidden="true"></i>Chiamata <span class="badge glpi-badge" data-testid="tab-count-badge">1</span></span></a>
+                        </li>
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-bs-target="#tab-Ticket_4-829941927" aria-label="Statistiche" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-chart-pie me-2" aria-hidden="true"></i>Statistiche</span></a>
+                        </li>
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-bs-target="#tab-TicketValidation_1-1935187198" aria-label="Convalide" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-thumb-up me-2" aria-hidden="true"></i>Convalide</span></a>
+                        </li>
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-bs-target="#tab-KnowbaseItem_Item_1-569030869" aria-label="Base di conoscenza" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-lifebuoy me-2" aria-hidden="true"></i>Base di conoscenza</span></a>
+                        </li>
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-bs-target="#tab-Item_Ticket_1-1129148311" aria-label="Elementi" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-package me-2" aria-hidden="true"></i>Elementi</span></a>
+                        </li>
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-bs-target="#tab-TicketCost_1-211578433" aria-label="Costi" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-wallet me-2" aria-hidden="true"></i>Costi</span></a>
+                        </li>
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-bs-target="#tab-Itil_Project_1-1456518944" aria-label="Progetti" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-layout-kanban me-2" aria-hidden="true"></i>Progetti</span></a>
+                        </li>
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-bs-target="#tab-ProjectTask_Ticket_1-2030360733" aria-label="Attività per il progetto" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-list-check me-2" aria-hidden="true"></i>Attività per il progetto</span></a>
+                        </li>
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-bs-target="#tab-Problem_Ticket_1-2031688652" aria-label="Problemi" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-alert-triangle me-2" aria-hidden="true"></i>Problemi</span></a>
+                        </li>
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-bs-target="#tab-Change_Ticket_1-633505560" aria-label="Cambiamenti" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-clipboard-check me-2" aria-hidden="true"></i>Cambiamenti</span></a>
+                        </li>
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-bs-target="#tab-Ticket_Contract_1-994340985" aria-label="Contratti" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-writing-sign me-2" aria-hidden="true"></i>Contratti</span></a>
+                        </li>
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-bs-target="#tab-Log_1-1499315977" aria-label="Storico (9)" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-history me-2" aria-hidden="true"></i>Storico <span class="badge glpi-badge" data-testid="tab-count-badge">9</span></span></a>
+                        </li>
+                                            <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-show-all-tabs="true" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-layout-list me-2" aria-hidden="true"></i>Tutti</span></a>
+                        </li></ul><select class="form-select border-2 rounded-0 rounded-top d-md-none mb-2" id="tabspanel-select" aria-label="Select a tab" disabled=""><option value="0" selected="">Chiamata (1)</option><option value="1">Statistiche</option><option value="2">Convalide</option><option value="3">Base di conoscenza</option><option value="4">Elementi</option><option value="5">Costi</option><option value="6">Progetti</option><option value="7">Attività per il progetto</option><option value="8">Problemi</option><option value="9">Cambiamenti</option><option value="10">Contratti</option><option value="11">Storico (9)</option><option value="12">Tutti</option></select><div class="tab-content p-2 flex-grow-1 card border-start-0" style="min-height: 150px"><div data-glpi-tab-content="" class="tab-pane fade show active" role="tabpanel" id="tab-Ticket_main-1406663332">
+<div id="itil-object-container" class="mt-n1  ">
+    <div class="row d-flex flex-column itil-object">
+                        <div class="itil-left-side col-12 col-lg-8 order-last order-lg-first pt-2 pe-2 pe-lg-4 d-flex flex-column-reverse border-top border-4 " tabindex="-1" id="itil-timeline" data-testid="itil-timeline">
+<div class="itil-timeline d-flex flex-column align-items-start mb-auto ">
+<div class="timeline-item mb-3 ITILContent" data-itemtype="Ticket" data-items-id="11" data-testid="timeline-ITILContent">
+   <div class="row">
+      <div class="col-auto d-flex flex-column ">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+          </div>
+      <div class="col-12 col-sm">
+         <div class="mt-2 timeline-content left card">
+            <div class="card-body px-1 px-xxl-3">
+               <div class="d-flex timeline-header">
+                  <div class="d-flex creator">
+<span class="badge user-select-auto text-wrap d-none d-md-flex align-items-center flex-wrap">
+         Creato:       <span class="d-inline-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="bottom">
+         <i class="ti ti-clock me-1" aria-hidden="true"></i>
+         <a class="demo-off" aria-disabled="true" tabindex="-1">
+                           11 giorni fa
+                     </a>
+      </span>
+    da
+<span id="user_1018744891" class="d-inline-flex align-items-center" data-hasqtip="0">
+    <i class="ti ti-user me-1" aria-hidden="true"></i>
+            glpi
+    </span>
+                                                                    <div id="contentuser_1018744891" class="tooltip-invisible">
+<div class="p-0 user-info-card">
+   <div class="row">
+      <div class="col-auto pt-1">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+               </div>
+      <div class="col ms-2">
+         <h4 class="card-title mb-1">
+                           <a class="demo-off" aria-disabled="true" tabindex="-1">glpi</a>
+                     </h4>
+         <div class="text-muted d-grid gap-y-1" style="grid-template-columns: auto 1fr; column-gap: 0.25rem; align-items: center;">
+                            <i class="ti ti-id-badge" aria-hidden="true"></i>
+                <span>glpi</span>
+                                                                                                                     </div>
+      </div>
+         </div>
+</div>
+</div>
+         </span>
+   <span class="badge user-select-auto text-wrap ms-1 d-none d-md-flex align-items-center flex-wrap">
+      Ultimo aggiornamento:          <span class="d-inline-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="bottom">
+            <i class="ti ti-clock me-1" aria-hidden="true"></i>
+                           11 giorni fa
+                     </span>
+       per
+<span id="user_426527743" class="d-inline-flex align-items-center" data-hasqtip="1">
+    <i class="ti ti-user me-1" aria-hidden="true"></i>
+            glpi
+    </span>
+                                                                    <div id="contentuser_426527743" class="tooltip-invisible">
+<div class="p-0 user-info-card">
+   <div class="row">
+      <div class="col-auto pt-1">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+               </div>
+      <div class="col ms-2">
+         <h4 class="card-title mb-1">
+                           <a class="demo-off" aria-disabled="true" tabindex="-1">glpi</a>
+                     </h4>
+         <div class="text-muted d-grid gap-y-1" style="grid-template-columns: auto 1fr; column-gap: 0.25rem; align-items: center;">
+                            <i class="ti ti-id-badge" aria-hidden="true"></i>
+                <span>glpi</span>
+                                                                                                                     </div>
+      </div>
+         </div>
+</div>
+</div>
+   </span>
+                  </div>
+                                      <div class="dropdown ms-auto timeline-item-buttons">
+                        <button class="btn btn-sm btn-ghost-secondary timeline-more-actions demo-off" type="button" id="more-actions-1015073990" aria-expanded="false" aria-label="Più azioni" aria-disabled="true" tabindex="-1">
+                            <i class="fas ti ti-dots-vertical" aria-hidden="true"></i>
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="more-actions-1015073990">
+                            <li><a class="dropdown-item edit-timeline-item demo-off" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-edit" aria-hidden="true"></i>
+                            <span>Modifica</span>
+                            </a></li>
+                        </ul>
+                    </div>
+                  <button class="btn btn-sm btn-ghost-secondary close-edit-content d-none ms-auto demo-off" aria-label="Chiudi" aria-disabled="true" tabindex="-1">
+                     <i class="ti ti-x" aria-hidden="true"></i>
+                  </button>
+               </div>
+               <div class="read-only-content">
+                                       <div class="card-title card-header mx-n3 mt-n3">
+                        Account bloccato dopo troppi tentativi
+                     </div>
+                                                         <div class="rich_text_container" data-testid="content">
+                        <p>Non entro nell'ERP.</p>
+                     </div>
+                                 </div>
+               <div class="edit-content collapse">
+                  <div class="ajax-content"></div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+                <div id="Log_1150" class="timeline-item mb-3  Log  text-muted d-none " data-itemtype="Log" data-items-id="1150" data-testid="timeline-Log">
+         <div class="row">
+            <div class="col-auto todo-list-state ms-auto order-sm-last">
+                           </div>
+                <div class="col-auto d-flex flex-column user-part order-first">
+                                                                                    <span id="timeline-avatar1814300426" data-hasqtip="2">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+                  </span>
+                                                    <div id="contenttimeline-avatar1814300426" class="tooltip-invisible">
+<div class="p-0 user-info-card">
+   <div class="row">
+      <div class="col-auto pt-1">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+               </div>
+      <div class="col ms-2">
+         <h4 class="card-title mb-1">
+                           <a class="demo-off" aria-disabled="true" tabindex="-1">glpi</a>
+                     </h4>
+         <div class="text-muted d-grid gap-y-1" style="grid-template-columns: auto 1fr; column-gap: 0.25rem; align-items: center;">
+                            <i class="ti ti-id-badge" aria-hidden="true"></i>
+                <span>glpi</span>
+                                                                                                                     </div>
+      </div>
+         </div>
+</div>
+</div>                                                            </div>
+                <div class="col-12 col-sm d-flex flex-column content-part">
+                    <div class="mt-2 timeline-content  flex-grow-1 t-left card">
+                        <div class="card-body px-1 px-xxl-3">
+<div class="d-flex timeline-header">
+   <div class="d-flex creator">
+<span class="badge user-select-auto text-wrap d-none d-md-flex align-items-center flex-wrap">
+         Creato:       <span class="d-inline-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="bottom">
+         <i class="ti ti-clock me-1" aria-hidden="true"></i>
+         <a class="demo-off" aria-disabled="true" tabindex="-1">
+                           11 giorni fa
+                     </a>
+      </span>
+    da
+<span id="user_1495521589" class="d-inline-flex align-items-center" data-hasqtip="3">
+    <i class="ti ti-user me-1" aria-hidden="true"></i>
+            glpi
+    </span>
+        <div id="contentuser_1495521589" class="tooltip-invisible">
+<div class="p-0 user-info-card">
+   <div class="row">
+      <div class="col-auto pt-1">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+               </div>
+      <div class="col ms-2">
+         <h4 class="card-title mb-1">
+                           <a class="demo-off" aria-disabled="true" tabindex="-1">glpi</a>
+                     </h4>
+         <div class="text-muted d-grid gap-y-1" style="grid-template-columns: auto 1fr; column-gap: 0.25rem; align-items: center;">
+                            <i class="ti ti-id-badge" aria-hidden="true"></i>
+                <span>glpi</span>
+                                                                                                                     </div>
+      </div>
+         </div>
+</div>
+</div>
+         </span>
+   </div>
+   <div class="d-flex ms-auto timeline-item-buttons">
+         </div>
+   <button class="btn btn-sm btn-ghost-secondary close-edit-content d-none ms-auto demo-off" aria-label="Chiudi" aria-disabled="true" tabindex="-1">
+      <i class="ti ti-x" aria-hidden="true"></i>
+   </button>
+</div>
+                                                            <div class="read-only-content">
+                                                                            <i class="ti ti-history me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Voce di registro"></i><span class="visually-hidden">Voce di registro</span>Utente: Aggiunto un collegamento con un elemento: Galli Mauro (10) (Richiedente)
+                                                                    </div>
+                                                        <div class="edit-content collapse">
+                                <div class="ajax-content"></div>
+                            </div>
+                        </div>
+                    </div>
+                                    </div>
+            </div>
+        </div>
+                <div id="Log_1151" class="timeline-item mb-3  Log  text-muted d-none " data-itemtype="Log" data-items-id="1151" data-testid="timeline-Log">
+         <div class="row">
+            <div class="col-auto todo-list-state ms-auto order-sm-last">
+                           </div>
+                <div class="col-auto d-flex flex-column user-part order-first">
+                                                                                    <span id="timeline-avatar1268776284" data-hasqtip="4">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+                  </span>
+                                                    <div id="contenttimeline-avatar1268776284" class="tooltip-invisible">
+<div class="p-0 user-info-card">
+   <div class="row">
+      <div class="col-auto pt-1">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+               </div>
+      <div class="col ms-2">
+         <h4 class="card-title mb-1">
+                           <a class="demo-off" aria-disabled="true" tabindex="-1">glpi</a>
+                     </h4>
+         <div class="text-muted d-grid gap-y-1" style="grid-template-columns: auto 1fr; column-gap: 0.25rem; align-items: center;">
+                            <i class="ti ti-id-badge" aria-hidden="true"></i>
+                <span>glpi</span>
+                                                                                                                     </div>
+      </div>
+         </div>
+</div>
+</div>                                                            </div>
+                <div class="col-12 col-sm d-flex flex-column content-part">
+                    <div class="mt-2 timeline-content  flex-grow-1 t-left card">
+                        <div class="card-body px-1 px-xxl-3">
+<div class="d-flex timeline-header">
+   <div class="d-flex creator">
+<span class="badge user-select-auto text-wrap d-none d-md-flex align-items-center flex-wrap">
+         Creato:       <span class="d-inline-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="bottom">
+         <i class="ti ti-clock me-1" aria-hidden="true"></i>
+         <a class="demo-off" aria-disabled="true" tabindex="-1">
+                           11 giorni fa
+                     </a>
+      </span>
+    da
+<span id="user_371588804" class="d-inline-flex align-items-center" data-hasqtip="5">
+    <i class="ti ti-user me-1" aria-hidden="true"></i>
+            glpi
+    </span>
+        <div id="contentuser_371588804" class="tooltip-invisible">
+<div class="p-0 user-info-card">
+   <div class="row">
+      <div class="col-auto pt-1">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+               </div>
+      <div class="col ms-2">
+         <h4 class="card-title mb-1">
+                           <a class="demo-off" aria-disabled="true" tabindex="-1">glpi</a>
+                     </h4>
+         <div class="text-muted d-grid gap-y-1" style="grid-template-columns: auto 1fr; column-gap: 0.25rem; align-items: center;">
+                            <i class="ti ti-id-badge" aria-hidden="true"></i>
+                <span>glpi</span>
+                                                                                                                     </div>
+      </div>
+         </div>
+</div>
+</div>
+         </span>
+   </div>
+   <div class="d-flex ms-auto timeline-item-buttons">
+         </div>
+   <button class="btn btn-sm btn-ghost-secondary close-edit-content d-none ms-auto demo-off" aria-label="Chiudi" aria-disabled="true" tabindex="-1">
+      <i class="ti ti-x" aria-hidden="true"></i>
+   </button>
+</div>
+                                                            <div class="read-only-content">
+                                                                            <i class="ti ti-history me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Voce di registro"></i><span class="visually-hidden">Voce di registro</span>Gruppo: Aggiunto un collegamento con un elemento: Primo livello (1) (Gruppo tecnico)
+                                                                    </div>
+                                                        <div class="edit-content collapse">
+                                <div class="ajax-content"></div>
+                            </div>
+                        </div>
+                    </div>
+                                    </div>
+            </div>
+        </div>
+                <div id="Log_1152" class="timeline-item mb-3  Log  text-muted d-none " data-itemtype="Log" data-items-id="1152" data-testid="timeline-Log">
+         <div class="row">
+            <div class="col-auto todo-list-state ms-auto order-sm-last">
+                           </div>
+                <div class="col-auto d-flex flex-column user-part order-first">
+                                                                                    <span id="timeline-avatar455079900" data-hasqtip="6">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+                  </span>
+                                                    <div id="contenttimeline-avatar455079900" class="tooltip-invisible">
+<div class="p-0 user-info-card">
+   <div class="row">
+      <div class="col-auto pt-1">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+               </div>
+      <div class="col ms-2">
+         <h4 class="card-title mb-1">
+                           <a class="demo-off" aria-disabled="true" tabindex="-1">glpi</a>
+                     </h4>
+         <div class="text-muted d-grid gap-y-1" style="grid-template-columns: auto 1fr; column-gap: 0.25rem; align-items: center;">
+                            <i class="ti ti-id-badge" aria-hidden="true"></i>
+                <span>glpi</span>
+                                                                                                                     </div>
+      </div>
+         </div>
+</div>
+</div>                                                            </div>
+                <div class="col-12 col-sm d-flex flex-column content-part">
+                    <div class="mt-2 timeline-content  flex-grow-1 t-left card">
+                        <div class="card-body px-1 px-xxl-3">
+<div class="d-flex timeline-header">
+   <div class="d-flex creator">
+<span class="badge user-select-auto text-wrap d-none d-md-flex align-items-center flex-wrap">
+         Creato:       <span class="d-inline-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="bottom">
+         <i class="ti ti-clock me-1" aria-hidden="true"></i>
+         <a class="demo-off" aria-disabled="true" tabindex="-1">
+                           11 giorni fa
+                     </a>
+      </span>
+    da
+<span id="user_1150150521" class="d-inline-flex align-items-center" data-hasqtip="7">
+    <i class="ti ti-user me-1" aria-hidden="true"></i>
+            glpi
+    </span>
+        <div id="contentuser_1150150521" class="tooltip-invisible">
+<div class="p-0 user-info-card">
+   <div class="row">
+      <div class="col-auto pt-1">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+               </div>
+      <div class="col ms-2">
+         <h4 class="card-title mb-1">
+                           <a class="demo-off" aria-disabled="true" tabindex="-1">glpi</a>
+                     </h4>
+         <div class="text-muted d-grid gap-y-1" style="grid-template-columns: auto 1fr; column-gap: 0.25rem; align-items: center;">
+                            <i class="ti ti-id-badge" aria-hidden="true"></i>
+                <span>glpi</span>
+                                                                                                                     </div>
+      </div>
+         </div>
+</div>
+</div>
+         </span>
+   </div>
+   <div class="d-flex ms-auto timeline-item-buttons">
+         </div>
+   <button class="btn btn-sm btn-ghost-secondary close-edit-content d-none ms-auto demo-off" aria-label="Chiudi" aria-disabled="true" tabindex="-1">
+      <i class="ti ti-x" aria-hidden="true"></i>
+   </button>
+</div>
+                                                            <div class="read-only-content">
+                                                                            <i class="ti ti-history me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Voce di registro"></i><span class="visually-hidden">Voce di registro</span>Stato: Modifica <del>Nuova</del> con <ins>In lavorazione (assegnata)</ins>
+                                                                    </div>
+                                                        <div class="edit-content collapse">
+                                <div class="ajax-content"></div>
+                            </div>
+                        </div>
+                    </div>
+                                    </div>
+            </div>
+        </div>
+                <div id="Log_1153" class="timeline-item mb-3  Log  text-muted d-none " data-itemtype="Log" data-items-id="1153" data-testid="timeline-Log">
+         <div class="row">
+            <div class="col-auto todo-list-state ms-auto order-sm-last">
+                           </div>
+                <div class="col-auto d-flex flex-column user-part order-first">
+                                                                                    <span id="timeline-avatar1029901768" data-hasqtip="8">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+                  </span>
+                                                    <div id="contenttimeline-avatar1029901768" class="tooltip-invisible">
+<div class="p-0 user-info-card">
+   <div class="row">
+      <div class="col-auto pt-1">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+               </div>
+      <div class="col ms-2">
+         <h4 class="card-title mb-1">
+                           <a class="demo-off" aria-disabled="true" tabindex="-1">glpi</a>
+                     </h4>
+         <div class="text-muted d-grid gap-y-1" style="grid-template-columns: auto 1fr; column-gap: 0.25rem; align-items: center;">
+                            <i class="ti ti-id-badge" aria-hidden="true"></i>
+                <span>glpi</span>
+                                                                                                                     </div>
+      </div>
+         </div>
+</div>
+</div>                                                            </div>
+                <div class="col-12 col-sm d-flex flex-column content-part">
+                    <div class="mt-2 timeline-content  flex-grow-1 t-left card">
+                        <div class="card-body px-1 px-xxl-3">
+<div class="d-flex timeline-header">
+   <div class="d-flex creator">
+<span class="badge user-select-auto text-wrap d-none d-md-flex align-items-center flex-wrap">
+         Creato:       <span class="d-inline-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="bottom">
+         <i class="ti ti-clock me-1" aria-hidden="true"></i>
+         <a class="demo-off" aria-disabled="true" tabindex="-1">
+                           11 giorni fa
+                     </a>
+      </span>
+    da
+<span id="user_919535821" class="d-inline-flex align-items-center" data-hasqtip="9">
+    <i class="ti ti-user me-1" aria-hidden="true"></i>
+            glpi
+    </span>
+        <div id="contentuser_919535821" class="tooltip-invisible">
+<div class="p-0 user-info-card">
+   <div class="row">
+      <div class="col-auto pt-1">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+               </div>
+      <div class="col ms-2">
+         <h4 class="card-title mb-1">
+                           <a class="demo-off" aria-disabled="true" tabindex="-1">glpi</a>
+                     </h4>
+         <div class="text-muted d-grid gap-y-1" style="grid-template-columns: auto 1fr; column-gap: 0.25rem; align-items: center;">
+                            <i class="ti ti-id-badge" aria-hidden="true"></i>
+                <span>glpi</span>
+                                                                                                                     </div>
+      </div>
+         </div>
+</div>
+</div>
+         </span>
+   </div>
+   <div class="d-flex ms-auto timeline-item-buttons">
+         </div>
+   <button class="btn btn-sm btn-ghost-secondary close-edit-content d-none ms-auto demo-off" aria-label="Chiudi" aria-disabled="true" tabindex="-1">
+      <i class="ti ti-x" aria-hidden="true"></i>
+   </button>
+</div>
+                                                            <div class="read-only-content">
+                                                                            <i class="ti ti-history me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Voce di registro"></i><span class="visually-hidden">Voce di registro</span>Tempi della presa in carico: Modifica <del>0 secondi</del> con <ins>1 ore 0 minuti</ins>
+                                                                    </div>
+                                                        <div class="edit-content collapse">
+                                <div class="ajax-content"></div>
+                            </div>
+                        </div>
+                    </div>
+                                    </div>
+            </div>
+        </div>
+                <div id="Log_1154" class="timeline-item mb-3  Log  text-muted d-none " data-itemtype="Log" data-items-id="1154" data-testid="timeline-Log">
+         <div class="row">
+            <div class="col-auto todo-list-state ms-auto order-sm-last">
+                           </div>
+                <div class="col-auto d-flex flex-column user-part order-first">
+                                                                                    <span id="timeline-avatar1011512755" data-hasqtip="10">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+                  </span>
+                                                    <div id="contenttimeline-avatar1011512755" class="tooltip-invisible">
+<div class="p-0 user-info-card">
+   <div class="row">
+      <div class="col-auto pt-1">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+               </div>
+      <div class="col ms-2">
+         <h4 class="card-title mb-1">
+                           <a class="demo-off" aria-disabled="true" tabindex="-1">glpi</a>
+                     </h4>
+         <div class="text-muted d-grid gap-y-1" style="grid-template-columns: auto 1fr; column-gap: 0.25rem; align-items: center;">
+                            <i class="ti ti-id-badge" aria-hidden="true"></i>
+                <span>glpi</span>
+                                                                                                                     </div>
+      </div>
+         </div>
+</div>
+</div>                                                            </div>
+                <div class="col-12 col-sm d-flex flex-column content-part">
+                    <div class="mt-2 timeline-content  flex-grow-1 t-left card">
+                        <div class="card-body px-1 px-xxl-3">
+<div class="d-flex timeline-header">
+   <div class="d-flex creator">
+<span class="badge user-select-auto text-wrap d-none d-md-flex align-items-center flex-wrap">
+         Creato:       <span class="d-inline-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="bottom">
+         <i class="ti ti-clock me-1" aria-hidden="true"></i>
+         <a class="demo-off" aria-disabled="true" tabindex="-1">
+                           11 giorni fa
+                     </a>
+      </span>
+    da
+<span id="user_1131316091" class="d-inline-flex align-items-center" data-hasqtip="11">
+    <i class="ti ti-user me-1" aria-hidden="true"></i>
+            glpi
+    </span>
+        <div id="contentuser_1131316091" class="tooltip-invisible">
+<div class="p-0 user-info-card">
+   <div class="row">
+      <div class="col-auto pt-1">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+               </div>
+      <div class="col ms-2">
+         <h4 class="card-title mb-1">
+                           <a class="demo-off" aria-disabled="true" tabindex="-1">glpi</a>
+                     </h4>
+         <div class="text-muted d-grid gap-y-1" style="grid-template-columns: auto 1fr; column-gap: 0.25rem; align-items: center;">
+                            <i class="ti ti-id-badge" aria-hidden="true"></i>
+                <span>glpi</span>
+                                                                                                                     </div>
+      </div>
+         </div>
+</div>
+</div>
+         </span>
+   </div>
+   <div class="d-flex ms-auto timeline-item-buttons">
+         </div>
+   <button class="btn btn-sm btn-ghost-secondary close-edit-content d-none ms-auto demo-off" aria-label="Chiudi" aria-disabled="true" tabindex="-1">
+      <i class="ti ti-x" aria-hidden="true"></i>
+   </button>
+</div>
+                                                            <div class="read-only-content">
+                                                                            <i class="ti ti-history me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Voce di registro"></i><span class="visually-hidden">Voce di registro</span>Utente: Aggiunto un collegamento con un elemento: Ferri Lia (7) (Tecnico)
+                                                                    </div>
+                                                        <div class="edit-content collapse">
+                                <div class="ajax-content"></div>
+                            </div>
+                        </div>
+                    </div>
+                                    </div>
+            </div>
+        </div>
+                <div id="ITILSolution_11" class="timeline-item mb-3  ITILSolution   ms-auto" data-itemtype="ITILSolution" data-items-id="11" data-testid="timeline-ITILSolution">
+         <div class="row">
+            <div class="col-auto todo-list-state ">
+                           </div>
+                <div class="col-auto d-flex flex-column user-part ms-auto ms-0 order-sm-last">
+                                                                                    <span id="timeline-avatar960348716" data-hasqtip="12">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+                  </span>
+                                                    <div id="contenttimeline-avatar960348716" class="tooltip-invisible">
+<div class="p-0 user-info-card">
+   <div class="row">
+      <div class="col-auto pt-1">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+               </div>
+      <div class="col ms-2">
+         <h4 class="card-title mb-1">
+                           <a class="demo-off" aria-disabled="true" tabindex="-1">glpi</a>
+                     </h4>
+         <div class="text-muted d-grid gap-y-1" style="grid-template-columns: auto 1fr; column-gap: 0.25rem; align-items: center;">
+                            <i class="ti ti-id-badge" aria-hidden="true"></i>
+                <span>glpi</span>
+                                                                                                                     </div>
+      </div>
+         </div>
+</div>
+</div>                                                            </div>
+                <div class="col-12 col-sm d-flex flex-column content-part">
+                    <div class="mt-2 timeline-content waiting flex-grow-1 t-right card">
+                        <div class="card-body px-1 px-xxl-3">
+<div class="d-flex timeline-header">
+   <div class="d-flex creator">
+<span class="badge user-select-auto text-wrap d-none d-md-flex align-items-center flex-wrap">
+         Creato:       <span class="d-inline-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="bottom">
+         <i class="ti ti-clock me-1" aria-hidden="true"></i>
+         <a class="demo-off" aria-disabled="true" tabindex="-1">
+                           11 giorni fa
+                     </a>
+      </span>
+    da
+<span id="user_1255220582" class="d-inline-flex align-items-center" data-hasqtip="13">
+    <i class="ti ti-user me-1" aria-hidden="true"></i>
+            glpi
+    </span>
+        <div id="contentuser_1255220582" class="tooltip-invisible">
+<div class="p-0 user-info-card">
+   <div class="row">
+      <div class="col-auto pt-1">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+               </div>
+      <div class="col ms-2">
+         <h4 class="card-title mb-1">
+                           <a class="demo-off" aria-disabled="true" tabindex="-1">glpi</a>
+                     </h4>
+         <div class="text-muted d-grid gap-y-1" style="grid-template-columns: auto 1fr; column-gap: 0.25rem; align-items: center;">
+                            <i class="ti ti-id-badge" aria-hidden="true"></i>
+                <span>glpi</span>
+                                                                                                                     </div>
+      </div>
+         </div>
+</div>
+</div>
+         </span>
+   </div>
+   <div class="d-flex ms-auto timeline-item-buttons">
+               <div class="dropdown ms-2">
+            <button class="btn btn-sm btn-ghost-secondary timeline-more-actions demo-off" type="button" id="more-actions-599739933" aria-expanded="false" aria-label="Più azioni" aria-disabled="true" tabindex="-1">
+               <i class="ti ti-dots-vertical" aria-hidden="true"></i>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="more-actions-599739933">
+                                             <li>
+               <a class="dropdown-item edit-timeline-item demo-off" aria-disabled="true" tabindex="-1">
+                  <i class="ti ti-edit" aria-hidden="true"></i>
+                  <span>Modifica</span>
+               </a>
+            </li>
+                           </ul>
+         </div>
+         </div>
+   <button class="btn btn-sm btn-ghost-secondary close-edit-content d-none ms-auto demo-off" aria-label="Chiudi" aria-disabled="true" tabindex="-1">
+      <i class="ti ti-x" aria-hidden="true"></i>
+   </button>
+</div>
+         <div class="read-only-content">
+         <div class="rich_text_container">
+            <p>Account sbloccato dopo verifica dell'identità.</p>
+         </div>
+         <div class="timeline-badges">
+                     </div>
+      </div>
+                                                                                                                            <div class="edit-content collapse">
+                                <div class="ajax-content"></div>
+                            </div>
+                        </div>
+                    </div>
+                                    </div>
+            </div>
+        </div>
+                <div id="Log_1156" class="timeline-item mb-3  Log  text-muted d-none " data-itemtype="Log" data-items-id="1156" data-testid="timeline-Log">
+         <div class="row">
+            <div class="col-auto todo-list-state ms-auto order-sm-last">
+                           </div>
+                <div class="col-auto d-flex flex-column user-part order-first">
+                                                                                    <span id="timeline-avatar1631290667" data-hasqtip="14">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+                  </span>
+                                                    <div id="contenttimeline-avatar1631290667" class="tooltip-invisible">
+<div class="p-0 user-info-card">
+   <div class="row">
+      <div class="col-auto pt-1">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+               </div>
+      <div class="col ms-2">
+         <h4 class="card-title mb-1">
+                           <a class="demo-off" aria-disabled="true" tabindex="-1">glpi</a>
+                     </h4>
+         <div class="text-muted d-grid gap-y-1" style="grid-template-columns: auto 1fr; column-gap: 0.25rem; align-items: center;">
+                            <i class="ti ti-id-badge" aria-hidden="true"></i>
+                <span>glpi</span>
+                                                                                                                     </div>
+      </div>
+         </div>
+</div>
+</div>                                                            </div>
+                <div class="col-12 col-sm d-flex flex-column content-part">
+                    <div class="mt-2 timeline-content  flex-grow-1 t-left card">
+                        <div class="card-body px-1 px-xxl-3">
+<div class="d-flex timeline-header">
+   <div class="d-flex creator">
+<span class="badge user-select-auto text-wrap d-none d-md-flex align-items-center flex-wrap">
+         Creato:       <span class="d-inline-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="bottom">
+         <i class="ti ti-clock me-1" aria-hidden="true"></i>
+         <a class="demo-off" aria-disabled="true" tabindex="-1">
+                           11 giorni fa
+                     </a>
+      </span>
+    da
+<span id="user_897401126" class="d-inline-flex align-items-center" data-hasqtip="15">
+    <i class="ti ti-user me-1" aria-hidden="true"></i>
+            glpi
+    </span>
+        <div id="contentuser_897401126" class="tooltip-invisible">
+<div class="p-0 user-info-card">
+   <div class="row">
+      <div class="col-auto pt-1">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+               </div>
+      <div class="col ms-2">
+         <h4 class="card-title mb-1">
+                           <a class="demo-off" aria-disabled="true" tabindex="-1">glpi</a>
+                     </h4>
+         <div class="text-muted d-grid gap-y-1" style="grid-template-columns: auto 1fr; column-gap: 0.25rem; align-items: center;">
+                            <i class="ti ti-id-badge" aria-hidden="true"></i>
+                <span>glpi</span>
+                                                                                                                     </div>
+      </div>
+         </div>
+</div>
+</div>
+         </span>
+   </div>
+   <div class="d-flex ms-auto timeline-item-buttons">
+         </div>
+   <button class="btn btn-sm btn-ghost-secondary close-edit-content d-none ms-auto demo-off" aria-label="Chiudi" aria-disabled="true" tabindex="-1">
+      <i class="ti ti-x" aria-hidden="true"></i>
+   </button>
+</div>
+                                                            <div class="read-only-content">
+                                                                            <i class="ti ti-history me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Voce di registro"></i><span class="visually-hidden">Voce di registro</span>Stato: Modifica <del>In lavorazione (assegnata)</del> con <ins>Risolto</ins>
+                                                                    </div>
+                                                        <div class="edit-content collapse">
+                                <div class="ajax-content"></div>
+                            </div>
+                        </div>
+                    </div>
+                                    </div>
+            </div>
+        </div>
+                <div id="Log_1157" class="timeline-item mb-3  Log  text-muted d-none " data-itemtype="Log" data-items-id="1157" data-testid="timeline-Log">
+         <div class="row">
+            <div class="col-auto todo-list-state ms-auto order-sm-last">
+                           </div>
+                <div class="col-auto d-flex flex-column user-part order-first">
+                                                                                    <span id="timeline-avatar69378796" data-hasqtip="16">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+                  </span>
+                                                    <div id="contenttimeline-avatar69378796" class="tooltip-invisible">
+<div class="p-0 user-info-card">
+   <div class="row">
+      <div class="col-auto pt-1">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+               </div>
+      <div class="col ms-2">
+         <h4 class="card-title mb-1">
+                           <a class="demo-off" aria-disabled="true" tabindex="-1">glpi</a>
+                     </h4>
+         <div class="text-muted d-grid gap-y-1" style="grid-template-columns: auto 1fr; column-gap: 0.25rem; align-items: center;">
+                            <i class="ti ti-id-badge" aria-hidden="true"></i>
+                <span>glpi</span>
+                                                                                                                     </div>
+      </div>
+         </div>
+</div>
+</div>                                                            </div>
+                <div class="col-12 col-sm d-flex flex-column content-part">
+                    <div class="mt-2 timeline-content  flex-grow-1 t-left card">
+                        <div class="card-body px-1 px-xxl-3">
+<div class="d-flex timeline-header">
+   <div class="d-flex creator">
+<span class="badge user-select-auto text-wrap d-none d-md-flex align-items-center flex-wrap">
+         Creato:       <span class="d-inline-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="bottom">
+         <i class="ti ti-clock me-1" aria-hidden="true"></i>
+         <a class="demo-off" aria-disabled="true" tabindex="-1">
+                           11 giorni fa
+                     </a>
+      </span>
+    da
+<span id="user_2147317111" class="d-inline-flex align-items-center" data-hasqtip="17">
+    <i class="ti ti-user me-1" aria-hidden="true"></i>
+            glpi
+    </span>
+        <div id="contentuser_2147317111" class="tooltip-invisible">
+<div class="p-0 user-info-card">
+   <div class="row">
+      <div class="col-auto pt-1">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+               </div>
+      <div class="col ms-2">
+         <h4 class="card-title mb-1">
+                           <a class="demo-off" aria-disabled="true" tabindex="-1">glpi</a>
+                     </h4>
+         <div class="text-muted d-grid gap-y-1" style="grid-template-columns: auto 1fr; column-gap: 0.25rem; align-items: center;">
+                            <i class="ti ti-id-badge" aria-hidden="true"></i>
+                <span>glpi</span>
+                                                                                                                     </div>
+      </div>
+         </div>
+</div>
+</div>
+         </span>
+   </div>
+   <div class="d-flex ms-auto timeline-item-buttons">
+         </div>
+   <button class="btn btn-sm btn-ghost-secondary close-edit-content d-none ms-auto demo-off" aria-label="Chiudi" aria-disabled="true" tabindex="-1">
+      <i class="ti ti-x" aria-hidden="true"></i>
+   </button>
+</div>
+                                                            <div class="read-only-content">
+                                                                            <i class="ti ti-history me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Voce di registro"></i><span class="visually-hidden">Voce di registro</span>Data di risoluzione: Modifica <del></del> con <ins>30-11-2026 11:15</ins>
+                                                                    </div>
+                                                        <div class="edit-content collapse">
+                                <div class="ajax-content"></div>
+                            </div>
+                        </div>
+                    </div>
+                                    </div>
+            </div>
+        </div>
+    <div class="timeline-item tasks-title d-none">
+        <h3>Attività</h3>
+    </div>
+<div class="timeline-item timeline_stats pb-3">
+   <div class="mb-2 ms-1 text-muted">
+      Durata totale: 0 secondi
+   </div>
+   <div class="d-flex">
+      <span class="task-progress-label mx-2">
+         0%
+      </span>
+      <div class="progress mt-1" style="max-width: 260px">
+         <div class="progress-bar progress-bar-striped timeline-progress" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+   </div>
+</div>
+    <div class="timeline-item validations-title d-none mt-4">
+        <h3>Convalide</h3>
+    </div>
+<div id="new-itilobject-form" class="d-flex">
+                     <div class="timeline-item mb-1 ms-auto  ITILFollowup collapse" id="new-ITILFollowup-block" data-bs-parent="#new-itilobject-form" data-testid="new-ITILFollowup-block">
+         <div class="row">
+            <div class="col-auto todo-list-state"></div>
+            <div class="col-auto d-flex flex-column user-part ms-0 order-sm-last">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+            </div>
+            <div class="col-12 col-sm d-flex flex-column content-part">
+               <div class="timeline-content t-right card mt-2">
+                  <div class="card-body px-1 px-xxl-3">
+                     <div class="clearfix">
+                        <button class="btn btn-sm btn-ghost-secondary float-end mb-1 close-itil-answer demo-off" data-bs-target="#new-ITILFollowup-block" aria-label="Chiudi" aria-disabled="true" tabindex="-1">
+                           <i class="fs-2 ti ti-x" aria-hidden="true"></i>
+                        </button>
+                     </div>
+                     <div>
+                                                                              <div class="new-itil-answer-form" data-subitem-type="ITILFollowup" data-answer-loaded="false"></div>
+                                             </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+                     <div class="timeline-item mb-1 ms-auto  ITILTask collapse" id="new-TicketTask-block" data-bs-parent="#new-itilobject-form" data-testid="new-TicketTask-block">
+         <div class="row">
+            <div class="col-auto todo-list-state"></div>
+            <div class="col-auto d-flex flex-column user-part ms-0 order-sm-last">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+            </div>
+            <div class="col-12 col-sm d-flex flex-column content-part">
+               <div class="timeline-content t-right card mt-2">
+                  <div class="card-body px-1 px-xxl-3">
+                     <div class="clearfix">
+                        <button class="btn btn-sm btn-ghost-secondary float-end mb-1 close-itil-answer demo-off" data-bs-target="#new-TicketTask-block" aria-label="Chiudi" aria-disabled="true" tabindex="-1">
+                           <i class="fs-2 ti ti-x" aria-hidden="true"></i>
+                        </button>
+                     </div>
+                     <div>
+                                                                              <div class="new-itil-answer-form" data-subitem-type="TicketTask" data-answer-loaded="false"></div>
+                                             </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+                     <div class="timeline-item mb-1 ms-auto  ITILSolution collapse" id="new-ITILSolution-block" data-bs-parent="#new-itilobject-form" data-testid="new-ITILSolution-block">
+         <div class="row">
+            <div class="col-auto todo-list-state"></div>
+            <div class="col-auto d-flex flex-column user-part ms-0 order-sm-last">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+            </div>
+            <div class="col-12 col-sm d-flex flex-column content-part">
+               <div class="timeline-content t-right card mt-2">
+                  <div class="card-body px-1 px-xxl-3">
+                     <div class="clearfix">
+                        <button class="btn btn-sm btn-ghost-secondary float-end mb-1 close-itil-answer demo-off" data-bs-target="#new-ITILSolution-block" aria-label="Chiudi" aria-disabled="true" tabindex="-1">
+                           <i class="fs-2 ti ti-x" aria-hidden="true"></i>
+                        </button>
+                     </div>
+                     <div>
+                                                                              <div class="new-itil-answer-form" data-subitem-type="ITILSolution" data-answer-loaded="false"></div>
+                                             </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+                     <div class="timeline-item mb-1 ms-auto  Document_Item collapse" id="new-Document_Item-block" data-bs-parent="#new-itilobject-form" data-testid="new-Document_Item-block">
+         <div class="row">
+            <div class="col-auto todo-list-state"></div>
+            <div class="col-auto d-flex flex-column user-part ms-0 order-sm-last">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+            </div>
+            <div class="col-12 col-sm d-flex flex-column content-part">
+               <div class="timeline-content t-right card mt-2">
+                  <div class="card-body px-1 px-xxl-3">
+                     <div class="clearfix">
+                        <button class="btn btn-sm btn-ghost-secondary float-end mb-1 close-itil-answer demo-off" data-bs-target="#new-Document_Item-block" aria-label="Chiudi" aria-disabled="true" tabindex="-1">
+                           <i class="fs-2 ti ti-x" aria-hidden="true"></i>
+                        </button>
+                     </div>
+                     <div>
+            <div class="document_item">
+            <form name="asset_form" style="width: 100%;" class="d-flex flex-column" enctype="multipart/form-data" data-track-changes="true" data-submit-once="">
+                                    <div class="upload-from-section">
+                        <label id="upload_source_label" class="form-label">Carica da</label>
+                        <div class="d-inline" role="group" aria-labelledby="upload_source_label">
+                                                            <button class="btn btn-sm btn-secondary me-2 demo-off" type="button" name="add_screenshot" aria-disabled="true" tabindex="-1">
+                                    <i class="ti ti-photo" aria-hidden="true"></i>
+                                    <span>Screenshot</span>
+                                </button>
+                                                                                </div>
+                        <div id="screen_capture_preview" class="w-100">
+                            <div class="previews overflow-x-auto my-2 d-flex px-2"></div>
+                            <button type="button" name="stop_recording" class="btn btn-secondary d-none demo-off" aria-disabled="true" tabindex="-1">Ferma la registrazione</button>
+                        </div>
+                        <hr class="my-1">
+                    </div>
+                                                    <div class="row">
+                        <div class="col-12 col-xl-6">
+   <div class="form-field col-12  mb-2" data-testid="form-field-documentcategories_id">
+            <div class="d-flex align-items-center">
+    <label class="col-form-label " for="dropdown_documentcategories_id862900077">
+        Categoria
+            </label>
+      </div>
+      <div class=" field-container">
+               <div class="btn-group btn-group-sm" role="group" style="width: 100%"><select name="documentcategories_id" id="dropdown_documentcategories_id862900077" selected="" class="form-select select2-hidden-accessible" data-select2-id="select2-data-dropdown_documentcategories_id862900077" tabindex="-1" aria-hidden="true" disabled=""></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-5-vwki" style="width: calc(100% - 1.8em - 36px);"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_documentcategories_id862900077-container" aria-controls="select2-dropdown_documentcategories_id862900077-container"><span class="select2-selection__rendered" id="select2-dropdown_documentcategories_id862900077-container" role="textbox" aria-readonly="true" title="⁨⁩"><span class="select2-selection__placeholder"><span></span></span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span> <a id="comment_link_documentcategories_id862900077" class="dropdown_tooltip btn btn-outline-secondary demo-off" target="_top" data-hasqtip="18" aria-disabled="true" tabindex="-1"><span id="tooltip1388913276" class="fas fa-info fa-fw" aria-hidden="true"></span></a><div id="comment_documentcategories_id862900077" class="tooltip-invisible">Visualizza Document headings</div><button type="button" class="btn btn-outline-secondary demo-off" title="Aggiungi un nuovo Document heading" data-bs-target="#add_dropdown_documentcategories_id862900077" aria-disabled="true" tabindex="-1"><i class="ti ti-plus" aria-hidden="true"></i><span class="visually-hidden">Aggiungi un nuovo Document heading</span></button></div>
+      </div>
+   </div>
+                        </div>
+                        <div class="col-12 col-xl-6">
+   <div class="form-field row align-items-center col-12 glpi-full-width  mb-2" data-testid="form-field-is_private">
+    <label class="col-form-label col-2 text-xxl-end " for="is_private_361516384">
+                                        <i class="ti ti-eye-off me-1" title="Privato" aria-hidden="true"></i>
+                                <span class="visually-hidden">Privato</span>
+            </label>
+            <div class="col-10  field-container">
+               <label class="form-check form-switch mt-2">
+         <input type="checkbox" name="is_private" value="1" class="form-check-input" id="is_private_361516384" disabled="">
+               </label>
+      </div>
+   </div>
+                        </div>
+                    </div>
+   <div class="form-field col-12  mb-2" data-testid="form-field-filename">
+            <div class="d-flex align-items-center">
+    <label class="col-form-label " for="filename_1388665882">
+        File
+            </label>
+      </div>
+      <div class=" field-container">
+            <div class="fileupload draghoverable" id="dropdoc1388665882"><b>File (20 MiB max)&nbsp;<button type="button" data-bs-target="#documenttypelist_1388665882" class="btn btn-link p-0 align-baseline demo-off" title="Aiuto" aria-disabled="true" tabindex="-1"><i class="fa fa-info" aria-hidden="true"></i><span class="visually-hidden">Aiuto</span></button></b><div id="fileupload_info1388665882" class="fileupload_info"></div><span class="b">Trascina il tuo file qui oppure</span><br><input id="fileupload1388665882" type="file" name="_uploader_filename[]" class="form-control" data-testid="file-upload-filename" data-uploader-name="filename" data-form-data="{&quot;name&quot;: &quot;_uploader_filename&quot;, &quot;showfilesize&quot;: true}" multiple="multiple" value="" disabled=""><div id="progress1388665882" style="display:none"><div role="progressbar" class="uploadbar" style="width: 0%;"></div></div></div>
+      </div>
+   </div>
+                <div class="d-flex card-footer mx-n3 mb-n3">
+                                            <div class="input-group">
+                            <button class="btn btn-primary demo-off" type="submit" name="add" aria-disabled="true" tabindex="-1">
+                                <i class="ti ti-file-plus" aria-hidden="true"></i>
+                                <span>Aggiungi un nuovo file</span>
+                            </button>
+                        </div>
+                                    </div>
+            </form>
+        </div>
+                                             </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+                     <div class="timeline-item mb-1 ms-auto  ITILValidation collapse" id="new-TicketValidation-block" data-bs-parent="#new-itilobject-form" data-testid="new-TicketValidation-block">
+         <div class="row">
+            <div class="col-auto todo-list-state"></div>
+            <div class="col-auto d-flex flex-column user-part ms-0 order-sm-last">
+   <a class="d-flex align-items-center demo-off" aria-disabled="true" tabindex="-1">
+<span class="avatar avatar-md rounded " style=" background-color: #db6b57; aspect-ratio: 1;">
+                  GL
+         </span>
+   </a>
+            </div>
+            <div class="col-12 col-sm d-flex flex-column content-part">
+               <div class="timeline-content t-right card mt-2">
+                  <div class="card-body px-1 px-xxl-3">
+                     <div class="clearfix">
+                        <button class="btn btn-sm btn-ghost-secondary float-end mb-1 close-itil-answer demo-off" data-bs-target="#new-TicketValidation-block" aria-label="Chiudi" aria-disabled="true" tabindex="-1">
+                           <i class="fs-2 ti ti-x" aria-hidden="true"></i>
+                        </button>
+                     </div>
+                     <div>
+                                                                              <div class="new-itil-answer-form" data-subitem-type="TicketValidation" data-answer-loaded="false"></div>
+                                             </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+    </div>
+                    </div>
+        <div class="itil-right-side col-12 col-lg-4 mt-0 mt-lg-n1 card-footer p-0 rounded-0 " tabindex="-1">
+<form enctype="application/x-www-form-urlencoded" data-track-changes="true" id="itil-form" class=" needs-validation" data-submit-once="" novalidate="">
+<div class="accordion open accordion-flush itil-object-fields" id="itil-data">
+   <section class="accordion-item" aria-label="Chiamata">
+      <div class="accordion-header" id="heading-main-item">
+         <button class="accordion-button demo-off" type="button" data-bs-target="#item-main" aria-expanded="true" aria-controls="item-main" aria-disabled="true" tabindex="-1">
+            <i class="ti ti-alert-circle item-icon" aria-hidden="true"></i>
+            <span class="status-recall">
+                <span><i class="itilstatus ti ti-circle solved me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Risolto"></i><span class="visually-hidden">Risolto</span></span>
+            </span>
+            <span class="item-title">
+                Chiamata
+            </span>
+               <span class="accordion-button-toggle align-items-center justify-content-center" aria-hidden="true">
+      <i class="ti ti-chevron-down" aria-hidden="true"></i>
+   </span>
+         </button>
+      </div>
+      <section id="item-main" class="accordion-collapse collapse show" aria-labelledby="heading-main-item">
+         <div class="accordion-body row m-0 mt-n2">
+   <div class="form-field row align-items-center col-12 glpi-full-width  mb-2" data-testid="form-field-date">
+    <label class="col-form-label col-xxl-5 text-xxl-end " for="date_563796010">
+        Data di apertura
+            </label>
+            <div class="col-xxl-7  field-container">
+    <div class="btn-group flex-grow-1 flatpickr d-flex " id="date_563796010" data-bs-toggle="tooltip" data-bs-placement="bottom">
+            <input class="form-control   form-control input" placeholder="GG-MM-AAAA HH:MM:SS" tabindex="0" type="text" aria-label="Data di apertura" aria-haspopup="dialog" aria-expanded="false" aria-controls="date_563796010_input_calendar" value="30-11-2026 09:15:00" disabled="">
+                                <button type="button" class="btn btn-outline-secondary btn-sm demo-off" data-toggle="" aria-disabled="true" tabindex="-1">
+                <i class="ti ti-calendar-time" aria-hidden="true"></i>
+                <span class="visually-hidden">Inserisci o seleziona una data</span>
+            </button>
+                                    </div>
+      </div>
+   </div>
+   <div class="form-field row align-items-center col-12 glpi-full-width  mb-2" data-testid="form-field-solvedate">
+    <label class="col-form-label col-xxl-5 text-xxl-end " for="solvedate_563796010">
+        Data di risoluzione
+            </label>
+            <div class="col-xxl-7  field-container">
+    <div class="btn-group flex-grow-1 flatpickr d-flex " id="solvedate_563796010" data-bs-toggle="tooltip" data-bs-placement="bottom">
+            <input class="form-control   form-control input" placeholder="GG-MM-AAAA HH:MM:SS" tabindex="0" type="text" aria-label="Data di risoluzione" aria-haspopup="dialog" aria-expanded="false" aria-controls="solvedate_563796010_input_calendar" value="30-11-2026 11:15:00" disabled="">
+                                <button type="button" class="btn btn-outline-secondary btn-sm demo-off" data-toggle="" aria-disabled="true" tabindex="-1">
+                <i class="ti ti-calendar-time" aria-hidden="true"></i>
+                <span class="visually-hidden">Inserisci o seleziona una data</span>
+            </button>
+                                    </div>
+      </div>
+   </div>
+   <div class="form-field row align-items-center col-12 glpi-full-width  mb-2" data-testid="form-field-type">
+    <label class="col-form-label col-xxl-5 text-xxl-end " for="dropdown_type563796010">
+        Tipo
+            </label>
+            <div class="col-xxl-7  field-container">
+         <select name="type" id="dropdown_type563796010" style="width: 100%" class="form-select select2-hidden-accessible" size="1" data-select2-id="select2-data-dropdown_type563796010" tabindex="-1" aria-hidden="true" disabled=""><option value="1" selected="" data-select2-id="select2-data-7-s2e9">Incidente</option><option value="2">Richiesta</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-6-pu7z" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_type563796010-container" aria-controls="select2-dropdown_type563796010-container"><span class="select2-selection__rendered" id="select2-dropdown_type563796010-container" role="textbox" aria-readonly="true" title="⁨Incidente⁩"><span>Incidente</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+      </div>
+   </div>
+                                                                                                                        <span id="category_block_563796010">
+   <div class="form-field row align-items-center col-12 glpi-full-width  mb-2" data-testid="form-field-itilcategories_id">
+    <label class="col-form-label col-xxl-5 text-xxl-end " for="dropdown_itilcategories_id563796010">
+        Categoria
+            </label>
+            <div id="category_field_container563796010" class="col-xxl-7  field-container">
+               <div class="btn-group btn-group-sm" role="group" style="width: 100%"><select name="itilcategories_id" id="dropdown_itilcategories_id563796010" class="form-select select2-hidden-accessible" data-select2-id="select2-data-dropdown_itilcategories_id563796010" tabindex="-1" aria-hidden="true" disabled=""><option value="9" selected="" data-select2-id="select2-data-9-dujv">Accessi &gt; Password e account</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-8-acqc" style="width: calc(100% - 1.8em - 36px);"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_itilcategories_id563796010-container" aria-controls="select2-dropdown_itilcategories_id563796010-container"><span class="select2-selection__rendered" id="select2-dropdown_itilcategories_id563796010-container" role="textbox" aria-readonly="true" title="⁨Accessi &gt; Password e account⁩"><span>Accessi &gt; Password e account</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span> <a id="comment_link_itilcategories_id563796010" class="dropdown_tooltip btn btn-outline-secondary demo-off" target="_top" data-hasqtip="19" aria-disabled="true" tabindex="-1"><span id="tooltip1207306042" class="fas fa-info fa-fw" aria-hidden="true"></span></a><div id="comment_itilcategories_id563796010" class="tooltip-invisible"><span class="b">Nome completo: </span>Accessi &gt; Password e account<br></div><button type="button" class="btn btn-outline-secondary demo-off" title="Aggiungi un nuovo Categoria ITIL" data-bs-target="#add_dropdown_itilcategories_id563796010" aria-disabled="true" tabindex="-1"><i class="ti ti-plus" aria-hidden="true"></i><span class="visually-hidden">Aggiungi un nuovo Categoria ITIL</span></button></div>
+      </div>
+   </div>
+            </span>
+   <div class="form-field row align-items-center col-12 glpi-full-width  mb-2" data-testid="form-field-status">
+    <label class="col-form-label col-xxl-5 text-xxl-end " for="status_563796010">
+        Stato
+            </label>
+            <div class="col-xxl-7  field-container">
+               <select name="status" id="dropdown_status563796010" style="width: 100%" class="form-select select2-hidden-accessible" size="1" data-select2-id="select2-data-dropdown_status563796010" tabindex="-1" aria-hidden="true" disabled=""><option value="1">Nuova</option><option value="10">Convalida</option><option value="2">In lavorazione (assegnata)</option><option value="3">In lavorazione (pianificata)</option><option value="4">In sospeso</option><option value="5" selected="" data-select2-id="select2-data-11-bdyo">Risolto</option><option value="6">Chiusa</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-10-qht7" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_status563796010-container" aria-controls="select2-dropdown_status563796010-container"><span class="select2-selection__rendered" id="select2-dropdown_status563796010-container" role="textbox" aria-readonly="true" title="⁨Risolto⁩"><span><i class="itilstatus solved ti ti-circle" aria-hidden="true"></i> Risolto</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+      </div>
+   </div>
+   <div class="form-field row align-items-center col-12 glpi-full-width  mb-2" data-testid="form-field-requesttypes_id">
+    <label class="col-form-label col-xxl-5 text-xxl-end " for="dropdown_requesttypes_id563796010">
+        Origine delle richieste
+            </label>
+            <div class="col-xxl-7  field-container">
+               <div class="btn-group btn-group-sm" role="group" style="width: 100%"><select name="requesttypes_id" id="dropdown_requesttypes_id563796010" class="form-select select2-hidden-accessible" data-select2-id="select2-data-dropdown_requesttypes_id563796010" tabindex="-1" aria-hidden="true" disabled=""><option value="1" selected="" data-select2-id="select2-data-13-fvrf">Helpdesk</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-12-88pr" style="width: calc(100% - 1.8em - 36px);"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_requesttypes_id563796010-container" aria-controls="select2-dropdown_requesttypes_id563796010-container"><span class="select2-selection__rendered" id="select2-dropdown_requesttypes_id563796010-container" role="textbox" aria-readonly="true" title="⁨Helpdesk⁩"><span>Helpdesk</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span> <a id="comment_link_requesttypes_id563796010" class="dropdown_tooltip btn btn-outline-secondary demo-off" target="_top" data-hasqtip="20" aria-disabled="true" tabindex="-1"><span id="tooltip1958884263" class="fas fa-info fa-fw" aria-hidden="true"></span></a><div id="comment_requesttypes_id563796010" class="tooltip-invisible">Visualizza Origini delle richieste</div><button type="button" class="btn btn-outline-secondary demo-off" title="Aggiungi un nuovo Origine delle richieste" data-bs-target="#add_dropdown_requesttypes_id563796010" aria-disabled="true" tabindex="-1"><i class="ti ti-plus" aria-hidden="true"></i><span class="visually-hidden">Aggiungi un nuovo Origine delle richieste</span></button></div>
+      </div>
+   </div>
+   <div class="form-field row align-items-center col-12 glpi-full-width  mb-2" data-testid="form-field-urgency">
+    <label class="col-form-label col-xxl-5 text-xxl-end " for="dropdown_urgency563796010">
+        Urgenza
+            </label>
+            <div class="col-xxl-7  field-container">
+         <select name="urgency" id="dropdown_urgency563796010" style="width: 100%" class="form-select select2-hidden-accessible" size="1" data-select2-id="select2-data-dropdown_urgency563796010" tabindex="-1" aria-hidden="true" disabled=""><option value="5">Molto alta</option><option value="4">Alta</option><option value="3" selected="" data-select2-id="select2-data-15-1skf">Media</option><option value="2">Bassa</option><option value="1">Molto bassa</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-14-cg8i" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_urgency563796010-container" aria-controls="select2-dropdown_urgency563796010-container"><span class="select2-selection__rendered" id="select2-dropdown_urgency563796010-container" role="textbox" aria-readonly="true" title="⁨Media⁩"><span>Media</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+      </div>
+   </div>
+   <div class="form-field row align-items-center col-12 glpi-full-width  mb-2" data-testid="form-field-impact">
+    <label class="col-form-label col-xxl-5 text-xxl-end " for="dropdown_impact563796010">
+        Impatto
+            </label>
+            <div class="col-xxl-7  field-container">
+         <select name="impact" id="dropdown_impact563796010" style="width: 100%" class="form-select select2-hidden-accessible" size="1" data-select2-id="select2-data-dropdown_impact563796010" tabindex="-1" aria-hidden="true" disabled=""><option value="5">Molto alto</option><option value="4">Alto</option><option value="3" selected="" data-select2-id="select2-data-17-e6sv">Medio</option><option value="2">Basso</option><option value="1">Molto basso</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-16-zshn" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_impact563796010-container" aria-controls="select2-dropdown_impact563796010-container"><span class="select2-selection__rendered" id="select2-dropdown_impact563796010-container" role="textbox" aria-readonly="true" title="⁨Medio⁩"><span>Medio</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+      </div>
+   </div>
+   <div class="form-field row align-items-center col-12 glpi-full-width  mb-2" data-testid="form-field-priority">
+    <label class="col-form-label col-xxl-5 text-xxl-end " for="dropdown_priority563796010">
+        Priorità
+            </label>
+            <div class="col-xxl-7  field-container">
+         <select name="priority" id="dropdown_priority563796010" style="width: 100%" class="form-select select2-hidden-accessible" size="1" data-select2-id="select2-data-dropdown_priority563796010" tabindex="-1" aria-hidden="true" disabled=""><option value="6">Massima</option><option value="5">Molto alta</option><option value="4">Alta</option><option value="3" selected="" data-select2-id="select2-data-19-ttns">Media</option><option value="2">Bassa</option><option value="1">Molto bassa</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-18-w8f6" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_priority563796010-container" aria-controls="select2-dropdown_priority563796010-container"><span class="select2-selection__rendered" id="select2-dropdown_priority563796010-container" role="textbox" aria-readonly="true" title="⁨Media⁩"><span><i class="ti ti-circle-filled" style="color: #ffcece" aria-hidden="true"></i>&nbsp;Media</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+      </div>
+   </div>
+   <div class="form-field row align-items-center col-12 glpi-full-width  mb-2" data-testid="form-field-actiontime">
+    <label class="col-form-label col-xxl-5 text-xxl-end " for="dropdown_actiontime563796010">
+        Durata totale
+            </label>
+            <div class="col-xxl-7  field-container">
+               <select name="actiontime" id="dropdown_actiontime563796010" style="width: 100%" class="form-select select2-hidden-accessible" size="1" data-select2-id="select2-data-dropdown_actiontime563796010" tabindex="-1" aria-hidden="true" disabled=""><option value="0" selected="" data-select2-id="select2-data-21-d4wp">-----</option><option value="300">0h05</option><option value="600">0h10</option><option value="900">0h15</option><option value="1200">0h20</option><option value="1500">0h25</option><option value="1800">0h30</option><option value="2100">0h35</option><option value="2400">0h40</option><option value="2700">0h45</option><option value="3000">0h50</option><option value="3300">0h55</option><option value="3600">1h00</option><option value="3900">1h05</option><option value="4200">1h10</option><option value="4500">1h15</option><option value="4800">1h20</option><option value="5100">1h25</option><option value="5400">1h30</option><option value="5700">1h35</option><option value="6000">1h40</option><option value="6300">1h45</option><option value="6600">1h50</option><option value="6900">1h55</option><option value="7200">2h00</option><option value="7500">2h05</option><option value="7800">2h10</option><option value="8100">2h15</option><option value="8400">2h20</option><option value="8700">2h25</option><option value="9000">2h30</option><option value="9300">2h35</option><option value="9600">2h40</option><option value="9900">2h45</option><option value="10200">2h50</option><option value="10500">2h55</option><option value="10800">3h00</option><option value="11100">3h05</option><option value="11400">3h10</option><option value="11700">3h15</option><option value="12000">3h20</option><option value="12300">3h25</option><option value="12600">3h30</option><option value="12900">3h35</option><option value="13200">3h40</option><option value="13500">3h45</option><option value="13800">3h50</option><option value="14100">3h55</option><option value="14400">4h00</option><option value="14700">4h05</option><option value="15000">4h10</option><option value="15300">4h15</option><option value="15600">4h20</option><option value="15900">4h25</option><option value="16200">4h30</option><option value="16500">4h35</option><option value="16800">4h40</option><option value="17100">4h45</option><option value="17400">4h50</option><option value="17700">4h55</option><option value="18000">5h00</option><option value="18300">5h05</option><option value="18600">5h10</option><option value="18900">5h15</option><option value="19200">5h20</option><option value="19500">5h25</option><option value="19800">5h30</option><option value="20100">5h35</option><option value="20400">5h40</option><option value="20700">5h45</option><option value="21000">5h50</option><option value="21300">5h55</option><option value="21600">6h00</option><option value="21900">6h05</option><option value="22200">6h10</option><option value="22500">6h15</option><option value="22800">6h20</option><option value="23100">6h25</option><option value="23400">6h30</option><option value="23700">6h35</option><option value="24000">6h40</option><option value="24300">6h45</option><option value="24600">6h50</option><option value="24900">6h55</option><option value="25200">7h00</option><option value="25500">7h05</option><option value="25800">7h10</option><option value="26100">7h15</option><option value="26400">7h20</option><option value="26700">7h25</option><option value="27000">7h30</option><option value="27300">7h35</option><option value="27600">7h40</option><option value="27900">7h45</option><option value="28200">7h50</option><option value="28500">7h55</option><option value="28800">8h00</option><option value="29100">8h05</option><option value="29400">8h10</option><option value="29700">8h15</option><option value="30000">8h20</option><option value="30300">8h25</option><option value="30600">8h30</option><option value="30900">8h35</option><option value="31200">8h40</option><option value="31500">8h45</option><option value="31800">8h50</option><option value="32100">8h55</option><option value="32400">9h00</option><option value="32700">9h05</option><option value="33000">9h10</option><option value="33300">9h15</option><option value="33600">9h20</option><option value="33900">9h25</option><option value="34200">9h30</option><option value="34500">9h35</option><option value="34800">9h40</option><option value="35100">9h45</option><option value="35400">9h50</option><option value="35700">9h55</option><option value="36000">10h00</option><option value="36300">10h05</option><option value="36600">10h10</option><option value="36900">10h15</option><option value="37200">10h20</option><option value="37500">10h25</option><option value="37800">10h30</option><option value="38100">10h35</option><option value="38400">10h40</option><option value="38700">10h45</option><option value="39000">10h50</option><option value="39300">10h55</option><option value="39600">11h00</option><option value="39900">11h05</option><option value="40200">11h10</option><option value="40500">11h15</option><option value="40800">11h20</option><option value="41100">11h25</option><option value="41400">11h30</option><option value="41700">11h35</option><option value="42000">11h40</option><option value="42300">11h45</option><option value="42600">11h50</option><option value="42900">11h55</option><option value="43200">12h00</option><option value="43500">12h05</option><option value="43800">12h10</option><option value="44100">12h15</option><option value="44400">12h20</option><option value="44700">12h25</option><option value="45000">12h30</option><option value="45300">12h35</option><option value="45600">12h40</option><option value="45900">12h45</option><option value="46200">12h50</option><option value="46500">12h55</option><option value="46800">13h00</option><option value="47100">13h05</option><option value="47400">13h10</option><option value="47700">13h15</option><option value="48000">13h20</option><option value="48300">13h25</option><option value="48600">13h30</option><option value="48900">13h35</option><option value="49200">13h40</option><option value="49500">13h45</option><option value="49800">13h50</option><option value="50100">13h55</option><option value="50400">14h00</option><option value="50700">14h05</option><option value="51000">14h10</option><option value="51300">14h15</option><option value="51600">14h20</option><option value="51900">14h25</option><option value="52200">14h30</option><option value="52500">14h35</option><option value="52800">14h40</option><option value="53100">14h45</option><option value="53400">14h50</option><option value="53700">14h55</option><option value="54000">15h00</option><option value="54300">15h05</option><option value="54600">15h10</option><option value="54900">15h15</option><option value="55200">15h20</option><option value="55500">15h25</option><option value="55800">15h30</option><option value="56100">15h35</option><option value="56400">15h40</option><option value="56700">15h45</option><option value="57000">15h50</option><option value="57300">15h55</option><option value="57600">16h00</option><option value="57900">16h05</option><option value="58200">16h10</option><option value="58500">16h15</option><option value="58800">16h20</option><option value="59100">16h25</option><option value="59400">16h30</option><option value="59700">16h35</option><option value="60000">16h40</option><option value="60300">16h45</option><option value="60600">16h50</option><option value="60900">16h55</option><option value="61200">17h00</option><option value="61500">17h05</option><option value="61800">17h10</option><option value="62100">17h15</option><option value="62400">17h20</option><option value="62700">17h25</option><option value="63000">17h30</option><option value="63300">17h35</option><option value="63600">17h40</option><option value="63900">17h45</option><option value="64200">17h50</option><option value="64500">17h55</option><option value="64800">18h00</option><option value="65100">18h05</option><option value="65400">18h10</option><option value="65700">18h15</option><option value="66000">18h20</option><option value="66300">18h25</option><option value="66600">18h30</option><option value="66900">18h35</option><option value="67200">18h40</option><option value="67500">18h45</option><option value="67800">18h50</option><option value="68100">18h55</option><option value="68400">19h00</option><option value="68700">19h05</option><option value="69000">19h10</option><option value="69300">19h15</option><option value="69600">19h20</option><option value="69900">19h25</option><option value="70200">19h30</option><option value="70500">19h35</option><option value="70800">19h40</option><option value="71100">19h45</option><option value="71400">19h50</option><option value="71700">19h55</option><option value="72000">20h00</option><option value="72300">20h05</option><option value="72600">20h10</option><option value="72900">20h15</option><option value="73200">20h20</option><option value="73500">20h25</option><option value="73800">20h30</option><option value="74100">20h35</option><option value="74400">20h40</option><option value="74700">20h45</option><option value="75000">20h50</option><option value="75300">20h55</option><option value="75600">21h00</option><option value="75900">21h05</option><option value="76200">21h10</option><option value="76500">21h15</option><option value="76800">21h20</option><option value="77100">21h25</option><option value="77400">21h30</option><option value="77700">21h35</option><option value="78000">21h40</option><option value="78300">21h45</option><option value="78600">21h50</option><option value="78900">21h55</option><option value="79200">22h00</option><option value="79500">22h05</option><option value="79800">22h10</option><option value="80100">22h15</option><option value="80400">22h20</option><option value="80700">22h25</option><option value="81000">22h30</option><option value="81300">22h35</option><option value="81600">22h40</option><option value="81900">22h45</option><option value="82200">22h50</option><option value="82500">22h55</option><option value="82800">23h00</option><option value="83100">23h05</option><option value="83400">23h10</option><option value="83700">23h15</option><option value="84000">23h20</option><option value="84300">23h25</option><option value="84600">23h30</option><option value="84900">23h35</option><option value="85200">23h40</option><option value="85500">23h45</option><option value="85800">23h50</option><option value="86100">23h55</option><option value="86400">1 giorno</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-20-j9b8" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_actiontime563796010-container" aria-controls="select2-dropdown_actiontime563796010-container"><span class="select2-selection__rendered" id="select2-dropdown_actiontime563796010-container" role="textbox" aria-readonly="true" title="⁨-----⁩"><span>-----</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+      </div>
+   </div>
+   <div class="form-field row align-items-center col-12 glpi-full-width  mb-2" data-testid="form-field-externalid">
+    <label class="col-form-label col-xxl-5 text-xxl-end " for="externalid_563796010">
+        ID esterno
+            </label>
+            <div class="col-xxl-7  field-container">
+            <input type="text" id="externalid_563796010" class="form-control  " name="externalid" value="" disabled="">
+      </div>
+   </div>
+         </div>
+      </section>
+   </section>
+      <section class="accordion-item" aria-label="Attori">
+      <div class="accordion-header" id="heading-actor" data-bs-toggle="tooltip">
+         <button class="accordion-button demo-off" type="button" data-bs-target="#actors" aria-expanded="true" aria-controls="actors" aria-disabled="true" tabindex="-1">
+            <i class="ti ti-users" aria-hidden="true"></i>
+            <span class="item-title">
+                Attori
+            </span>
+            <span class="badge bg-secondary text-secondary-fg ms-2">
+               3
+            </span>
+<span data-bs-toggle="tooltip" data-bs-placement="right" aria-label="Crea utente">
+    <span class="btn btn-icon btn-sm btn-ghost-secondary ms-2" id="create_user_11" data-bs-toggle="modal" data-bs-target="#add_11">
+        <i class="ti ti-user-plus" aria-hidden="true"></i>
+    </span>
+</span>
+                           <span class="accordion-button-toggle align-items-center justify-content-center" aria-hidden="true">
+      <i class="ti ti-chevron-down" aria-hidden="true"></i>
+   </span>
+         </button>
+      </div>
+      <div id="actors" class="accordion-collapse collapse show" aria-labelledby="heading-actor">
+         <div class="accordion-body accordion-actors row m-0 mt-n2">
+   <div class="form-field col-12  mb-2" data-testid="form-field-requester">
+            <div class="d-flex align-items-center">
+    <label class="col-form-label " for="actor_1364096821">
+        Richiedente
+            </label>
+      </div>
+      <div class=" field-container">
+   <select class="form-select select2-hidden-accessible" multiple="" id="actor_1364096821" data-actor-type="requester" data-testid="select-requester" data-select2-id="select2-data-actor_1364096821" tabindex="-1" aria-hidden="true" disabled="">
+                     <option selected="" value="User_10" data-itemtype="User" data-items-id="10" data-use-notification="1" data-default-email="" data-alternative-email="" data-text="Galli Mauro" data-title="Galli Mauro" data-glpi-popover-source="contentuser_opt_requesterUser10" data-select2-id="select2-data-23-wew4">
+         Galli Mauro
+      </option>
+      </select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-22-9ehs" style="width: calc(100% - 30px);"><span class="selection"><span class="select2-selection select2-selection--multiple actor-field" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="-1" aria-disabled="false"><ul class="select2-selection__rendered" id="select2-actor_1364096821-container"><li class="select2-selection__choice" title="
+         Galli Mauro
+      " data-select2-id="select2-data-24-fwum"><button type="button" class="select2-selection__choice__remove demo-off" tabindex="-1" title="Rimuovi oggetto" aria-label="Rimuovi oggetto" aria-describedby="select2-actor_1364096821-container-choice-we4s-User_10" aria-disabled="true"><span aria-hidden="true">×</span></button><span class="select2-selection__choice__display" id="select2-actor_1364096821-container-choice-we4s-User_10"><span class="actor_entry" data-itemtype="User" data-items-id="10" data-actortype="requester" data-testid="actor-entry-requester-User-10"><i class="ti ti-user mx-1" title="Utente"></i><span class="actor_text">Galli Mauro</span>
+                    <button class="btn btn-sm btn-ghost-secondary edit-notify-user demo-off" data-bs-placement="top" type="button" aria-label="Commenti per e-mail" aria-disabled="true" tabindex="-1">
+                        <i class="ti ti-bell-filled notify-icon" aria-hidden="true"></i>
+                    </button><span class="assign_infos ms-1" data-bs-toggle="tooltip" data-bs-placement="top" data-id="10" data-fk="users_id_requester" aria-label="Totale chiamate da richiedente"><span class="badge bg-secondary-lt"><a class="demo-off" aria-disabled="true" tabindex="-1">2</a></span></span></span></span></li></ul><span class="select2-search select2-search--inline"><textarea class="select2-search__field" type="search" tabindex="0" autocorrect="off" autocapitalize="none" spellcheck="false" role="searchbox" aria-autocomplete="list" autocomplete="off" aria-label="Ricerca" id="select2-actor_1364096821-search" aria-describedby="select2-actor_1364096821-container" placeholder="" style="width: 0.75em;" disabled=""></textarea></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+<button type="submit" form="addme_as_requester_563796010" name="id" value="11" class="btn btn-icon btn-sm btn-ghost-secondary float-end mt-1 ms-1 demo-off" data-bs-placement="top" aria-label="Associami" aria-disabled="true" tabindex="-1">
+   <i class="ti ti-user" aria-hidden="true"></i>
+</button>
+      </div>
+   </div>
+   <div class="form-field col-12  mb-2" data-testid="form-field-observer">
+            <div class="d-flex align-items-center">
+    <label class="col-form-label " for="actor_187036566">
+        Osservatore
+            </label>
+      </div>
+      <div class=" field-container">
+   <select class="form-select select2-hidden-accessible" multiple="" id="actor_187036566" data-actor-type="observer" data-testid="select-observer" data-select2-id="select2-data-actor_187036566" tabindex="-1" aria-hidden="true" disabled="">
+      </select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-25-mjxh" style="width: calc(100% - 30px);"><span class="selection"><span class="select2-selection select2-selection--multiple actor-field" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="-1" aria-disabled="false"><ul class="select2-selection__rendered" id="select2-actor_187036566-container"></ul><span class="select2-search select2-search--inline"><textarea class="select2-search__field" type="search" tabindex="0" autocorrect="off" autocapitalize="none" spellcheck="false" role="searchbox" aria-autocomplete="list" autocomplete="off" aria-label="Ricerca" id="select2-actor_187036566-search" aria-describedby="select2-actor_187036566-container" placeholder="" style="width: 0.75em;" disabled=""></textarea></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+<button type="submit" form="addme_as_observer_563796010" name="id" value="11" class="btn btn-icon btn-sm btn-ghost-secondary float-end mt-1 ms-1 demo-off" data-bs-placement="top" aria-label="Associami" aria-disabled="true" tabindex="-1">
+   <i class="ti ti-user" aria-hidden="true"></i>
+</button>
+      </div>
+   </div>
+   <div class="form-field col-12  mb-2" data-testid="form-field-assign">
+            <div class="d-flex align-items-center">
+    <label class="col-form-label " for="actor_1772228325">
+        Assegnatario
+            </label>
+      </div>
+      <div class=" field-container">
+   <select class="form-select select2-hidden-accessible" multiple="" id="actor_1772228325" data-actor-type="assign" data-testid="select-assign" data-select2-id="select2-data-actor_1772228325" tabindex="-1" aria-hidden="true" disabled="">
+                     <option selected="" value="User_7" data-itemtype="User" data-items-id="7" data-use-notification="1" data-default-email="" data-alternative-email="" data-text="Ferri Lia" data-title="Ferri Lia" data-glpi-popover-source="contentuser_opt_assignUser7" data-select2-id="select2-data-27-9cub">
+         Ferri Lia
+      </option>
+                     <option selected="" value="Group_1" data-itemtype="Group" data-items-id="1" data-use-notification="0" data-default-email="" data-alternative-email="" data-text="Primo livello" data-title="Primo livello" data-glpi-popover-source="contentuser_opt_assignGroup1" data-select2-id="select2-data-28-i3tm">
+         Primo livello
+      </option>
+      </select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-26-4wm7" style="width: calc(100% - 30px);"><span class="selection"><span class="select2-selection select2-selection--multiple actor-field" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="-1" aria-disabled="false"><ul class="select2-selection__rendered" id="select2-actor_1772228325-container"><li class="select2-selection__choice" title="
+         Ferri Lia
+      " data-select2-id="select2-data-29-w68u"><button type="button" class="select2-selection__choice__remove demo-off" tabindex="-1" title="Rimuovi oggetto" aria-label="Rimuovi oggetto" aria-describedby="select2-actor_1772228325-container-choice-86da-User_7" aria-disabled="true"><span aria-hidden="true">×</span></button><span class="select2-selection__choice__display" id="select2-actor_1772228325-container-choice-86da-User_7"><span class="actor_entry" data-itemtype="User" data-items-id="7" data-actortype="assign" data-testid="actor-entry-assign-User-7"><i class="ti ti-user mx-1" title="Utente"></i><span class="actor_text">Ferri Lia</span>
+                    <button class="btn btn-sm btn-ghost-secondary edit-notify-user demo-off" data-bs-placement="top" type="button" aria-label="Commenti per e-mail" aria-disabled="true" tabindex="-1">
+                        <i class="ti ti-bell-filled notify-icon" aria-hidden="true"></i>
+                    </button><span class="assign_infos ms-1" data-bs-toggle="tooltip" data-bs-placement="top" data-id="7" data-fk="users_id_assign" aria-label="Totale chiamate già assegnate"><span class="badge bg-secondary-lt"><a class="demo-off" aria-disabled="true" tabindex="-1">2</a></span></span></span></span></li><li class="select2-selection__choice" title="
+         Primo livello
+      " data-select2-id="select2-data-30-7tzu"><button type="button" class="select2-selection__choice__remove demo-off" tabindex="-1" title="Rimuovi oggetto" aria-label="Rimuovi oggetto" aria-describedby="select2-actor_1772228325-container-choice-ycm5-Group_1" aria-disabled="true"><span aria-hidden="true">×</span></button><span class="select2-selection__choice__display" id="select2-actor_1772228325-container-choice-ycm5-Group_1"><span class="actor_entry" data-itemtype="Group" data-items-id="1" data-actortype="assign" data-testid="actor-entry-assign-Group-1"><i class="ti ti-users mx-1" title="Gruppo"></i><span class="actor_text">Primo livello</span><span class="assign_infos ms-1" data-bs-toggle="tooltip" data-bs-placement="top" data-id="1" data-fk="groups_id_assign" aria-label="Totale chiamate già assegnate"><span class="badge bg-secondary-lt"><a class="demo-off" aria-disabled="true" tabindex="-1">2</a></span></span></span></span></li></ul><span class="select2-search select2-search--inline"><textarea class="select2-search__field" type="search" tabindex="0" autocorrect="off" autocapitalize="none" spellcheck="false" role="searchbox" aria-autocomplete="list" autocomplete="off" aria-label="Ricerca" id="select2-actor_1772228325-search" aria-describedby="select2-actor_1772228325-container" placeholder="" style="width: 0.75em;" disabled=""></textarea></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+<button type="submit" form="addme_as_assign_563796010" name="id" value="11" class="btn btn-icon btn-sm btn-ghost-secondary float-end mt-1 ms-1 demo-off" data-bs-placement="top" aria-label="Associami" aria-disabled="true" tabindex="-1">
+   <i class="ti ti-user" aria-hidden="true"></i>
+</button>
+      </div>
+   </div>
+         </div>
+      </div>
+   </section>
+               <section class="accordion-item" aria-label="Elementi">
+         <div class="accordion-header" id="items-heading" data-bs-toggle="tooltip">
+            <button class="accordion-button demo-off" type="button" data-bs-target="#items" aria-expanded="true" aria-controls="items" aria-disabled="true" tabindex="-1">
+               <i class="ti ti-package" aria-hidden="true"></i>
+               <span class="item-title">
+                    Elementi
+                </span>
+               <span class="item-counter badge bg-secondary text-secondary-fg ms-2">0</span>
+                                 <span class="accordion-button-toggle align-items-center justify-content-center" aria-hidden="true">
+      <i class="ti ti-chevron-down" aria-hidden="true"></i>
+   </span>
+            </button>
+         </div>
+         <div id="items" class="accordion-collapse collapse show" aria-labelledby="items-heading">
+            <div class="accordion-body accordion-items row m-0 mt-n2">
+<div id="itemAddForm703095022">
+         <div id="tracking_my_devices" class="input-group mb-1"><span class="input-group-text">I miei dispositivi</span><select name="my_items" id="dropdown_my_items703095022" class="form-select select2-hidden-accessible" data-select2-id="select2-data-dropdown_my_items703095022" tabindex="-1" aria-hidden="true" disabled=""><option value="0" data-select2-id="select2-data-32-e58p" selected="">-----</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-31-cdg9"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_my_items703095022-container" aria-controls="select2-dropdown_my_items703095022-container"><span class="select2-selection__rendered" id="select2-dropdown_my_items703095022-container" role="textbox" aria-readonly="true" title="⁨-----⁩"><span>-----</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span><span id="item_selection_information703095022" class="ms-1"></span></div>
+      <div id="tracking_all_devices703095022" class="input-group mb-1"><span class="input-group-text">oppure esegui una ricerca in</span><select name="itemtype" id="dropdown_itemtype703095022" class="form-select select2-hidden-accessible" size="1" data-select2-id="select2-data-dropdown_itemtype703095022" tabindex="-1" aria-hidden="true" disabled=""><option value="0" data-select2-id="select2-data-34-n10c" selected="">-----</option><option value="NetworkEquipment">Apparato di rete</option><option value="Computer">Computer</option><option value="Enclosure">Contenitore</option><option value="Database">Database</option><option value="Monitor">Monitor</option><option value="Peripheral">Periferica</option><option value="Rack">Rack</option><option value="DCRoom">Sala server</option><option value="Software">Software</option><option value="Printer">Stampante</option><option value="Phone">Telefono</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-33-mu0h"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_itemtype703095022-container" aria-controls="select2-dropdown_itemtype703095022-container"><span class="select2-selection__rendered" id="select2-dropdown_itemtype703095022-container" role="textbox" aria-readonly="true" title="⁨-----⁩"><span>-----</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span><span id="results_itemtype703095022" class="d-flex align-items-center">
+</span>
+</div>
+      <a class="btn btn-sm btn-outline-secondary demo-off" aria-disabled="true" tabindex="-1">
+         <i class="ti ti-plus" aria-hidden="true"></i>
+         <span>Aggiungi</span>
+      </a>
+</div>
+            </div>
+         </div>
+      </section>
+                                 <section class="accordion-item" aria-label="Livelli di servizio">
+            <div class="accordion-header" id="service-levels-heading" data-bs-toggle="tooltip">
+               <button class="accordion-button collapsed demo-off" type="button" data-bs-target="#service-levels" aria-expanded="false" aria-controls="service-levels" aria-disabled="true" tabindex="-1">
+                  <i class="ti ti-alarm" aria-hidden="true"></i>
+                  <span class="item-title">
+                     Livelli di servizio
+                  </span>
+                                       <span class="badge bg-secondary text-secondary-fg ms-2">2</span>
+                                       <span class="accordion-button-toggle align-items-center justify-content-center" aria-hidden="true">
+      <i class="ti ti-chevron-down" aria-hidden="true"></i>
+   </span>
+               </button>
+            </div>
+            <div id="service-levels" class="accordion-collapse collapse " aria-labelledby="service-levels-heading">
+               <div class="accordion-body row m-0 mt-n2">
+<div class="d-grid" style="grid-template-columns: auto 1fr;">
+    <div class="fs-4 fw-bold ms-6" style="grid-column: 1 / -1;">SLA</div>
+        <div class="text-end pe-2 align-self-center p-1">TTR</div>
+        <div class="d-flex p-1">
+    <div class="collapsed w-100 mt-1 d-inline-flex" id="dropdown_assign_la_430312992">
+                    <i class="ti ti-flag text-secondary mx-1" data-bs-toggle="tooltip" data-bs-placement="left" aria-hidden="true" aria-label="OLA"></i>
+            <span class="visually-hidden">OLA</span> 03-12-2026 09:15
+                    <span class="level_name badge itil-badge bg-body border-info ms-1 flex-column flex-sm-row">
+                <span class="d-flex align-items-center">
+                     <i class="ti ti-stopwatch slt me-1" aria-hidden="true"></i>
+                     <span class="text-truncate" title="" data-bs-toggle="tooltip" data-bs-placement="top">
+                            Media: soluzione in 24 ore
+                     </span>
+                </span>
+                            </span>
+                                        <i class="ti ti-trash ms-1 demo-off" role="button" data-bs-placement="top" aria-label="Elimina definitivamente" aria-disabled="true" tabindex="-1"></i>
+            </div>
+        </div>
+        <div class="text-end pe-2 align-self-center p-1">TTO</div>
+        <div class="d-flex p-1">
+    <div class="collapsed w-100 mt-1 d-inline-flex" id="dropdown_assign_la_941209235">
+                    <i class="ti ti-flag text-secondary mx-1" data-bs-toggle="tooltip" data-bs-placement="left" aria-hidden="true" aria-label="OLA"></i>
+            <span class="visually-hidden">OLA</span> 30-11-2026 14:15
+                    <span class="level_name badge itil-badge bg-body border-info ms-1 flex-column flex-sm-row">
+                <span class="d-flex align-items-center">
+                     <i class="ti ti-stopwatch slt me-1" aria-hidden="true"></i>
+                     <span class="text-truncate" title="" data-bs-toggle="tooltip" data-bs-placement="top">
+                            Media: presa in carico in 4 ore
+                     </span>
+                </span>
+                            </span>
+                                        <i class="ti ti-trash ms-1 demo-off" role="button" data-bs-placement="top" aria-label="Elimina definitivamente" aria-disabled="true" tabindex="-1"></i>
+            </div>
+        </div>
+</div>
+<div class=" mt-2">
+    <div class="d-grid" style="grid-template-columns: auto 1fr;">
+                <div class="fw-bold ms-6" style="grid-column: 1 / -1;">
+            <div class="d-flex justify-content-between">
+                <div>
+    <label class="form-label" for="_olas_id[]">
+        OLA
+            </label>
+                </div>
+                <div>
+        <button class="btn btn-sm btn-ghost-secondary ms-1 demo-off" type="button" id="add_button_ola_add_563796010_" aria-expanded="false" aria-disabled="true" tabindex="-1">
+        <i class="ti ti-plus slt pointer" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Aggiungi"></i>
+        Aggiungi
+    </button>
+</div>
+            </div>
+        </div>
+                <div>&nbsp;</div>
+                <div id="ola_dropdown_placeholder"></div>
+    </div>
+</div>
+               </div>
+            </div>
+         </section>
+         <section class="accordion-item" aria-label="Oggetti assistenza collegati">
+      <div class="accordion-header" id="linked_itilobjects-heading" data-bs-toggle="tooltip">
+         <button class="accordion-button collapsed demo-off" type="button" data-bs-target="#linked_itilobjects" aria-expanded="false" aria-controls="linked_itilobjects" aria-disabled="true" tabindex="-1">
+            <i class="ti ti-link" aria-hidden="true"></i>
+                        <span class="item-title">
+                 Oggetti assistenza collegati
+            </span>
+                           <span class="accordion-button-toggle align-items-center justify-content-center" aria-hidden="true">
+      <i class="ti ti-chevron-down" aria-hidden="true"></i>
+   </span>
+         </button>
+      </div>
+      <div id="linked_itilobjects" class="accordion-collapse collapse " aria-labelledby="linked_itilobjects-heading">
+         <div class="accordion-body">
+   <div class="mt-2">
+      <button class="btn btn-sm btn-ghost-secondary demo-off" type="button" data-bs-target="#link_itilobject_dropdowns" aria-expanded="false" aria-controls="link_itilobject_dropdowns" aria-disabled="true" tabindex="-1">
+         <i class="ti ti-plus" aria-hidden="true"></i>
+         <span>Aggiungi</span>
+      </button>
+      <span class="collapse " id="link_itilobject_dropdowns">
+         <select name="_link[link]" id="dropdown__link_link_1455158494" class="form-select select2-hidden-accessible" size="1" data-select2-id="select2-data-dropdown__link_link_1455158494" tabindex="-1" aria-hidden="true" disabled=""><option value="1" data-select2-id="select2-data-36-90sr" selected="">Collegato a</option><option value="2">Duplicati</option><option value="3">Figlio di</option><option value="4">Padre di</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-35-5n3m"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown__link_link_1455158494-container" aria-controls="select2-dropdown__link_link_1455158494-container"><span class="select2-selection__rendered" id="select2-dropdown__link_link_1455158494-container" role="textbox" aria-readonly="true" title="⁨Collegato a⁩"><span>Collegato a</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>         <select name="_link[itemtype_2]" id="dropdown__link_itemtype_2_437663693" style="width: 80%" class="form-select select2-hidden-accessible" size="1" data-track-changes="" data-select2-id="select2-data-dropdown__link_itemtype_2_437663693" tabindex="-1" aria-hidden="true" disabled=""><option value="0" data-select2-id="select2-data-38-6hq3">-----</option><option value="Change">Cambiamenti</option><option value="Ticket">Chiamate</option><option value="Problem">Problemi</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-37-0es2" style="width: 80%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown__link_itemtype_2_437663693-container" aria-controls="select2-dropdown__link_itemtype_2_437663693-container"><span class="select2-selection__rendered" id="select2-dropdown__link_itemtype_2_437663693-container" role="textbox" aria-readonly="true"></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span><br><span id="show__link_items_id_2_437663693"></span>      </span>
+   </div>
+         </div>
+      </div>
+   </section>
+    <span class="d-none d-md-block">
+        <button type="button" class="switch-panel-width btn btn-icon btn-ghost-secondary position-absolute bottom-0 mb-2 demo-off" aria-label="Attiva/disattiva la larghezza dei pannelli" aria-disabled="true" tabindex="-1">
+            <i class="ti ti-caret-left-filled" aria-hidden="true"></i>
+        </button>
+    </span>
+</div>
+</form>
+                    </div>
+    </div>
+<div class="mx-n2 mb-n2 itil-footer itil-footer p-0 border-top" id="itil-footer">
+   <div class="buttons-bar d-flex py-2">
+      <div class="col col-lg-8 ps-3 timeline-buttons d-flex">
+            <ul class="legacy-timeline-actions">
+            </ul>
+            <div class="ms-auto"></div>
+<div class="filter-timeline position-relative">
+   <div class="d-inline-block" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Filtro cronologia">
+      <button type="button" class="btn btn-icon btn-ghost-secondary open-timeline-filter-popover me-2 demo-off" data-bs-target="#filter-timeline-popover" data-bs-trigger="click" aria-label="Filtro cronologia" aria-disabled="true" tabindex="-1">
+         <i class="ti ti-filter" aria-hidden="true"></i>
+      </button>
+   </div>
+   <div class="filter-timeline-popover collapse position-absolute bottom-100 end-0 text-nowrap" id="filter-timeline-popover">
+      <div class="card pt-2">
+         <div class="list-group list-group-flush">
+                           <li class="list-group-item list-group-item-action py-1">
+                  <div class="form-check form-switch trigger-filter ITILContent demo-off" role="button" aria-disabled="true" tabindex="-1">
+                     <input class="form-check-input" type="checkbox" id="timeline-filter-description" autocomplete="off" checked="" data-itemtype="ITILContent" disabled="">
+                     <label class="form-check-label demo-off" for="timeline-filter-description" role="button" aria-disabled="true" tabindex="-1">
+                        <i class="ti ti-alert-circle ms-2" aria-hidden="true"></i>
+                        Descrizione
+                     </label>
+                  </div>
+               </li>
+                           <li class="list-group-item list-group-item-action py-1">
+                  <div class="form-check form-switch trigger-filter ITILFollowup demo-off" role="button" aria-disabled="true" tabindex="-1">
+                     <input class="form-check-input" type="checkbox" id="timeline-filter-followups" autocomplete="off" checked="" data-itemtype="ITILFollowup" disabled="">
+                     <label class="form-check-label demo-off" for="timeline-filter-followups" role="button" aria-disabled="true" tabindex="-1">
+                        <i class="ti ti-message-circle ms-2" aria-hidden="true"></i>
+                        Commenti
+                     </label>
+                  </div>
+               </li>
+                           <li class="list-group-item list-group-item-action py-1">
+                  <div class="form-check form-switch trigger-filter ITILTask demo-off" role="button" aria-disabled="true" tabindex="-1">
+                     <input class="form-check-input" type="checkbox" id="timeline-filter-tasks" autocomplete="off" checked="" data-itemtype="ITILTask" disabled="">
+                     <label class="form-check-label demo-off" for="timeline-filter-tasks" role="button" aria-disabled="true" tabindex="-1">
+                        <i class="ti ti-checkbox ms-2" aria-hidden="true"></i>
+                        Attività
+                     </label>
+                  </div>
+               </li>
+                           <li class="list-group-item list-group-item-action py-1">
+                  <div class="form-check form-switch trigger-filter Document_Item demo-off" role="button" aria-disabled="true" tabindex="-1">
+                     <input class="form-check-input" type="checkbox" id="timeline-filter-documents" autocomplete="off" checked="" data-itemtype="Document_Item" disabled="">
+                     <label class="form-check-label demo-off" for="timeline-filter-documents" role="button" aria-disabled="true" tabindex="-1">
+                        <i class="ti ti-files ms-2" aria-hidden="true"></i>
+                        Documenti
+                     </label>
+                  </div>
+               </li>
+                           <li class="list-group-item list-group-item-action py-1">
+                  <div class="form-check form-switch trigger-filter ITILValidation demo-off" role="button" aria-disabled="true" tabindex="-1">
+                     <input class="form-check-input" type="checkbox" id="timeline-filter-validations" autocomplete="off" checked="" data-itemtype="ITILValidation" disabled="">
+                     <label class="form-check-label demo-off" for="timeline-filter-validations" role="button" aria-disabled="true" tabindex="-1">
+                        <i class="ti ti-thumb-up ms-2" aria-hidden="true"></i>
+                        Convalide
+                     </label>
+                  </div>
+               </li>
+                           <li class="list-group-item list-group-item-action py-1">
+                  <div class="form-check form-switch trigger-filter ITILSolution demo-off" role="button" aria-disabled="true" tabindex="-1">
+                     <input class="form-check-input" type="checkbox" id="timeline-filter-solutions" autocomplete="off" checked="" data-itemtype="ITILSolution" disabled="">
+                     <label class="form-check-label demo-off" for="timeline-filter-solutions" role="button" aria-disabled="true" tabindex="-1">
+                        <i class="ti ti-check ms-2" aria-hidden="true"></i>
+                        Soluzioni
+                     </label>
+                  </div>
+               </li>
+                           <li class="list-group-item list-group-item-action py-1">
+                  <div class="form-check form-switch trigger-filter ITILReminder demo-off" role="button" aria-disabled="true" tabindex="-1">
+                     <input class="form-check-input" type="checkbox" id="timeline-filter-autoreminder" autocomplete="off" checked="" data-itemtype="ITILReminder" disabled="">
+                     <label class="form-check-label demo-off" for="timeline-filter-autoreminder" role="button" aria-disabled="true" tabindex="-1">
+                        <i class="ti ti-refresh-alert ms-2" aria-hidden="true"></i>
+                        Promemoria automatici
+                     </label>
+                  </div>
+               </li>
+                           <li class="list-group-item list-group-item-action py-1">
+                  <div class="form-check form-switch trigger-filter Log demo-off" role="button" aria-disabled="true" tabindex="-1">
+                     <input class="form-check-input" type="checkbox" id="timeline-filter-logs" autocomplete="off" data-itemtype="Log" disabled="">
+                     <label class="form-check-label demo-off" for="timeline-filter-logs" role="button" aria-disabled="true" tabindex="-1">
+                        <i class="ti ti-history ms-2" aria-hidden="true"></i>
+                        Storico
+                     </label>
+                  </div>
+               </li>
+                     </div>
+      </div>
+   </div>
+         <div class="d-inline-block" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Visualizza l'elenco delle cose da fare">
+         <button type="button" class="btn btn-icon btn-ghost-secondary view-timeline-todo-list me-1 demo-off" aria-label="Visualizza l'elenco delle cose da fare" data-testid="view-todo-list" aria-disabled="true" tabindex="-1">
+            <i class="ti ti-list-check" aria-hidden="true"></i>
+         </button>
+      </div>
+   </div>
+                          </div>
+               <div class="form-buttons col-lg d-flex justify-content-between ms-auto ms-lg-0 my-n2 py-2 pe-3 card-footer border-top-0 position-relative">
+            <span class="d-none d-lg-block ms-n3" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Attiva/disattiva la larghezza dei pannelli">
+               <button type="button" class="switch-panel-width btn btn-icon btn-ghost-secondary px-0 demo-off" aria-label="Attiva/disattiva la larghezza dei pannelli" aria-disabled="true" tabindex="-1">
+                  <i class="ti ti-caret-left-filled" aria-hidden="true"></i>
+               </button>
+               <button type="button" class="collapse-panel btn btn-icon btn-ghost-secondary px-0 mr-1 demo-off" aria-label="Riduci" aria-disabled="true" tabindex="-1">
+                  <i class="ti ti-caret-right-filled" aria-hidden="true"></i>
+               </button>
+            </span>
+            <span>
+                                          <div class="btn-group flex-row-reverse" role="group" id="right-actions" data-testid="right-actions" style="display:flex">
+                                       <button class="btn btn-primary btn-square demo-off" type="submit" name="update" form="itil-form" data-bs-placement="top" aria-label="Salva" aria-disabled="true" tabindex="-1">
+                        <i class="ti ti-device-floppy" aria-hidden="true"></i>
+                        <span class="d-none d-xl-block">Salva</span>
+                     </button>
+         <div class="d-none d-sm-block btn-group " aria-labelledby="single-action" data-bs-toggle="tooltip" data-bs-placement="top">
+   <button class="btn btn-icon btn-outline-secondary demo-off" type="button" id="single-action" aria-haspopup="true" aria-expanded="false" aria-disabled="true" tabindex="-1">
+      <i class="ti ti-dots-vertical" aria-hidden="true"></i>
+         </button>
+   <div id="single-ma-action-menu" class="dropdown-menu dropdown-menu-end dropdown-menu-arrow mt-2">
+               <a class="dropdown-item demo-off" data-action="MassiveAction:clone" role="button" aria-disabled="true" tabindex="-1"><i class="ti ti-copy" aria-hidden="true"></i>Duplica</a>
+               <a class="dropdown-item demo-off" data-action="Ticket:merge_as_followup" role="button" aria-disabled="true" tabindex="-1"><i class="ti ti-git-merge" aria-hidden="true"></i>Unisci come commento</a>
+               <a class="dropdown-item demo-off" data-action="Item_Ticket:add_item" role="button" aria-disabled="true" tabindex="-1"><i class="ti ti-plus" aria-hidden="true"></i>Aggiungi un elemento</a>
+               <a class="dropdown-item demo-off" data-action="TicketValidation:submit_validation" role="button" aria-disabled="true" tabindex="-1"><i class="ti ti-thumb-up" aria-hidden="true"></i>Richiesta di convalida</a>
+               <a class="dropdown-item demo-off" data-action="ProjectTask_Ticket:add" role="button" aria-disabled="true" tabindex="-1"><i class="ti ti-link" aria-hidden="true"></i>Collega attività di progetto</a>
+               <a class="dropdown-item demo-off" data-action="Ticket:add_contract" role="button" aria-disabled="true" tabindex="-1"><i class="ti ti-writing-sign" aria-hidden="true"></i>Aggiungi contratto</a>
+               <a class="dropdown-item demo-off" data-action="KnowbaseItem_Item:add" role="button" aria-disabled="true" tabindex="-1"><i class="ti ti-link" aria-hidden="true"></i>Collega l'articolo nella base di conoscenza</a>
+               <a class="dropdown-item demo-off" data-action="Document_Item:add" role="button" aria-disabled="true" tabindex="-1"><i class="ti ti-file-plus" aria-hidden="true"></i>Aggiungi un documento</a>
+         </div>
+</div>
+                                                               <button class="btn btn-outline-danger btn-square demo-off" type="submit" name="delete" form="itil-form" data-bs-placement="top" aria-label="Cestina" aria-disabled="true" tabindex="-1">
+                           <i class="ti ti-trash" aria-hidden="true"></i>
+                        </button>
+                                                      </div>
+                        </span>
+         </div>
+   </div>
+</div>
+    </div>
+<form class="d-none" id="linked_itilobjects_563796010" data-submit-once="">
+</form>
+   <form class="d-none" id="addme_as_requester_563796010" data-submit-once="">
+   </form>
+   <form class="d-none" id="addme_as_observer_563796010" data-submit-once="">
+   </form>
+   <form class="d-none" id="addme_as_assign_563796010" data-submit-once="">
+   </form>
+<form name="massaction_563796010" id="massaction_563796010" data-submit-once="">
+   <div id="massive_container_563796010"></div>
+</form>
+</div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab-Ticket_4-829941927"></div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab-TicketValidation_1-1935187198"></div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab-KnowbaseItem_Item_1-569030869"></div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab-Item_Ticket_1-1129148311"></div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab-TicketCost_1-211578433"></div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab-Itil_Project_1-1456518944"></div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab-ProjectTask_Ticket_1-2030360733"></div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab-Problem_Ticket_1-2031688652"></div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab-Change_Ticket_1-633505560"></div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab-Ticket_Contract_1-994340985"></div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab-Log_1-1499315977"></div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab--1-838415294"></div></div></div></div></div></div></div>
+            </div></main>          </div>       </div>    </div>
+<div class="flatpickr-calendar hasWeeks hasTime animate" tabindex="-1" id="date_563796010_input_calendar" style="width: 351px;"><div class="flatpickr-months"><span class="flatpickr-prev-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M5.207 8.471l7.146 7.147-0.707 0.707-7.853-7.854 7.854-7.853 0.707 0.707-7.147 7.146z"></path></svg></span><div class="flatpickr-month"><div class="flatpickr-current-month"><select class="flatpickr-monthDropdown-months" aria-label="Month" tabindex="-1" disabled=""><option class="flatpickr-monthDropdown-month" value="0" tabindex="-1">Gennaio</option><option class="flatpickr-monthDropdown-month" value="1" tabindex="-1">Febbraio</option><option class="flatpickr-monthDropdown-month" value="2" tabindex="-1">Marzo</option><option class="flatpickr-monthDropdown-month" value="3" tabindex="-1">Aprile</option><option class="flatpickr-monthDropdown-month" value="4" tabindex="-1">Maggio</option><option class="flatpickr-monthDropdown-month" value="5" tabindex="-1">Giugno</option><option class="flatpickr-monthDropdown-month" value="6" tabindex="-1">Luglio</option><option class="flatpickr-monthDropdown-month" value="7" tabindex="-1">Agosto</option><option class="flatpickr-monthDropdown-month" value="8" tabindex="-1">Settembre</option><option class="flatpickr-monthDropdown-month" value="9" tabindex="-1">Ottobre</option><option class="flatpickr-monthDropdown-month" value="10" tabindex="-1" selected="">Novembre</option><option class="flatpickr-monthDropdown-month" value="11" tabindex="-1">Dicembre</option></select><div class="numInputWrapper"><input class="numInput cur-year" type="number" tabindex="-1" aria-label="Year" value="2026" disabled=""><span class="arrowUp"></span><span class="arrowDown"></span></div></div></div><span class="flatpickr-next-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M13.207 8.472l-7.854 7.854-0.707-0.707 7.146-7.146-7.146-7.148 0.707-0.707 7.854 7.854z"></path></svg></span></div><div class="flatpickr-innerContainer"><div class="flatpickr-weekwrapper"><span class="flatpickr-weekday">Se</span><div class="flatpickr-weeks"><span class="flatpickr-day">44</span><span class="flatpickr-day">45</span><span class="flatpickr-day">46</span><span class="flatpickr-day">47</span><span class="flatpickr-day">48</span><span class="flatpickr-day">49</span></div></div><div class="flatpickr-rContainer"><div class="flatpickr-weekdays"><div class="flatpickr-weekdaycontainer">
+      <span class="flatpickr-weekday">
+        Lun</span><span class="flatpickr-weekday">Mar</span><span class="flatpickr-weekday">Mer</span><span class="flatpickr-weekday">Gio</span><span class="flatpickr-weekday">Ven</span><span class="flatpickr-weekday">Sab</span><span class="flatpickr-weekday">Dom
+      </span>
+      </div></div><div class="flatpickr-days" tabindex="-1" style="width: 309px;"><div class="dayContainer"><span class="flatpickr-day prevMonthDay" aria-label="Ottobre 26, 2026" tabindex="-1">26</span><span class="flatpickr-day prevMonthDay" aria-label="Ottobre 27, 2026" tabindex="-1">27</span><span class="flatpickr-day prevMonthDay" aria-label="Ottobre 28, 2026" tabindex="-1">28</span><span class="flatpickr-day prevMonthDay" aria-label="Ottobre 29, 2026" tabindex="-1">29</span><span class="flatpickr-day prevMonthDay" aria-label="Ottobre 30, 2026" tabindex="-1">30</span><span class="flatpickr-day prevMonthDay" aria-label="Ottobre 31, 2026" tabindex="-1">31</span><span class="flatpickr-day" aria-label="Novembre 1, 2026" tabindex="-1">1</span><span class="flatpickr-day" aria-label="Novembre 2, 2026" tabindex="-1">2</span><span class="flatpickr-day" aria-label="Novembre 3, 2026" tabindex="-1">3</span><span class="flatpickr-day" aria-label="Novembre 4, 2026" tabindex="-1">4</span><span class="flatpickr-day" aria-label="Novembre 5, 2026" tabindex="-1">5</span><span class="flatpickr-day" aria-label="Novembre 6, 2026" tabindex="-1">6</span><span class="flatpickr-day" aria-label="Novembre 7, 2026" tabindex="-1">7</span><span class="flatpickr-day" aria-label="Novembre 8, 2026" tabindex="-1">8</span><span class="flatpickr-day" aria-label="Novembre 9, 2026" tabindex="-1">9</span><span class="flatpickr-day" aria-label="Novembre 10, 2026" tabindex="-1">10</span><span class="flatpickr-day" aria-label="Novembre 11, 2026" tabindex="-1">11</span><span class="flatpickr-day" aria-label="Novembre 12, 2026" tabindex="-1">12</span><span class="flatpickr-day" aria-label="Novembre 13, 2026" tabindex="-1">13</span><span class="flatpickr-day" aria-label="Novembre 14, 2026" tabindex="-1">14</span><span class="flatpickr-day" aria-label="Novembre 15, 2026" tabindex="-1">15</span><span class="flatpickr-day" aria-label="Novembre 16, 2026" tabindex="-1">16</span><span class="flatpickr-day" aria-label="Novembre 17, 2026" tabindex="-1">17</span><span class="flatpickr-day" aria-label="Novembre 18, 2026" tabindex="-1">18</span><span class="flatpickr-day" aria-label="Novembre 19, 2026" tabindex="-1">19</span><span class="flatpickr-day" aria-label="Novembre 20, 2026" tabindex="-1">20</span><span class="flatpickr-day" aria-label="Novembre 21, 2026" tabindex="-1">21</span><span class="flatpickr-day" aria-label="Novembre 22, 2026" tabindex="-1">22</span><span class="flatpickr-day" aria-label="Novembre 23, 2026" tabindex="-1">23</span><span class="flatpickr-day" aria-label="Novembre 24, 2026" tabindex="-1">24</span><span class="flatpickr-day" aria-label="Novembre 25, 2026" tabindex="-1">25</span><span class="flatpickr-day" aria-label="Novembre 26, 2026" tabindex="-1">26</span><span class="flatpickr-day" aria-label="Novembre 27, 2026" tabindex="-1">27</span><span class="flatpickr-day" aria-label="Novembre 28, 2026" tabindex="-1">28</span><span class="flatpickr-day" aria-label="Novembre 29, 2026" tabindex="-1">29</span><span class="flatpickr-day selected" aria-label="Novembre 30, 2026" tabindex="-1">30</span><span class="flatpickr-day nextMonthDay" aria-label="Dicembre 1, 2026" tabindex="-1">1</span><span class="flatpickr-day nextMonthDay" aria-label="Dicembre 2, 2026" tabindex="-1">2</span><span class="flatpickr-day nextMonthDay" aria-label="Dicembre 3, 2026" tabindex="-1">3</span><span class="flatpickr-day nextMonthDay" aria-label="Dicembre 4, 2026" tabindex="-1">4</span><span class="flatpickr-day nextMonthDay" aria-label="Dicembre 5, 2026" tabindex="-1">5</span><span class="flatpickr-day nextMonthDay" aria-label="Dicembre 6, 2026" tabindex="-1">6</span></div></div></div></div><div class="flatpickr-time time24hr hasSeconds" tabindex="-1"><div class="numInputWrapper"><input class="numInput flatpickr-hour" type="number" aria-label="Hour" tabindex="-1" step="1" min="0" max="23" maxlength="2" value="09" disabled=""><span class="arrowUp"></span><span class="arrowDown"></span></div><span class="flatpickr-time-separator">:</span><div class="numInputWrapper"><input class="numInput flatpickr-minute" type="number" aria-label="Minute" tabindex="-1" step="5" min="0" max="59" maxlength="2" value="15" disabled=""><span class="arrowUp"></span><span class="arrowDown"></span></div><span class="flatpickr-time-separator">:</span><div class="numInputWrapper"><input class="numInput flatpickr-second" type="number" step="5" min="0" max="59" maxlength="2" value="00" disabled=""><span class="arrowUp"></span><span class="arrowDown"></span></div></div></div><div class="flatpickr-calendar hasWeeks hasTime animate" tabindex="-1" id="solvedate_563796010_input_calendar" style="width: 351px;"><div class="flatpickr-months"><span class="flatpickr-prev-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M5.207 8.471l7.146 7.147-0.707 0.707-7.853-7.854 7.854-7.853 0.707 0.707-7.147 7.146z"></path></svg></span><div class="flatpickr-month"><div class="flatpickr-current-month"><select class="flatpickr-monthDropdown-months" aria-label="Month" tabindex="-1" disabled=""><option class="flatpickr-monthDropdown-month" value="0" tabindex="-1">Gennaio</option><option class="flatpickr-monthDropdown-month" value="1" tabindex="-1">Febbraio</option><option class="flatpickr-monthDropdown-month" value="2" tabindex="-1">Marzo</option><option class="flatpickr-monthDropdown-month" value="3" tabindex="-1">Aprile</option><option class="flatpickr-monthDropdown-month" value="4" tabindex="-1">Maggio</option><option class="flatpickr-monthDropdown-month" value="5" tabindex="-1">Giugno</option><option class="flatpickr-monthDropdown-month" value="6" tabindex="-1">Luglio</option><option class="flatpickr-monthDropdown-month" value="7" tabindex="-1">Agosto</option><option class="flatpickr-monthDropdown-month" value="8" tabindex="-1">Settembre</option><option class="flatpickr-monthDropdown-month" value="9" tabindex="-1">Ottobre</option><option class="flatpickr-monthDropdown-month" value="10" tabindex="-1" selected="">Novembre</option><option class="flatpickr-monthDropdown-month" value="11" tabindex="-1">Dicembre</option></select><div class="numInputWrapper"><input class="numInput cur-year" type="number" tabindex="-1" aria-label="Year" value="2026" disabled=""><span class="arrowUp"></span><span class="arrowDown"></span></div></div></div><span class="flatpickr-next-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M13.207 8.472l-7.854 7.854-0.707-0.707 7.146-7.146-7.146-7.148 0.707-0.707 7.854 7.854z"></path></svg></span></div><div class="flatpickr-innerContainer"><div class="flatpickr-weekwrapper"><span class="flatpickr-weekday">Se</span><div class="flatpickr-weeks"><span class="flatpickr-day">44</span><span class="flatpickr-day">45</span><span class="flatpickr-day">46</span><span class="flatpickr-day">47</span><span class="flatpickr-day">48</span><span class="flatpickr-day">49</span></div></div><div class="flatpickr-rContainer"><div class="flatpickr-weekdays"><div class="flatpickr-weekdaycontainer">
+      <span class="flatpickr-weekday">
+        Lun</span><span class="flatpickr-weekday">Mar</span><span class="flatpickr-weekday">Mer</span><span class="flatpickr-weekday">Gio</span><span class="flatpickr-weekday">Ven</span><span class="flatpickr-weekday">Sab</span><span class="flatpickr-weekday">Dom
+      </span>
+      </div></div><div class="flatpickr-days" tabindex="-1" style="width: 309px;"><div class="dayContainer"><span class="flatpickr-day prevMonthDay" aria-label="Ottobre 26, 2026" tabindex="-1">26</span><span class="flatpickr-day prevMonthDay" aria-label="Ottobre 27, 2026" tabindex="-1">27</span><span class="flatpickr-day prevMonthDay" aria-label="Ottobre 28, 2026" tabindex="-1">28</span><span class="flatpickr-day prevMonthDay" aria-label="Ottobre 29, 2026" tabindex="-1">29</span><span class="flatpickr-day prevMonthDay" aria-label="Ottobre 30, 2026" tabindex="-1">30</span><span class="flatpickr-day prevMonthDay" aria-label="Ottobre 31, 2026" tabindex="-1">31</span><span class="flatpickr-day" aria-label="Novembre 1, 2026" tabindex="-1">1</span><span class="flatpickr-day" aria-label="Novembre 2, 2026" tabindex="-1">2</span><span class="flatpickr-day" aria-label="Novembre 3, 2026" tabindex="-1">3</span><span class="flatpickr-day" aria-label="Novembre 4, 2026" tabindex="-1">4</span><span class="flatpickr-day" aria-label="Novembre 5, 2026" tabindex="-1">5</span><span class="flatpickr-day" aria-label="Novembre 6, 2026" tabindex="-1">6</span><span class="flatpickr-day" aria-label="Novembre 7, 2026" tabindex="-1">7</span><span class="flatpickr-day" aria-label="Novembre 8, 2026" tabindex="-1">8</span><span class="flatpickr-day" aria-label="Novembre 9, 2026" tabindex="-1">9</span><span class="flatpickr-day" aria-label="Novembre 10, 2026" tabindex="-1">10</span><span class="flatpickr-day" aria-label="Novembre 11, 2026" tabindex="-1">11</span><span class="flatpickr-day" aria-label="Novembre 12, 2026" tabindex="-1">12</span><span class="flatpickr-day" aria-label="Novembre 13, 2026" tabindex="-1">13</span><span class="flatpickr-day" aria-label="Novembre 14, 2026" tabindex="-1">14</span><span class="flatpickr-day" aria-label="Novembre 15, 2026" tabindex="-1">15</span><span class="flatpickr-day" aria-label="Novembre 16, 2026" tabindex="-1">16</span><span class="flatpickr-day" aria-label="Novembre 17, 2026" tabindex="-1">17</span><span class="flatpickr-day" aria-label="Novembre 18, 2026" tabindex="-1">18</span><span class="flatpickr-day" aria-label="Novembre 19, 2026" tabindex="-1">19</span><span class="flatpickr-day" aria-label="Novembre 20, 2026" tabindex="-1">20</span><span class="flatpickr-day" aria-label="Novembre 21, 2026" tabindex="-1">21</span><span class="flatpickr-day" aria-label="Novembre 22, 2026" tabindex="-1">22</span><span class="flatpickr-day" aria-label="Novembre 23, 2026" tabindex="-1">23</span><span class="flatpickr-day" aria-label="Novembre 24, 2026" tabindex="-1">24</span><span class="flatpickr-day" aria-label="Novembre 25, 2026" tabindex="-1">25</span><span class="flatpickr-day" aria-label="Novembre 26, 2026" tabindex="-1">26</span><span class="flatpickr-day" aria-label="Novembre 27, 2026" tabindex="-1">27</span><span class="flatpickr-day" aria-label="Novembre 28, 2026" tabindex="-1">28</span><span class="flatpickr-day" aria-label="Novembre 29, 2026" tabindex="-1">29</span><span class="flatpickr-day selected" aria-label="Novembre 30, 2026" tabindex="-1">30</span><span class="flatpickr-day nextMonthDay" aria-label="Dicembre 1, 2026" tabindex="-1">1</span><span class="flatpickr-day nextMonthDay" aria-label="Dicembre 2, 2026" tabindex="-1">2</span><span class="flatpickr-day nextMonthDay" aria-label="Dicembre 3, 2026" tabindex="-1">3</span><span class="flatpickr-day nextMonthDay" aria-label="Dicembre 4, 2026" tabindex="-1">4</span><span class="flatpickr-day nextMonthDay" aria-label="Dicembre 5, 2026" tabindex="-1">5</span><span class="flatpickr-day nextMonthDay" aria-label="Dicembre 6, 2026" tabindex="-1">6</span></div></div></div></div><div class="flatpickr-time time24hr hasSeconds" tabindex="-1"><div class="numInputWrapper"><input class="numInput flatpickr-hour" type="number" aria-label="Hour" tabindex="-1" step="1" min="0" max="23" maxlength="2" value="11" disabled=""><span class="arrowUp"></span><span class="arrowDown"></span></div><span class="flatpickr-time-separator">:</span><div class="numInputWrapper"><input class="numInput flatpickr-minute" type="number" aria-label="Minute" tabindex="-1" step="5" min="0" max="59" maxlength="2" value="15" disabled=""><span class="arrowUp"></span><span class="arrowDown"></span></div><span class="flatpickr-time-separator">:</span><div class="numInputWrapper"><input class="numInput flatpickr-second" type="number" step="5" min="0" max="59" maxlength="2" value="00" disabled=""><span class="arrowUp"></span><span class="arrowDown"></span></div></div></div>
+<div class="demo-avviso" role="status" hidden>Nella demo questa funzione è spenta.</div>
+<script src="demo.js"></script>
+</body>
+</html>

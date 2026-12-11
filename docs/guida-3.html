@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="it" data-glpi-theme="auror" data-glpi-theme-dark="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Base di conoscenza - Fattura bloccata nell'ERP: controlli prima di aprire un ticket · Demo helpdesk GLPI</title>
+<link rel="stylesheet" href="risorse/lib_base.min.css">
+<link rel="stylesheet" href="risorse/lib_leaflet.min.css">
+<link rel="stylesheet" href="risorse/lib_flatpickr.min.css">
+<link rel="stylesheet" href="risorse/lib_flatpickr_themes_dark.min.css">
+<link rel="stylesheet" href="risorse/lib_photoswipe.min.css">
+<link rel="stylesheet" href="risorse/lib_tabler.min.css">
+<link rel="stylesheet" href="risorse/css_compiled_css_glpi.min.css">
+<link rel="stylesheet" href="risorse/css_compiled_css_core_palettes.min.css">
+<style> </style>
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class=" vertical-layout  central">
+<p class="demo-barra"><span><strong>Demo in sola lettura.</strong> Azienda e richieste inventate, situazione all'11 dicembre 2026.</span> <a href="https://github.com/IlCivez/glpi-helpdesk">Come è configurato</a></p>
+
+   <div class="skip-links">
+      <a class="visually-hidden-focusable skip-link" href="#page">Vai al contenuto principale</a>
+   </div>
+   <div class="page">
+            <aside class="navbar navbar-vertical navbar-expand-lg sticky-lg-top sidebar" data-testid="sidebar" aria-label="Barra laterale">
+         <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-label="Attiva/disattiva la navigazione" id="apri-menu" aria-expanded="false">
+               <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+            <a href="index.html" accesskey="1" title="Pagina principale" class="navbar-brand">
+               <span class="glpi-logo"></span>
+               <span class="visually-hidden">Pagina principale</span>
+            </a>
+                           <span class="d-none d-lg-inline-block">
+               </span>
+                                          <div class="d-lg-none">
+<div class="btn-group">
+         </div>
+               </div>
+                           <nav class="collapse navbar-collapse" id="navbar-menu" aria-label="Navigazione principale" tabindex="-1">
+                   <span class="d-inline-block d-lg-none ms-2">
+                   </span>
+<ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="index.html"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i><span class="menu-label">Chiamate aperte</span></a></li><li class="nav-item"><a class="nav-link" href="tutte.html"><i class="ti ti-list me-1" aria-hidden="true"></i><span class="menu-label">Tutte le chiamate</span></a></li><li class="nav-item"><a class="nav-link" href="cruscotto.html"><i class="ti ti-dashboard me-1" aria-hidden="true"></i><span class="menu-label">Cruscotto</span></a></li><li class="nav-item"><a class="nav-link" href="statistiche.html"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i><span class="menu-label">Statistiche</span></a></li><li class="nav-item"><a class="nav-link" href="regole.html"><i class="ti ti-book me-1" aria-hidden="true"></i><span class="menu-label">Regole</span></a></li><li class="nav-item"><a class="nav-link" href="tempi.html"><i class="ti ti-clock me-1" aria-hidden="true"></i><span class="menu-label">Tempi di risposta</span></a></li><li class="nav-item"><a class="nav-link" href="categorie.html"><i class="ti ti-tags me-1" aria-hidden="true"></i><span class="menu-label">Categorie</span></a></li><li class="nav-item active"><a class="nav-link active" href="guida-1.html" aria-current="page"><i class="ti ti-lifebuoy me-1" aria-hidden="true"></i><span class="menu-label">Guide</span></a></li></ul>
+                                                      <p class="text-start">
+                  </p>
+               </nav>
+                     </div>
+      </aside>
+      <header class="navbar d-print-none sticky-lg-top shadow-sm navbar-light navbar-expand-md" data-testid="main-header" role="banner">
+                  <div class="header-container container-fluid flex-xl-nowrap pe-xl-0 ">
+<nav aria-label="Percorso di navigazione">
+   <ol class="breadcrumb breadcrumb-alternate pe-1 pe-sm-3">
+      <li class="breadcrumb-item text-truncate">
+      <a href="index.html" class="d-inline-flex align-items-center gap-1">
+            <i class="ti ti-home-2" aria-hidden="true"></i>
+            Pagina principale
+         </a>
+      </li>
+            <li class="breadcrumb-item text-truncate">
+      <a class="d-inline-flex align-items-center gap-1 demo-off" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-briefcase" aria-hidden="true"></i>
+                        Utilità
+         </a>
+      </li>
+                                       <li class="breadcrumb-item text-truncate">
+            <a href="guida-1.html" class="d-inline-flex align-items-center gap-1" aria-current="page">
+                                  <i class="ti ti-lifebuoy" aria-hidden="true"></i>
+                              Base di conoscenza
+            </a>
+         </li>
+         </ol>
+</nav>
+                <div class="ms-lg-auto d-none d-lg-block flex-grow-1 flex-lg-grow-0">
+                </div>
+            <div class="ms-md-4 d-none d-lg-block">
+<div class="btn-group">
+         </div>
+            </div>
+         </div>
+      </header>
+      <div class="page-wrapper mb-0">
+         <div class="page-body container-fluid ">
+            <main role="main" id="page" class="legacy" tabindex="-1">
+<div class="d-flex flex-column"><div class="row">
+<div class="col"><div id="navigationheader" class="navigationheader justify-content-sm-between "><div class="pagination-left"><a href="guida-1.html" class="btn btn-sm btn-icon btn-ghost-secondary me-2" data-bs-toggle="tooltip" data-bs-placement="bottom" aria-label="Lista">
+                  <i class="ti ti-list-search fs-2" aria-hidden="true"></i>
+               </a><a class="btn btn-sm btn-icon btn-ghost-secondary me-2 bs-invisible demo-off" data-bs-placement="bottom" aria-label="Primo" aria-disabled="true" tabindex="-1">
+                 <i class="fs-2 ti ti-chevrons-left" aria-hidden="true"></i>
+              </a><a id="previouspage" class="btn btn-sm btn-icon btn-ghost-secondary me-2 bs-invisible demo-off" data-bs-placement="bottom" aria-label="Precedente" aria-disabled="true" tabindex="-1">
+                 <i class="fs-2 ti ti-chevron-left" aria-hidden="true"></i>
+              </a></div>
+   <form name="massaction_1899063521" id="massaction_1899063521" data-submit-once="">
+      <div id="massive_container_1899063521"></div>
+   </form>
+<div id="header_1899063521" class="card-header main-header d-flex flex-wrap flex-md-nowrap me-2 mt-n2 align-items-stretch  align-self-end  flex-grow-1" style="min-width: 100px;">
+      <h1 class="card-title d-flex align-items-center ps-0 ps-sm-5">
+         </h1>
+         <div class="d-none d-sm-block btn-group ms-auto" aria-labelledby="single-action">
+   <button class="btn dropdown-toggle btn-outline-secondary demo-off" type="button" id="single-action" aria-haspopup="true" aria-expanded="false" aria-disabled="true" tabindex="-1">
+      <i class="ti ti-dots-vertical" aria-hidden="true"></i>
+               <span>Azioni</span>
+         </button>
+   <div id="single-ma-action-menu" class="dropdown-menu dropdown-menu-end dropdown-menu-arrow mt-2">
+               <a class="dropdown-item demo-off" data-action="MassiveAction:clone" role="button" aria-disabled="true" tabindex="-1"><i class="ti ti-copy" aria-hidden="true"></i>Duplica</a>
+         </div>
+</div>
+</div>
+<div class="pagination-right"><span class="py-1 px-3 bs-invisible">1/0</span><a id="nextpage" class="btn btn-sm btn-icon btn-ghost-secondary ms-2 bs-invisible demo-off" data-bs-placement="bottom" aria-label="Successivo" aria-disabled="true" tabindex="-1"><i class="fs-2 ti ti-chevron-right" aria-hidden="true"></i>
+                </a><a class="btn btn-sm btn-icon btn-ghost-secondary ms-2 bs-invisible demo-off" data-bs-placement="bottom" aria-label="Ultimo" aria-disabled="true" tabindex="-1"><i class="fs-2 ti ti-chevrons-right" aria-hidden="true"></i></a></div></div><div class="row"><aside class="col card border-radius-0 p-0 kb-aside-animated" data-main-page-aside="knowbaseitem">
+<div class="kb-aside-resizer" data-glpi-kb-aside-resizer="" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="kb-aside-body" aria-label="Resize articles list" aria-valuemin="300" title="Drag to resize, double-click to reset" aria-valuenow="300" aria-valuemax="592"></div>
+<div class="kb-aside-rail align-items-center pt-2" data-glpi-kb-aside-rail="">
+    <button type="button" class="btn btn-icon btn-ghost-secondary demo-off" data-glpi-kb-aside-expand="" aria-controls="kb-aside-body" aria-label="Show articles list" data-bs-placement="right" aria-expanded="true" aria-disabled="true" tabindex="-1">
+        <i class="ti ti-layout-sidebar-left-expand" aria-hidden="true"></i>
+    </button>
+</div>
+<div id="kb-aside-body" data-glpi-kb-aside-body="">
+<div class="card-header flex-column align-items-start" data-glpi-kb-aside-header="" data-glpi-kb-aside-header-no-border="">
+    <div class="d-flex align-items-center w-100 mb-3">
+        <h3 class="card-title fw-bold mb-0 flex-grow-1">Articoli</h3>
+        <button type="button" class="btn btn-icon btn-ghost-secondary demo-off" data-glpi-kb-aside-collapse="" aria-controls="kb-aside-body" aria-expanded="true" aria-label="Collapse articles list" data-bs-placement="bottom" aria-disabled="true" tabindex="-1">
+            <i class="ti ti-layout-sidebar-left-collapse" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div class="input-icon mb-2">
+        <input type="text" value="" class="form-control" placeholder="Cerca..." aria-label="Cerca articoli" data-glpi-kb-aside-search-input="" disabled="">
+        <button class="input-icon-addon border-0 bg-transparent demo-off" data-glpi-kb-aside-search-clear="" disabled="true" aria-label="Cancella ricerca" aria-disabled="true" tabindex="-1">
+            <span class="ti ti-search" data-glpi-kb-aside-search-icon="" aria-hidden="true"></span>
+        </button>
+    </div>
+</div>
+<div class="card-body flex-grow-0" data-glpi-kb-aside-favorites="" data-testid="kb-aside-favorites" data-glpi-kb-aside-favorites-hidden="">
+    <h4 class="card-title fw-bold fs-4">
+        <i class="ti ti-star-filled me-1 fs-5 text-yellow" aria-hidden="true"></i>
+        Preferiti
+    </h4>
+        <ul class="kb-tree ps-0" aria-label="Favorite articles">
+                                                                        <li data-glpi-kb-article-id="3" data-glpi-kb-favorite-current="pending" data-glpi-kb-article-current="" aria-current="page" class="article ">
+        <div class="article-line d-flex align-items-center mb-2">
+                        <a class="text-body text-hover-link text-truncate flex-grow-1 " href="guida-3.html" draggable="false">
+                <span data-glpi-kb-article-illustration="" data-testid="kb-illustration">
+                                    </span>
+                <span data-glpi-kb-article-title="">Fattura bloccata nell'ERP: controlli prima di aprire un ticket</span>
+            </a>
+                                                        <div class="dropdown cursor-pointer d-flex align-items-center">
+        <button type="button" class="border-0 bg-transparent p-0 text-reset lh-1 demo-off" data-glpi-kb-dots="" aria-expanded="false" aria-label="Più azioni" title="Più azioni" aria-disabled="true" tabindex="-1">
+            <i class="fs-08x ti ti-dots-vertical " aria-hidden="true"></i>
+        </button>
+    </div>
+                    </div>
+            </li>
+                                    </ul>
+</div>
+<div class="card-body" data-glpi-kb-aside-tree="" data-glpi-kb-root-id="1" data-testid="aside-tree">
+        <ul class="kb-tree ps-0" data-testid="kb-aside-tree-list" aria-label="Tutti gli articoli">
+                                                <li data-glpi-kb-article-id="1" data-glpi-kb-aside-category="" role="group" aria-label="Home" class="article node">
+        <div class="article-line d-flex align-items-center mb-2" data-glpi-kb-aside-category-header="">
+                        <a class="text-body text-hover-link text-truncate flex-grow-1 fw-bold" href="guida-1.html" draggable="false">
+                <span data-glpi-kb-article-illustration="" data-testid="kb-illustration">
+                                    </span>
+                <span data-glpi-kb-article-title="">Home</span>
+            </a>
+                            <button type="button" class="d-flex align-items-center ms-2 p-1 text-secondary border-0 bg-transparent demo-off" data-glpi-kb-aside-category-add="1" aria-label="Create an article under Home" title="Create a child article under Home" aria-disabled="true" tabindex="-1">
+                    <i class="ti ti-plus" aria-hidden="true"></i>
+                </button>
+                                            </div>
+                                <ul data-glpi-kb-root-children="">
+                                                        <li data-glpi-kb-article-id="4" data-glpi-kb-aside-category="" data-glpi-kb-aside-category-collapsed="" role="group" aria-label="Come si sceglie la priorità" class="article node">
+        <div class="article-line d-flex align-items-center mb-2" data-glpi-kb-aside-category-header="">
+                        <a class="text-body text-hover-link text-truncate flex-grow-1 " href="guida-4.html" draggable="false">
+                <span data-glpi-kb-article-illustration="" data-testid="kb-illustration">
+                                    </span>
+                <span data-glpi-kb-article-title="">Come si sceglie la priorità</span>
+            </a>
+                            <button type="button" class="d-flex align-items-center ms-2 p-1 text-secondary border-0 bg-transparent demo-off" data-glpi-kb-aside-category-add="4" aria-label="Create an article under Come si sceglie la priorità" title="Create a child article under Come si sceglie la priorità" aria-disabled="true" tabindex="-1">
+                    <i class="ti ti-plus" aria-hidden="true"></i>
+                </button>
+                                                        <div class="dropdown cursor-pointer d-flex align-items-center">
+        <button type="button" class="border-0 bg-transparent p-0 text-reset lh-1 demo-off" data-glpi-kb-dots="" aria-expanded="false" aria-label="Più azioni" title="Più azioni" aria-disabled="true" tabindex="-1">
+            <i class="fs-08x ti ti-dots-vertical " aria-hidden="true"></i>
+        </button>
+    </div>
+                    </div>
+                                <ul>
+            </ul>
+            </li>
+                                    <li data-glpi-kb-article-id="3" data-glpi-kb-aside-category="" role="group" aria-label="Fattura bloccata nell'ERP: controlli prima di aprire un ticket" data-glpi-kb-article-current="" aria-current="page" class="article node">
+        <div class="article-line d-flex align-items-center mb-2" data-glpi-kb-aside-category-header="">
+                        <a class="text-body text-hover-link text-truncate flex-grow-1 " href="guida-3.html" draggable="false">
+                <span data-glpi-kb-article-illustration="" data-testid="kb-illustration">
+                                    </span>
+                <span data-glpi-kb-article-title="">Fattura bloccata nell'ERP: controlli prima di aprire un ticket</span>
+            </a>
+                            <button type="button" class="d-flex align-items-center ms-2 p-1 text-secondary border-0 bg-transparent demo-off" data-glpi-kb-aside-category-add="3" aria-label="Create an article under Fattura bloccata nell'ERP: controlli prima di aprire un ticket" title="Create a child article under Fattura bloccata nell'ERP: controlli prima di aprire un ticket" aria-disabled="true" tabindex="-1">
+                    <i class="ti ti-plus" aria-hidden="true"></i>
+                </button>
+                                                        <div class="dropdown cursor-pointer d-flex align-items-center">
+        <button type="button" class="border-0 bg-transparent p-0 text-reset lh-1 demo-off" data-glpi-kb-dots="" aria-expanded="false" aria-label="Più azioni" title="Più azioni" aria-disabled="true" tabindex="-1">
+            <i class="fs-08x ti ti-dots-vertical " aria-hidden="true"></i>
+        </button>
+    </div>
+                    </div>
+                                <ul>
+            </ul>
+            </li>
+                                    <li data-glpi-kb-article-id="2" data-glpi-kb-aside-category="" data-glpi-kb-aside-category-collapsed="" role="group" aria-label="Password dimenticata: cosa fare" class="article node">
+        <div class="article-line d-flex align-items-center mb-2" data-glpi-kb-aside-category-header="">
+                        <a class="text-body text-hover-link text-truncate flex-grow-1 " href="guida-2.html" draggable="false">
+                <span data-glpi-kb-article-illustration="" data-testid="kb-illustration">
+                                    </span>
+                <span data-glpi-kb-article-title="">Password dimenticata: cosa fare</span>
+            </a>
+                            <button type="button" class="d-flex align-items-center ms-2 p-1 text-secondary border-0 bg-transparent demo-off" data-glpi-kb-aside-category-add="2" aria-label="Create an article under Password dimenticata: cosa fare" title="Create a child article under Password dimenticata: cosa fare" aria-disabled="true" tabindex="-1">
+                    <i class="ti ti-plus" aria-hidden="true"></i>
+                </button>
+                                                        <div class="dropdown cursor-pointer d-flex align-items-center">
+        <button type="button" class="border-0 bg-transparent p-0 text-reset lh-1 demo-off" data-glpi-kb-dots="" aria-expanded="false" aria-label="Più azioni" title="Più azioni" aria-disabled="true" tabindex="-1">
+            <i class="fs-08x ti ti-dots-vertical " aria-hidden="true"></i>
+        </button>
+    </div>
+                    </div>
+                                <ul>
+            </ul>
+            </li>
+            </ul>
+            </li>
+    </ul>
+    <p class="text-muted" data-glpi-kb-aside-no-results="" hidden="">
+        No articles found.
+    </p>
+</div>
+</div>
+</aside><div class="col"><div class="d-flex card-tabs flex-column horizontal"><ul class="nav nav-tabs flex-row d-none d-md-flex" id="tabspanel" role="tablist">
+                        <li class="nav-item " role="presentation">
+                            <a class="nav-link justify-content-between d-none active demo-off" data-bs-target="#tab-KnowbaseItem_1-197834727" aria-label="Base di conoscenza" aria-selected="true" role="tab" aria-disabled="true" tabindex="-1"><span class="d-flex align-items-center"><i class="ti ti-lifebuoy me-2" aria-hidden="true"></i>Base di conoscenza</span></a>
+                        </li>
+                    </ul><select class="form-select border-2 rounded-0 rounded-top d-md-none mb-2" id="tabspanel-select" aria-label="Select a tab" disabled=""><option value="0" selected="">Base di conoscenza</option></select><div class="tab-content p-2 flex-grow-1 card " style="min-height: 150px"><div data-glpi-tab-content="" class="tab-pane fade show active" role="tabpanel" id="tab-KnowbaseItem_1-197834727">
+<div class="d-flex mx-n2 my-n2" data-glpi-knowbase-article="" data-glpi-kb-item-id="3" data-glpi-kb-can-edit="true" data-glpi-kb-can-comment="true" data-glpi-kb-default-language="it_IT" data-glpi-kb-existing-translations="[]" data-testid="kb-article">
+    <article class="col-12 ms-0 px-4 py-3 kb-article" data-glpi-knowbase-article-content="">
+                            <div class="alert alert-info d-none align-items-center mb-3 gap-1" data-testid="translation-mode-alert" data-glpi-kb-translation-alert="">
+                <i class="ti ti-language me-2 fs-3" aria-hidden="true"></i>
+                <span>Translation mode enabled, currently editing</span>
+                <select class="form-select form-select-sm d-inline-block w-auto ms-2 me-auto" data-testid="translation-language-select" data-glpi-kb-translation-language="" disabled="">
+                </select>
+                <button type="button" class="btn btn-sm btn-ghost-danger d-none demo-off" data-testid="translation-delete-btn" data-glpi-kb-translation-delete="" title="Delete this translation" aria-disabled="true" tabindex="-1">
+                    <i class="ti ti-trash" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="btn btn-sm btn-primary me-2 demo-off" data-testid="translation-save-btn" data-glpi-kb-translation-save="" aria-disabled="true" tabindex="-1">
+                    <i class="ti ti-device-floppy me-1" aria-hidden="true"></i>Salva
+                </button>
+                <button type="button" class="btn-close demo-off" data-testid="translation-mode-close" data-glpi-kb-translation-close="" aria-label="Chiudi" aria-disabled="true" tabindex="-1"></button>
+            </div>
+        <div class="d-flex align-items-center mb-1 mt-1">
+                                            <div class="me-2 flex-shrink-0 d-none" data-glpi-kb-illustration-container="">
+<div id="illustration-picker-65730078" data-glpi-illustration-picker="">
+        <div class="kb-illustration-preview d-flex align-items-center justify-content-center rounded illustration-picker-btn" aria-disabled="true" data-glpi-icon-picker-value-preview="" data-glpi-icon-picker-value-preview-title="" data-testid="illustration-picker">
+                <span class="d-block ">
+                        <span class="d-flex align-items-center justify-content-center" data-glpi-icon-picker-value-preview-placeholder="" style="width: 36px; height: 36px;">
+                <i class="ti ti-photo-plus text-muted" style="font-size: 22px;" aria-hidden="true"></i>
+            </span>
+                        <span class="d-block d-none" data-glpi-icon-picker-value-preview-native="" style="width: 36px; height: 36px;">
+                            </span>
+                        <span class="d-block d-none" data-glpi-icon-picker-value-preview-custom="" data-testid="illustration-custom-preview">
+<img width="36px" height="36px" alt="" data-testid="illustration-img" class="align-self-start max-width-unset">
+            </span>
+        </span>
+    </div>
+</div>
+                </div>
+                        <h1 class="fw-bold mb-0 kb-title-editable" data-glpi-kb-subject="" data-testid="subject" data-field="name" data-placeholder="Articolo senza titolo" spellcheck="true">Fattura bloccata nell'ERP: controlli prima di aprire un ticket</h1>
+            <div class="ms-auto d-flex align-items-center gap-2">
+                                                    <div class="dropdown" data-glpi-share-dropdown="">
+                        <button type="button" class="btn btn-outline-secondary demo-off" data-bs-auto-close="outside" aria-expanded="false" aria-label="Condividi" data-glpi-share-button="" data-glpi-itemtype="KnowbaseItem" data-glpi-items-id="3" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-share me-1" aria-hidden="true"></i>Condividi
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end p-3" style="min-width: 360px;" data-glpi-share-menu="" data-bs-popper="static">
+                        </div>
+                    </div>
+                                                    <div class="kb-editor-actions d-flex gap-2">
+                        <button type="button" class="btn btn-outline-secondary demo-off" data-action="toggle-edit" data-testid="edit-button" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-edit me-1" aria-hidden="true"></i>Modifica
+                        </button>
+                        <button type="button" class="btn btn-primary d-none demo-off" data-action="save" data-testid="save-button" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-device-floppy me-1" aria-hidden="true"></i>Salva
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary d-none demo-off" data-action="cancel" data-testid="cancel-button" aria-disabled="true" tabindex="-1">
+                            Annulla
+                        </button>
+                    </div>
+                                        <div class="dropdown cursor-pointer d-flex align-items-center">
+                    <button type="button" class="border-0 bg-transparent p-0 text-reset lh-1 demo-off" data-glpi-kb-dots="" aria-expanded="false" aria-label="Più azioni" title="Più azioni" aria-disabled="true" tabindex="-1">
+                <i class="ti ti-dots-vertical" aria-hidden="true"></i>
+            </button>
+            <ul class="dropdown-menu" data-bs-popper="none">
+                                            <li class="">
+                <button type="button" class="dropdown-item demo-off" aria-label="History" data-glpi-kb-action="LOAD_SIDE_PANEL" data-glpi-kb-action-param-id="3" data-glpi-kb-action-param-key="history" aria-disabled="true" tabindex="-1">
+                    <i class="ti ti-history" aria-hidden="true"></i>
+                    <span>History</span>
+                                            <span class="badge glpi-badge ms-auto" data-testid="history-counter" data-glpi-kb-action-counter="history">1</span>
+                                    </button>
+            </li>
+                                            <li class="">
+                <button type="button" class="dropdown-item demo-off" aria-label="Commenti" data-glpi-kb-action="LOAD_SIDE_PANEL" data-glpi-kb-action-param-id="3" data-glpi-kb-action-param-key="comments" aria-disabled="true" tabindex="-1">
+                    <i class="ti ti-message-circle" aria-hidden="true"></i>
+                    <span>Commenti</span>
+                                            <span class="badge glpi-badge ms-auto" data-testid="comments-counter" data-glpi-kb-action-counter="comments">0</span>
+                                    </button>
+            </li>
+                                            <li class="">
+                <button type="button" class="dropdown-item demo-off" aria-label="Catalogo dei servizi" data-glpi-kb-action="OPEN_MODAL" data-glpi-kb-action-param-id="3" data-glpi-kb-action-param-key="SidePanel/service-catalog" data-glpi-kb-action-param-title="Catalogo dei servizi" data-glpi-kb-action-param-icon="ti ti-library" aria-disabled="true" tabindex="-1">
+                    <i class="ti ti-library" aria-hidden="true"></i>
+                    <span>Catalogo dei servizi</span>
+                                    </button>
+            </li>
+                                            <li class="">
+                <button type="button" class="dropdown-item demo-off" aria-label="Permissions" data-glpi-kb-action="OPEN_MODAL" data-glpi-kb-action-param-id="3" data-glpi-kb-action-param-key="SidePanel/permissions" data-glpi-kb-action-param-title="Permissions" data-glpi-kb-action-param-icon="ti ti-lock" aria-disabled="true" tabindex="-1">
+                    <i class="ti ti-lock" aria-hidden="true"></i>
+                    <span>Permissions</span>
+                                    </button>
+            </li>
+                                            <li class="">
+                <button type="button" class="dropdown-item demo-off" aria-label="Schedule visibility" data-glpi-kb-action="OPEN_MODAL" data-glpi-kb-action-param-id="3" data-glpi-kb-action-param-key="SidePanel/schedule-visibility" data-glpi-kb-action-param-title="Schedule visibility" aria-disabled="true" tabindex="-1">
+                    <i class="ti ti-calendar-clock" aria-hidden="true"></i>
+                    <span>Schedule visibility</span>
+                                    </button>
+            </li>
+                                                                                        <li class="border-top">
+                <button type="button" class="dropdown-item demo-off" aria-label="Add to favorites" data-glpi-kb-action="TOGGLE_FAVORITE" data-glpi-kb-action-param-id="3" data-glpi-kb-action-param-checked="0" aria-disabled="true" tabindex="-1">
+                    <i class="ti ti-star" aria-hidden="true"></i>
+                    <span>Add to favorites</span>
+                                            <span class="form-check form-switch ms-auto mb-0">
+                            <input type="checkbox" class="form-check-input ms-0" disabled="">
+                        </span>
+                                    </button>
+            </li>
+                                            <li class="">
+                <button type="button" class="dropdown-item demo-off" aria-label="Add to FAQ" data-glpi-kb-action="TOGGLE_VALUE" data-glpi-kb-action-param-id="3" data-glpi-kb-action-param-field="is_faq" data-glpi-kb-action-param-checked="1" aria-disabled="true" tabindex="-1">
+                    <i class="ti ti-bookmark" aria-hidden="true"></i>
+                    <span>Add to FAQ</span>
+                                            <span class="form-check form-switch ms-auto mb-0">
+                            <input type="checkbox" class="form-check-input ms-0" checked="" disabled="">
+                        </span>
+                                    </button>
+            </li>
+                                                                                        <li class="border-top">
+                <button type="button" class="dropdown-item text-danger demo-off" aria-label="Delete article" data-glpi-kb-action="DELETE_ARTICLE" data-glpi-kb-action-param-id="3" aria-disabled="true" tabindex="-1">
+                    <i class="ti ti-trash" aria-hidden="true"></i>
+                    <span>Delete article</span>
+                                    </button>
+            </li>
+            </ul>
+            </div>
+            </div>
+        </div>
+                    <div class="text-muted d-flex align-items-center gap-3">
+                                <div class="d-flex align-items-center" data-testid="last-update">
+                    <i class="ti ti-clock me-1 fs-3" aria-hidden="true"></i>
+                    <span>
+                                                                            <span>Aggiornato:</span>
+                            <time data-bs-toggle="tooltip" data-bs-placement="bottom">Ieri</time>
+                            <span>by</span>
+                                            </span>
+                    <address class="mb-0">
+                                                    <span class="badge bg-dark-lt ms-1">
+                                glpi
+                            </span>
+                                            </address>
+                </div>
+                                <div class="d-flex align-items-center">
+                    <i class="ti ti-eye me-1 fs-3" aria-hidden="true"></i>
+                    <span data-testid="views">
+                                                    No views
+                                            </span>
+                </div>
+                                <div class="d-flex align-items-center">
+                    <i class="ti ti-language me-1 fs-3" aria-hidden="true"></i>
+                    <a class="text-muted demo-off" data-testid="translations-count" data-glpi-kb-toggle-translation-mode="" aria-disabled="true" tabindex="-1">
+                        0 translations
+                    </a>
+                </div>
+                                <div class="d-flex align-items-center d-none" data-kb-documents-count-container="">
+                    <i class="ti ti-paperclip me-1 fs-3" aria-hidden="true"></i>
+                    <a class="text-muted demo-off" data-kb-documents-count="" data-glpi-kb-activates-tab="kb-documents-tab-btn" data-testid="documents-count" aria-disabled="true" tabindex="-1">
+                        0 documents
+                    </a>
+                </div>
+                <div class="d-flex align-items-center d-none" data-kb-related-items-count-container="">
+                    <i class="ti ti-link me-1 fs-3" aria-hidden="true"></i>
+                    <a class="text-muted demo-off" data-kb-related-items-count="" data-glpi-kb-activates-tab="kb-items-tab-btn" data-testid="related-items-count" aria-disabled="true" tabindex="-1">
+                        0 related items
+                    </a>
+                </div>
+                                                    <div class="d-flex align-items-center d-none" data-glpi-comments-counter-container="">
+                        <i class="ti ti-message-circle me-1 fs-3" aria-hidden="true"></i>
+                        <button type="button" class="btn btn-link p-0 text-muted text-decoration-none border-0 demo-off" data-glpi-kb-action="LOAD_SIDE_PANEL" data-glpi-kb-action-param-id="3" data-glpi-kb-action-param-key="comments" data-testid="comments-count" data-glpi-comments-counter="" aria-disabled="true" tabindex="-1">
+                            0 comments
+                        </button>
+                    </div>
+                                                                        <div class="d-flex align-items-center d-none" data-glpi-kb-visibility-dates-indicator="" data-testid="visibility-dates-indicator">
+                        <i class="ti ti-calendar-clock me-1 fs-3" aria-hidden="true"></i>
+                        <a class="text-muted demo-off" data-glpi-kb-action="OPEN_MODAL" data-glpi-kb-action-param-id="3" data-glpi-kb-action-param-key="SidePanel/schedule-visibility" data-glpi-kb-action-param-title="Schedule visibility" aria-disabled="true" tabindex="-1">
+                            Pianificato
+                        </a>
+                    </div>
+                            </div>
+                <div id="kb-tiptap-editor" class="rich_text_container article-container mt-4 kb-editor-reserved" data-glpi-kb-content="" data-glpi-comment-anchors="[]" data-glpi-comment-anchor-max-length="1000" data-testid="content">
+            <p>1. Il cliente ha partita IVA e codice destinatario?</p><p>2. Ogni riga ha l'aliquota IVA?</p><p>3. La data è nell'esercizio aperto?</p><p>Se i tre controlli sono a posto, apri un ticket in <b>ERP &gt; Fatturazione</b> con il numero del documento.</p>
+        </div>
+                            <div id="kb-documents" class="kb-documents-footer mt-5">
+                                <ul class="nav nav-underline mb-3" role="tablist">
+                                                                <li class="nav-item" role="presentation">
+                            <button class="nav-link active demo-off" id="kb-documents-tab-btn" data-bs-target="#kb-documents-tab" type="button" role="tab" aria-controls="kb-documents-tab" aria-selected="true" aria-disabled="true" tabindex="-1">
+                                <i class="ti ti-paperclip me-1" aria-hidden="true"></i>Documenti
+                                <span class="badge bg-secondary bg-opacity-25 text-body ms-1">0</span>
+                            </button>
+                        </li>
+                                                                <li class="nav-item" role="presentation">
+                            <button class="nav-link demo-off" id="kb-items-tab-btn" data-bs-target="#kb-items-tab" type="button" role="tab" aria-controls="kb-items-tab" aria-selected="false" aria-disabled="true" tabindex="-1">
+                                <i class="ti ti-link me-1" aria-hidden="true"></i>Related items
+                                <span class="badge bg-secondary bg-opacity-25 text-body ms-1">0</span>
+                            </button>
+                        </li>
+                                    </ul>
+                                <div class="tab-content">
+                                                                <div class="tab-pane fade show active" id="kb-documents-tab" role="tabpanel" aria-labelledby="kb-documents-tab-btn">
+                            <div class="d-flex flex-wrap gap-2 mb-2 d-none" data-glpi-kb-documents-list="">
+                                                            </div>
+                                                            <button type="button" class="btn btn-sm btn-outline-secondary mt-2 demo-off" data-bs-target="#kb-add-document-modal" aria-disabled="true" tabindex="-1">
+                                    <i class="ti ti-plus me-1" aria-hidden="true"></i>Aggiungi documento
+                                </button>
+                                                    </div>
+                                                                <div class="tab-pane fade " id="kb-items-tab" role="tabpanel" aria-labelledby="kb-items-tab-btn">
+                            <div class="d-flex flex-wrap gap-2 mb-2 d-none" data-glpi-kb-related-items-list="">
+                                                            </div>
+                                                        <button type="button" class="btn btn-sm btn-outline-secondary mt-2 demo-off" data-glpi-kb-action="OPEN_MODAL" data-glpi-kb-action-param-id="3" data-glpi-kb-action-param-key="LinkItemModal" data-glpi-kb-action-param-title="Link to another item" aria-disabled="true" tabindex="-1">
+                                <i class="ti ti-link me-1" aria-hidden="true"></i>Link to another item
+                            </button>
+                                                    </div>
+                                    </div>
+            </div>
+            </article>
+    <div class="col-3 kb-sidepanel px-4 py-3 closed d-flex flex-column" data-glpi-knowbase-side-panel="" data-testid="side-panel">
+    </div>
+</div>
+</div></div></div></div></div></div></div>
+            </div></main>          </div>       </div>    </div>
+
+<div class="demo-avviso" role="status" hidden>Nella demo questa funzione è spenta.</div>
+<script src="demo.js"></script>
+</body>
+</html>

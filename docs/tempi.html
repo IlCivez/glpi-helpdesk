@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="it" data-glpi-theme="auror" data-glpi-theme-dark="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Livello di servizio - Assistenza interna · Demo helpdesk GLPI</title>
+<link rel="stylesheet" href="risorse/lib_base.min.css">
+<link rel="stylesheet" href="risorse/lib_leaflet.min.css">
+<link rel="stylesheet" href="risorse/lib_flatpickr.min.css">
+<link rel="stylesheet" href="risorse/lib_flatpickr_themes_dark.min.css">
+<link rel="stylesheet" href="risorse/lib_photoswipe.min.css">
+<link rel="stylesheet" href="risorse/lib_tabler.min.css">
+<link rel="stylesheet" href="risorse/css_compiled_css_glpi.min.css">
+<link rel="stylesheet" href="risorse/css_compiled_css_core_palettes.min.css">
+<style> </style>
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class=" vertical-layout  central">
+<p class="demo-barra"><span><strong>Demo in sola lettura.</strong> Azienda e richieste inventate, situazione all'11 dicembre 2026.</span> <a href="https://github.com/IlCivez/glpi-helpdesk">Come è configurato</a></p>
+
+   <div class="skip-links">
+      <a class="visually-hidden-focusable skip-link" href="#page">Vai al contenuto principale</a>
+   </div>
+   <div class="page">
+            <aside class="navbar navbar-vertical navbar-expand-lg sticky-lg-top sidebar" data-testid="sidebar" aria-label="Barra laterale">
+         <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-label="Attiva/disattiva la navigazione" id="apri-menu" aria-expanded="false">
+               <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+            <a href="index.html" accesskey="1" title="Pagina principale" class="navbar-brand">
+               <span class="glpi-logo"></span>
+               <span class="visually-hidden">Pagina principale</span>
+            </a>
+                           <span class="d-none d-lg-inline-block">
+               </span>
+                                          <div class="d-lg-none">
+<div class="btn-group">
+         </div>
+               </div>
+                           <nav class="collapse navbar-collapse" id="navbar-menu" aria-label="Navigazione principale" tabindex="-1">
+                   <span class="d-inline-block d-lg-none ms-2">
+                   </span>
+<ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="index.html"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i><span class="menu-label">Chiamate aperte</span></a></li><li class="nav-item"><a class="nav-link" href="tutte.html"><i class="ti ti-list me-1" aria-hidden="true"></i><span class="menu-label">Tutte le chiamate</span></a></li><li class="nav-item"><a class="nav-link" href="cruscotto.html"><i class="ti ti-dashboard me-1" aria-hidden="true"></i><span class="menu-label">Cruscotto</span></a></li><li class="nav-item"><a class="nav-link" href="statistiche.html"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i><span class="menu-label">Statistiche</span></a></li><li class="nav-item"><a class="nav-link" href="regole.html"><i class="ti ti-book me-1" aria-hidden="true"></i><span class="menu-label">Regole</span></a></li><li class="nav-item active"><a class="nav-link active" href="tempi.html" aria-current="page"><i class="ti ti-clock me-1" aria-hidden="true"></i><span class="menu-label">Tempi di risposta</span></a></li><li class="nav-item"><a class="nav-link" href="categorie.html"><i class="ti ti-tags me-1" aria-hidden="true"></i><span class="menu-label">Categorie</span></a></li><li class="nav-item"><a class="nav-link" href="guida-1.html"><i class="ti ti-lifebuoy me-1" aria-hidden="true"></i><span class="menu-label">Guide</span></a></li></ul>
+                                                      <p class="text-start">
+                  </p>
+               </nav>
+                     </div>
+      </aside>
+      <header class="navbar d-print-none sticky-lg-top shadow-sm navbar-light navbar-expand-md" data-testid="main-header" role="banner">
+                  <div class="header-container container-fluid flex-xl-nowrap pe-xl-0 ">
+<nav aria-label="Percorso di navigazione">
+   <ol class="breadcrumb breadcrumb-alternate pe-1 pe-sm-3">
+      <li class="breadcrumb-item text-truncate">
+      <a href="index.html" class="d-inline-flex align-items-center gap-1">
+            <i class="ti ti-home-2" aria-hidden="true"></i>
+            Pagina principale
+         </a>
+      </li>
+            <li class="breadcrumb-item text-truncate">
+      <a class="d-inline-flex align-items-center gap-1 demo-off" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-settings" aria-hidden="true"></i>
+                        Configurazione
+         </a>
+      </li>
+                                       <li class="breadcrumb-item text-truncate">
+            <a href="tempi.html" class="d-inline-flex align-items-center gap-1" aria-current="page">
+                                  <i class="ti ti-checkup-list" aria-hidden="true"></i>
+                              Livelli di servizio
+            </a>
+         </li>
+         </ol>
+</nav>
+                <div class="ms-lg-auto d-none d-lg-block flex-grow-1 flex-lg-grow-0">
+                </div>
+            <div class="ms-md-4 d-none d-lg-block">
+<div class="btn-group">
+         </div>
+            </div>
+         </div>
+      </header>
+      <div class="page-wrapper mb-0">
+         <div class="page-body container-fluid ">
+            <main role="main" id="page" class="legacy" tabindex="-1">
+<div class="d-flex flex-column"><div class="row">
+<div class="col"><div id="navigationheader" class="navigationheader justify-content-sm-between "><div class="pagination-left"><a href="tempi.html" class="btn btn-sm btn-icon btn-ghost-secondary me-2" data-bs-toggle="tooltip" data-bs-placement="bottom" aria-label="Lista">
+                  <i class="ti ti-list-search fs-2" aria-hidden="true"></i>
+               </a><a class="btn btn-sm btn-icon btn-ghost-secondary me-2 bs-invisible demo-off" data-bs-placement="bottom" aria-label="Primo" aria-disabled="true" tabindex="-1">
+                 <i class="fs-2 ti ti-chevrons-left" aria-hidden="true"></i>
+              </a><a id="previouspage" class="btn btn-sm btn-icon btn-ghost-secondary me-2 bs-invisible demo-off" data-bs-placement="bottom" aria-label="Precedente" aria-disabled="true" tabindex="-1">
+                 <i class="fs-2 ti ti-chevron-left" aria-hidden="true"></i>
+              </a></div>
+   <form name="massaction_2143436608" id="massaction_2143436608" data-submit-once="">
+      <div id="massive_container_2143436608"></div>
+   </form>
+<div id="header_2143436608" class="card-header main-header d-flex flex-wrap flex-md-nowrap me-2 mt-n2 align-items-stretch  align-self-end  flex-grow-1" style="min-width: 100px;">
+      <h1 class="card-title d-flex align-items-center ps-0 ps-sm-5">
+                                 <span class="status rounded-1 me-1">
+                           <i class="ti ti-checkup-list" aria-hidden="true"></i>
+                                       Livello di servizio - <span id="header-friendlyname"> Assistenza interna - ID 1 </span>
+                     </span>
+         </h1>
+         <div class="d-none d-sm-block btn-group ms-auto" aria-labelledby="single-action">
+   <button class="btn dropdown-toggle btn-outline-secondary demo-off" type="button" id="single-action" aria-haspopup="true" aria-expanded="false" aria-disabled="true" tabindex="-1">
+      <i class="ti ti-dots-vertical" aria-hidden="true"></i>
+               <span>Azioni</span>
+         </button>
+   <div id="single-ma-action-menu" class="dropdown-menu dropdown-menu-end dropdown-menu-arrow mt-2">
+               <a class="dropdown-item demo-off" data-action="MassiveAction:amend_comment" role="button" aria-disabled="true" tabindex="-1"><i class="ti ti-message-circle" aria-hidden="true"></i>Modifica commento</a>
+         </div>
+</div>
+</div>
+<div class="pagination-right"><span class="py-1 px-3 bs-invisible">1/0</span><a id="nextpage" class="btn btn-sm btn-icon btn-ghost-secondary ms-2 bs-invisible demo-off" data-bs-placement="bottom" aria-label="Successivo" aria-disabled="true" tabindex="-1"><i class="fs-2 ti ti-chevron-right" aria-hidden="true"></i>
+                </a><a class="btn btn-sm btn-icon btn-ghost-secondary ms-2 bs-invisible demo-off" data-bs-placement="bottom" aria-label="Ultimo" aria-disabled="true" tabindex="-1"><i class="fs-2 ti ti-chevrons-right" aria-hidden="true"></i></a></div></div><div class="row"><div class="col"><div class="d-flex card-tabs flex-column flex-md-row vertical"><ul class="nav nav-tabs flex-row flex-md-column d-none d-md-block" id="tabspanel" style="min-width: 200px" role="tablist">
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-bs-target="#tab-SLM_main-863653576" aria-label="Livello di servizio" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span><i class="ti ti-checkup-list me-2" aria-hidden="true"></i>Livello di servizio</span></a>
+                        </li>
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 active demo-off" data-bs-target="#tab-SLA_1-215516727" aria-label="SLA (8)" aria-selected="true" role="tab" aria-disabled="true" tabindex="-1"><span class="d-flex align-items-center"><i class="ti ti-checkup-list me-2" aria-hidden="true"></i>SLA <span class="badge glpi-badge" data-testid="tab-count-badge">8</span></span></a>
+                        </li>
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-bs-target="#tab-OLA_1-1473414572" aria-label="OLA" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-checkup-list me-2" aria-hidden="true"></i>OLA</span></a>
+                        </li>
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-bs-target="#tab-Log_1-1684650521" aria-label="Storico (9)" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-history me-2" aria-hidden="true"></i>Storico <span class="badge glpi-badge" data-testid="tab-count-badge">9</span></span></a>
+                        </li>
+                                            <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-show-all-tabs="true" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-layout-list me-2" aria-hidden="true"></i>Tutti</span></a>
+                        </li></ul><select class="form-select border-2 rounded-0 rounded-top d-md-none mb-2" id="tabspanel-select" aria-label="Select a tab" disabled=""><option value="0">Livello di servizio</option><option value="1" selected="">SLA (8)</option><option value="2">OLA</option><option value="3">Storico (9)</option><option value="4">Tutti</option></select><div class="tab-content p-2 flex-grow-1 card border-start-0" style="min-height: 150px"><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab-SLM_main-863653576"></div><div data-glpi-tab-content="" class="tab-pane fade show active" role="tabpanel" id="tab-SLA_1-215516727">                <div id="showLa11992046874"></div>
+                <div class="text-center mb-3">
+                    <button name="new_la" type="button" class="btn btn-primary demo-off" aria-disabled="true" tabindex="-1">Aggiungi un nuovo elemento</button>
+                </div>
+    <div class="table-responsive " id="massSLA1112610709">
+                    <div class="mb-2">
+                <a role="button" data-bs-placement="bottom" class="btn btn-sm btn-outline-secondary me-2 demo-off" aria-disabled="true" tabindex="-1"><i class="ti ti-corner-left-down mt-1" style="margin-left: -2px;" aria-hidden="true"></i><span>Azioni</span></a>            </div>
+                <table id="levelagreement1" class="table table-hover" aria-label="">
+            <thead>
+                                                    <tr>
+                                                    <th scope="col" style="width: 30px;">
+                                <div>
+                                    <input class="form-check-input massive_action_checkbox" type="checkbox" id="checkall_massSLA1112610709" value="" aria-label="Seleziona tutto" disabled="">
+                                </div>
+                            </th>
+                            <th scope="col">
+                                                                <span>Nome</span>
+                                                            </th>
+                            <th scope="col">
+                                                                <span>Tipo</span>
+                                                            </th>
+                            <th scope="col">
+                                                                <span>Tempo massimo</span>
+                                                            </th>
+                            <th scope="col">
+                                                                <span>Calendario</span>
+                                                            </th>
+                                           </tr>
+                                            </thead>
+            <tbody>
+                                                                                    <tr class="  cursor-pointer" data-itemtype="SLA" data-id="1">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[SLA][1]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a data-bs-placement="bottom" class="demo-off" aria-disabled="true" tabindex="-1">Molto alta: presa in carico in 1 ora</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Tempo di presa in carico
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    1 ora
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <a data-bs-placement="bottom" class="demo-off" aria-disabled="true" tabindex="-1">Orario d'ufficio</a>
+                                                                            </td>
+                                                                                                                </tr>
+                                                                    <tr class="  cursor-pointer" data-itemtype="SLA" data-id="2">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[SLA][2]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a data-bs-placement="bottom" class="demo-off" aria-disabled="true" tabindex="-1">Molto alta: soluzione in 4 ore</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Tempo di risoluzione
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    4 ore
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <a data-bs-placement="bottom" class="demo-off" aria-disabled="true" tabindex="-1">Orario d'ufficio</a>
+                                                                            </td>
+                                                                                                                </tr>
+                                                                    <tr class="  cursor-pointer" data-itemtype="SLA" data-id="3">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[SLA][3]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a data-bs-placement="bottom" class="demo-off" aria-disabled="true" tabindex="-1">Alta: presa in carico in 2 ore</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Tempo di presa in carico
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    2 ore
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <a data-bs-placement="bottom" class="demo-off" aria-disabled="true" tabindex="-1">Orario d'ufficio</a>
+                                                                            </td>
+                                                                                                                </tr>
+                                                                    <tr class="  cursor-pointer" data-itemtype="SLA" data-id="4">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[SLA][4]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a data-bs-placement="bottom" class="demo-off" aria-disabled="true" tabindex="-1">Alta: soluzione in 8 ore</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Tempo di risoluzione
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    8 ore
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <a data-bs-placement="bottom" class="demo-off" aria-disabled="true" tabindex="-1">Orario d'ufficio</a>
+                                                                            </td>
+                                                                                                                </tr>
+                                                                    <tr class="  cursor-pointer" data-itemtype="SLA" data-id="5">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[SLA][5]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a data-bs-placement="bottom" class="demo-off" aria-disabled="true" tabindex="-1">Media: presa in carico in 4 ore</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Tempo di presa in carico
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    4 ore
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <a data-bs-placement="bottom" class="demo-off" aria-disabled="true" tabindex="-1">Orario d'ufficio</a>
+                                                                            </td>
+                                                                                                                </tr>
+                                                                    <tr class="  cursor-pointer" data-itemtype="SLA" data-id="6">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[SLA][6]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a data-bs-placement="bottom" class="demo-off" aria-disabled="true" tabindex="-1">Media: soluzione in 24 ore</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Tempo di risoluzione
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    24 ore
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <a data-bs-placement="bottom" class="demo-off" aria-disabled="true" tabindex="-1">Orario d'ufficio</a>
+                                                                            </td>
+                                                                                                                </tr>
+                                                                    <tr class="  cursor-pointer" data-itemtype="SLA" data-id="7">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[SLA][7]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a data-bs-placement="bottom" class="demo-off" aria-disabled="true" tabindex="-1">Bassa: presa in carico in 8 ore</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Tempo di presa in carico
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    8 ore
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <a data-bs-placement="bottom" class="demo-off" aria-disabled="true" tabindex="-1">Orario d'ufficio</a>
+                                                                            </td>
+                                                                                                                </tr>
+                                                                    <tr class="border-transparent  cursor-pointer" data-itemtype="SLA" data-id="8">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[SLA][8]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a data-bs-placement="bottom" class="demo-off" aria-disabled="true" tabindex="-1">Bassa: soluzione in 40 ore</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Tempo di risoluzione
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    40 ore
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <a data-bs-placement="bottom" class="demo-off" aria-disabled="true" tabindex="-1">Orario d'ufficio</a>
+                                                                            </td>
+                                                                                                                </tr>
+                                                </tbody>
+                    </table>
+    </div>
+</div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab-OLA_1-1473414572"></div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab-Log_1-1684650521"></div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab--1-1196573542"></div></div></div></div></div></div></div>
+            </div></main>          </div>       </div>    </div>
+
+<div class="demo-avviso" role="status" hidden>Nella demo questa funzione è spenta.</div>
+<script src="demo.js"></script>
+</body>
+</html>

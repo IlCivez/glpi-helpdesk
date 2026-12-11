@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="it" data-glpi-theme="auror" data-glpi-theme-dark="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Chiamate · Demo helpdesk GLPI</title>
+<link rel="stylesheet" href="risorse/lib_base.min.css">
+<link rel="stylesheet" href="risorse/lib_leaflet.min.css">
+<link rel="stylesheet" href="risorse/lib_flatpickr.min.css">
+<link rel="stylesheet" href="risorse/lib_flatpickr_themes_dark.min.css">
+<link rel="stylesheet" href="risorse/lib_photoswipe.min.css">
+<link rel="stylesheet" href="risorse/css_compiled_css_standalone_dashboard.min.css">
+<link rel="stylesheet" href="risorse/lib_gridstack.min.css">
+<link rel="stylesheet" href="risorse/lib_tabler.min.css">
+<link rel="stylesheet" href="risorse/css_compiled_css_glpi.min.css">
+<link rel="stylesheet" href="risorse/css_compiled_css_core_palettes.min.css">
+<style> #bn_1703305018 { background-color: rgb(250, 250, 250); color: rgb(148, 148, 148); } #bn_1703305018:hover { background-color: rgb(212, 212, 212); border: 1px solid rgb(174, 174, 174); } .theme-dark #bn_1703305018 { background-color: rgb(148, 148, 148); color: rgb(250, 250, 250); } .theme-dark #bn_1703305018:hover { background-color: rgb(212, 212, 212); color: rgb(148, 148, 148); border: 1px solid rgb(174, 174, 174); } #bn_1018080172 { background-color: rgb(255, 217, 87); color: rgb(138, 107, 0); } #bn_1018080172:hover { background-color: rgb(255, 200, 11); border: 1px solid rgb(189, 146, 0); } .theme-dark #bn_1018080172 { background-color: rgb(138, 107, 0); color: rgb(255, 217, 87); } .theme-dark #bn_1018080172:hover { background-color: rgb(255, 200, 11); color: rgb(138, 107, 0); border: 1px solid rgb(189, 146, 0); } #bn_401738806 { background-color: rgb(111, 209, 105); color: rgb(29, 84, 26); } #bn_401738806:hover { background-color: rgb(63, 182, 56); border: 1px solid rgb(43, 123, 38); } .theme-dark #bn_401738806 { background-color: rgb(29, 84, 26); color: rgb(111, 209, 105); } .theme-dark #bn_401738806:hover { background-color: rgb(63, 182, 56); color: rgb(29, 84, 26); border: 1px solid rgb(43, 123, 38); } #bn_1851928158 { background-color: rgb(255, 203, 125); color: rgb(176, 106, 0); } #bn_1851928158:hover { background-color: rgb(255, 172, 49); border: 1px solid rgb(227, 136, 0); } .theme-dark #bn_1851928158 { background-color: rgb(176, 106, 0); color: rgb(255, 203, 125); } .theme-dark #bn_1851928158:hover { background-color: rgb(255, 172, 49); color: rgb(176, 106, 0); border: 1px solid rgb(227, 136, 0); } #bn_961550695 { background-color: rgb(234, 244, 247); color: rgb(86, 167, 191); } #bn_961550695:hover { background-color: rgb(179, 215, 226); border: 1px solid rgb(123, 186, 205); } .theme-dark #bn_961550695 { background-color: rgb(86, 167, 191); color: rgb(234, 244, 247); } .theme-dark #bn_961550695:hover { background-color: rgb(179, 215, 226); color: rgb(86, 167, 191); border: 1px solid rgb(123, 186, 205); } #bn_1802840233 { background-color: rgb(98, 152, 213); color: rgb(23, 52, 84); } #bn_1802840233:hover { background-color: rgb(49, 113, 185); border: 1px solid rgb(33, 76, 125); } .theme-dark #bn_1802840233 { background-color: rgb(23, 52, 84); color: rgb(98, 152, 213); } .theme-dark #bn_1802840233:hover { background-color: rgb(49, 113, 185); color: rgb(23, 52, 84); border: 1px solid rgb(33, 76, 125); } #bn_940711708 { background-color: rgb(215, 215, 215); color: rgb(113, 113, 113); } #bn_940711708:hover { background-color: rgb(177, 177, 177); border: 1px solid rgb(139, 139, 139); } .theme-dark #bn_940711708 { background-color: rgb(113, 113, 113); color: rgb(215, 215, 215); } .theme-dark #bn_940711708:hover { background-color: rgb(177, 177, 177); color: rgb(113, 113, 113); border: 1px solid rgb(139, 139, 139); } </style>
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class=" vertical-layout  central">
+<p class="demo-barra"><span><strong>Demo in sola lettura.</strong> Azienda e richieste inventate, situazione all'11 dicembre 2026.</span> <a href="https://github.com/IlCivez/glpi-helpdesk">Come è configurato</a></p>
+
+   <div class="skip-links">
+      <a class="visually-hidden-focusable skip-link" href="#page">Vai al contenuto principale</a>
+   </div>
+   <div class="page">
+            <aside class="navbar navbar-vertical navbar-expand-lg sticky-lg-top sidebar" data-testid="sidebar" aria-label="Barra laterale">
+         <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-label="Attiva/disattiva la navigazione" id="apri-menu" aria-expanded="false">
+               <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+            <a href="index.html" accesskey="1" title="Pagina principale" class="navbar-brand">
+               <span class="glpi-logo"></span>
+               <span class="visually-hidden">Pagina principale</span>
+            </a>
+                           <span class="d-none d-lg-inline-block">
+               </span>
+                                          <div class="d-lg-none">
+<div class="btn-group">
+         </div>
+               </div>
+                           <nav class="collapse navbar-collapse" id="navbar-menu" aria-label="Navigazione principale" tabindex="-1">
+                   <span class="d-inline-block d-lg-none ms-2">
+                   </span>
+<ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="index.html"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i><span class="menu-label">Chiamate aperte</span></a></li><li class="nav-item active"><a class="nav-link active" href="tutte.html" aria-current="page"><i class="ti ti-list me-1" aria-hidden="true"></i><span class="menu-label">Tutte le chiamate</span></a></li><li class="nav-item"><a class="nav-link" href="cruscotto.html"><i class="ti ti-dashboard me-1" aria-hidden="true"></i><span class="menu-label">Cruscotto</span></a></li><li class="nav-item"><a class="nav-link" href="statistiche.html"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i><span class="menu-label">Statistiche</span></a></li><li class="nav-item"><a class="nav-link" href="regole.html"><i class="ti ti-book me-1" aria-hidden="true"></i><span class="menu-label">Regole</span></a></li><li class="nav-item"><a class="nav-link" href="tempi.html"><i class="ti ti-clock me-1" aria-hidden="true"></i><span class="menu-label">Tempi di risposta</span></a></li><li class="nav-item"><a class="nav-link" href="categorie.html"><i class="ti ti-tags me-1" aria-hidden="true"></i><span class="menu-label">Categorie</span></a></li><li class="nav-item"><a class="nav-link" href="guida-1.html"><i class="ti ti-lifebuoy me-1" aria-hidden="true"></i><span class="menu-label">Guide</span></a></li></ul>
+                                                      <p class="text-start">
+                  </p>
+               </nav>
+                     </div>
+      </aside>
+      <header class="navbar d-print-none sticky-lg-top shadow-sm navbar-light navbar-expand-md" data-testid="main-header" role="banner">
+                  <div class="header-container container-fluid flex-xl-nowrap pe-xl-0 ">
+<nav aria-label="Percorso di navigazione">
+   <ol class="breadcrumb breadcrumb-alternate pe-1 pe-sm-3">
+      <li class="breadcrumb-item text-truncate">
+      <a href="index.html" class="d-inline-flex align-items-center gap-1">
+            <i class="ti ti-home-2" aria-hidden="true"></i>
+            Pagina principale
+         </a>
+      </li>
+            <li class="breadcrumb-item text-truncate">
+      <a href="tutte.html" class="d-inline-flex align-items-center gap-1">
+                            <i class="ti ti-headset" aria-hidden="true"></i>
+                        Assistenza
+         </a>
+      </li>
+                                       <li class="breadcrumb-item text-truncate">
+            <a href="tutte.html" class="d-inline-flex align-items-center gap-1" aria-current="page">
+                                  <i class="ti ti-alert-circle" aria-hidden="true"></i>
+                              Chiamate
+            </a>
+         </li>
+         </ol>
+</nav>
+                <div class="ms-lg-auto d-none d-lg-block flex-grow-1 flex-lg-grow-0">
+                </div>
+            <div class="ms-md-4 d-none d-lg-block">
+<div class="btn-group">
+         </div>
+            </div>
+         </div>
+      </header>
+      <div class="page-wrapper mb-0">
+         <div class="page-body container-fluid ">
+            <main role="main" id="page" class="legacy" tabindex="-1">
+<div class="search_page row" data-testid="search-page">
+<div class="col search-container" id="search-results" data-glpi-search-container="" data-testid="search-container" tabindex="-1">                            <div class="card mb-4 d-none d-md-block dashboard-card">
+                    <div class="card-body p-2">
+                        <div class="dashboard  mini" id="dashboard-1905113762" style="--dashboard-text-offset: 1.16;">
+                <span class="glpi_logo"></span>
+                                             <div class="toolbar left-toolbar mb-3 position-relative">
+                        <div class="edit-dashboard-properties">
+                            <button class="btn btn-ghost-danger btn-sm ms-1 reset-dashboard demo-off" aria-disabled="true" tabindex="-1">
+                               <i class="ti ti-refresh" aria-hidden="true"></i>
+                               Reset dashboard to default
+                           </button>
+                        </div>
+                    </div>
+         <span class="toolbar">
+            <i class="btn btn-sm btn-icon btn-ghost-secondary ti ti-refresh auto-refresh" data-bs-toggle="tooltip" data-bs-placement="bottom" aria-label="Abilita/disabilita auto-refresh"></i>
+            <i class="btn btn-sm btn-icon btn-ghost-secondary ti ti-moon night-mode" data-bs-toggle="tooltip" data-bs-placement="bottom" aria-label="Abilita/disabilita modalità notte"></i>
+            <i class="btn btn-sm btn-icon btn-ghost-secondary ti ti-edit fs-toggle edit-dashboard" data-bs-toggle="tooltip" data-bs-placement="bottom" aria-label="Abilita/disabilita modalità di modifica"></i>
+         </span>
+                <div class="grid-stack grid-stack-33 gs-33 grid-stack-static" id="grid-stack-1905113762" gs-column="33" gs-min-row="2" style="width: 100%; --gs-col-count: 33; --gs-row-count: 2; --gs-cell-margin: 3px; --gs-item-margin-top: 3px; --gs-item-margin-bottom: 3px; --gs-item-margin-right: 3px; --gs-item-margin-left: 3px; --gs-column-width: 3.0303030303030303%; --gs-cell-height: 34.84848484848485px; height: 104.545px;" gs-current-row="3" gs-static="true">
+                                <div class="grid-guide">
+               <div class="cell-add" data-x="0" data-y="0">&nbsp;</div><div class="cell-add" data-x="1" data-y="0">&nbsp;</div><div class="cell-add" data-x="2" data-y="0">&nbsp;</div><div class="cell-add" data-x="3" data-y="0">&nbsp;</div><div class="cell-add" data-x="4" data-y="0">&nbsp;</div><div class="cell-add" data-x="5" data-y="0">&nbsp;</div><div class="cell-add" data-x="6" data-y="0">&nbsp;</div><div class="cell-add" data-x="7" data-y="0">&nbsp;</div><div class="cell-add" data-x="8" data-y="0">&nbsp;</div><div class="cell-add" data-x="9" data-y="0">&nbsp;</div><div class="cell-add" data-x="10" data-y="0">&nbsp;</div><div class="cell-add" data-x="11" data-y="0">&nbsp;</div><div class="cell-add" data-x="12" data-y="0">&nbsp;</div><div class="cell-add" data-x="13" data-y="0">&nbsp;</div><div class="cell-add" data-x="14" data-y="0">&nbsp;</div><div class="cell-add" data-x="15" data-y="0">&nbsp;</div><div class="cell-add" data-x="16" data-y="0">&nbsp;</div><div class="cell-add" data-x="17" data-y="0">&nbsp;</div><div class="cell-add" data-x="18" data-y="0">&nbsp;</div><div class="cell-add" data-x="19" data-y="0">&nbsp;</div><div class="cell-add" data-x="20" data-y="0">&nbsp;</div><div class="cell-add" data-x="21" data-y="0">&nbsp;</div><div class="cell-add" data-x="22" data-y="0">&nbsp;</div><div class="cell-add" data-x="23" data-y="0">&nbsp;</div><div class="cell-add" data-x="24" data-y="0">&nbsp;</div><div class="cell-add" data-x="25" data-y="0">&nbsp;</div><div class="cell-add" data-x="26" data-y="0">&nbsp;</div><div class="cell-add" data-x="27" data-y="0">&nbsp;</div><div class="cell-add" data-x="28" data-y="0">&nbsp;</div><div class="cell-add" data-x="29" data-y="0">&nbsp;</div><div class="cell-add" data-x="30" data-y="0">&nbsp;</div><div class="cell-add" data-x="31" data-y="0">&nbsp;</div><div class="cell-add" data-x="32" data-y="0">&nbsp;</div><div class="cell-add" data-x="0" data-y="1">&nbsp;</div><div class="cell-add" data-x="1" data-y="1">&nbsp;</div><div class="cell-add" data-x="2" data-y="1">&nbsp;</div><div class="cell-add" data-x="3" data-y="1">&nbsp;</div><div class="cell-add" data-x="4" data-y="1">&nbsp;</div><div class="cell-add" data-x="5" data-y="1">&nbsp;</div><div class="cell-add" data-x="6" data-y="1">&nbsp;</div><div class="cell-add" data-x="7" data-y="1">&nbsp;</div><div class="cell-add" data-x="8" data-y="1">&nbsp;</div><div class="cell-add" data-x="9" data-y="1">&nbsp;</div><div class="cell-add" data-x="10" data-y="1">&nbsp;</div><div class="cell-add" data-x="11" data-y="1">&nbsp;</div><div class="cell-add" data-x="12" data-y="1">&nbsp;</div><div class="cell-add" data-x="13" data-y="1">&nbsp;</div><div class="cell-add" data-x="14" data-y="1">&nbsp;</div><div class="cell-add" data-x="15" data-y="1">&nbsp;</div><div class="cell-add" data-x="16" data-y="1">&nbsp;</div><div class="cell-add" data-x="17" data-y="1">&nbsp;</div><div class="cell-add" data-x="18" data-y="1">&nbsp;</div><div class="cell-add" data-x="19" data-y="1">&nbsp;</div><div class="cell-add" data-x="20" data-y="1">&nbsp;</div><div class="cell-add" data-x="21" data-y="1">&nbsp;</div><div class="cell-add" data-x="22" data-y="1">&nbsp;</div><div class="cell-add" data-x="23" data-y="1">&nbsp;</div><div class="cell-add" data-x="24" data-y="1">&nbsp;</div><div class="cell-add" data-x="25" data-y="1">&nbsp;</div><div class="cell-add" data-x="26" data-y="1">&nbsp;</div><div class="cell-add" data-x="27" data-y="1">&nbsp;</div><div class="cell-add" data-x="28" data-y="1">&nbsp;</div><div class="cell-add" data-x="29" data-y="1">&nbsp;</div><div class="cell-add" data-x="30" data-y="1">&nbsp;</div><div class="cell-add" data-x="31" data-y="1">&nbsp;</div><div class="cell-add" data-x="32" data-y="1">&nbsp;</div>
+            </div>
+                             <div class="grid-stack-item ui-draggable-disabled ui-resizable-disabled" gs-id="bn_count_tickets_closed_ccf7246b-645a-40d2-8206-fa33c769e3f5" gs-w="4" gs-h="2" gs-x="24" gs-y="0" data-card-options="{&quot;color&quot;:&quot;#fafafa&quot;,&quot;widgettype&quot;:&quot;bigNumber&quot;,&quot;use_gradient&quot;:&quot;0&quot;,&quot;limit&quot;:&quot;7&quot;,&quot;card_id&quot;:&quot;bn_count_tickets_closed&quot;}" style="color: rgb(0, 0, 0); left: calc(24 * var(--gs-column-width)); width: calc(4 * var(--gs-column-width)); height: calc(2 * var(--gs-cell-height));">
+            <span class="controls">
+               <i class="refresh-item ti ti-refresh" title="Aggiorna scheda"></i>
+               <i class="edit-item ti ti-edit" title="Modifica scheda"></i>
+               <i class="delete-item ti ti-x" title="Elimina scheda"></i>
+            </span>
+            <div class="grid-stack-item-content">
+            <a id="bn_1703305018" data-testid="dashboard-widget" class="card big-number filter-dates filter-dates_mod filter-entity filter-itilcategory filter-location filter-requesttype filter-sla filter-tickettype filter-group_requester filter-group_tech filter-user_tech filter-user_assigned filter-ticketstatus demo-off" data-bs-placement="top" aria-disabled="true" tabindex="-1">
+                <span class="content">
+                <span class="formatted-number" data-precision="0">
+                    <span class="number">0</span>
+                    <span class="suffix"></span>
+                </span>
+            </span>
+                <div class="label">Chiamate chiuse</div>
+                <i class="main-icon ti ti-archive" aria-hidden="true"></i>
+            </a></div>
+         </div>         <div class="grid-stack-item ui-draggable-disabled ui-resizable-disabled" gs-id="bn_count_Ticket_d5bf3576-5033-40fb-bbdb-292294a7698e" gs-w="4" gs-h="2" gs-x="0" gs-y="0" data-card-options="{&quot;color&quot;:&quot;#ffd957&quot;,&quot;widgettype&quot;:&quot;bigNumber&quot;,&quot;use_gradient&quot;:&quot;0&quot;,&quot;limit&quot;:&quot;7&quot;,&quot;card_id&quot;:&quot;bn_count_Ticket&quot;}" style="color: rgb(0, 0, 0); width: calc(4 * var(--gs-column-width)); height: calc(2 * var(--gs-cell-height));">
+            <span class="controls">
+               <i class="refresh-item ti ti-refresh" title="Aggiorna scheda"></i>
+               <i class="edit-item ti ti-edit" title="Modifica scheda"></i>
+               <i class="delete-item ti ti-x" title="Elimina scheda"></i>
+            </span>
+            <div class="grid-stack-item-content">
+            <a href="tutte.html" id="bn_1018080172" data-testid="dashboard-widget" class="card big-number  filter-dates filter-dates_mod filter-entity filter-itilcategory filter-location filter-requesttype filter-sla filter-tickettype filter-group_requester filter-group_tech filter-user_tech filter-user_assigned filter-ticketstatus" data-bs-toggle="tooltip" data-bs-placement="top">
+                <span class="content">
+                <span class="formatted-number" data-precision="0">
+                    <span class="number">20</span>
+                    <span class="suffix"></span>
+                </span>
+            </span>
+                <div class="label">Chiamate</div>
+                <i class="main-icon ti ti-alert-circle" aria-hidden="true"></i>
+            </a></div>
+         </div>         <div class="grid-stack-item ui-draggable-disabled ui-resizable-disabled" gs-id="bn_count_tickets_incoming_055e813c-b0ce-4687-91ef-559249e8ddd8" gs-w="4" gs-h="2" gs-x="4" gs-y="0" data-card-options="{&quot;color&quot;:&quot;#6fd169&quot;,&quot;widgettype&quot;:&quot;bigNumber&quot;,&quot;use_gradient&quot;:&quot;0&quot;,&quot;limit&quot;:&quot;7&quot;,&quot;card_id&quot;:&quot;bn_count_tickets_incoming&quot;}" style="color: rgb(0, 0, 0); left: calc(4 * var(--gs-column-width)); width: calc(4 * var(--gs-column-width)); height: calc(2 * var(--gs-cell-height));">
+            <span class="controls">
+               <i class="refresh-item ti ti-refresh" title="Aggiorna scheda"></i>
+               <i class="edit-item ti ti-edit" title="Modifica scheda"></i>
+               <i class="delete-item ti ti-x" title="Elimina scheda"></i>
+            </span>
+            <div class="grid-stack-item-content">
+            <a id="bn_401738806" data-testid="dashboard-widget" class="card big-number filter-dates filter-dates_mod filter-entity filter-itilcategory filter-location filter-requesttype filter-sla filter-tickettype filter-group_requester filter-group_tech filter-user_tech filter-user_assigned filter-ticketstatus demo-off" data-bs-placement="top" aria-disabled="true" tabindex="-1">
+                <span class="content">
+                <span class="formatted-number" data-precision="0">
+                    <span class="number">0</span>
+                    <span class="suffix"></span>
+                </span>
+            </span>
+                <div class="label">Chiamate in arrivo</div>
+                <i class="main-icon ti ti-alert-circle" aria-hidden="true"></i>
+            </a></div>
+         </div>         <div class="grid-stack-item ui-draggable-disabled ui-resizable-disabled" gs-id="bn_count_tickets_waiting_793c665b-b620-4b3a-a5a8-cf502defc008" gs-w="4" gs-h="2" gs-x="8" gs-y="0" data-card-options="{&quot;color&quot;:&quot;#ffcb7d&quot;,&quot;widgettype&quot;:&quot;bigNumber&quot;,&quot;use_gradient&quot;:&quot;0&quot;,&quot;limit&quot;:&quot;7&quot;,&quot;card_id&quot;:&quot;bn_count_tickets_waiting&quot;}" style="color: rgb(0, 0, 0); left: calc(8 * var(--gs-column-width)); width: calc(4 * var(--gs-column-width)); height: calc(2 * var(--gs-cell-height));">
+            <span class="controls">
+               <i class="refresh-item ti ti-refresh" title="Aggiorna scheda"></i>
+               <i class="edit-item ti ti-edit" title="Modifica scheda"></i>
+               <i class="delete-item ti ti-x" title="Elimina scheda"></i>
+            </span>
+            <div class="grid-stack-item-content">
+            <a id="bn_1851928158" data-testid="dashboard-widget" class="card big-number filter-dates filter-dates_mod filter-entity filter-itilcategory filter-location filter-requesttype filter-sla filter-tickettype filter-group_requester filter-group_tech filter-user_tech filter-user_assigned filter-ticketstatus demo-off" data-bs-placement="top" aria-disabled="true" tabindex="-1">
+                <span class="content">
+                <span class="formatted-number" data-precision="0">
+                    <span class="number">0</span>
+                    <span class="suffix"></span>
+                </span>
+            </span>
+                <div class="label">Chiamate in attesa</div>
+                <i class="main-icon ti ti-player-pause-filled" aria-hidden="true"></i>
+            </a></div>
+         </div>         <div class="grid-stack-item ui-draggable-disabled ui-resizable-disabled" gs-id="bn_count_tickets_assigned_d3d2f697-52b4-435e-9030-a760dd649085" gs-w="4" gs-h="2" gs-x="12" gs-y="0" data-card-options="{&quot;color&quot;:&quot;#eaf4f7&quot;,&quot;widgettype&quot;:&quot;bigNumber&quot;,&quot;use_gradient&quot;:&quot;0&quot;,&quot;limit&quot;:&quot;7&quot;,&quot;card_id&quot;:&quot;bn_count_tickets_assigned&quot;}" style="color: rgb(0, 0, 0); left: calc(12 * var(--gs-column-width)); width: calc(4 * var(--gs-column-width)); height: calc(2 * var(--gs-cell-height));">
+            <span class="controls">
+               <i class="refresh-item ti ti-refresh" title="Aggiorna scheda"></i>
+               <i class="edit-item ti ti-edit" title="Modifica scheda"></i>
+               <i class="delete-item ti ti-x" title="Elimina scheda"></i>
+            </span>
+            <div class="grid-stack-item-content">
+            <a id="bn_961550695" data-testid="dashboard-widget" class="card big-number filter-dates filter-dates_mod filter-entity filter-itilcategory filter-location filter-requesttype filter-sla filter-tickettype filter-group_requester filter-group_tech filter-user_tech filter-user_assigned filter-ticketstatus demo-off" data-bs-placement="top" aria-disabled="true" tabindex="-1">
+                <span class="content">
+                <span class="formatted-number" data-precision="0">
+                    <span class="number">6</span>
+                    <span class="suffix"></span>
+                </span>
+            </span>
+                <div class="label">Chiamate assegnate</div>
+                <i class="main-icon ti ti-users" aria-hidden="true"></i>
+            </a></div>
+         </div>         <div class="grid-stack-item ui-draggable-disabled ui-resizable-disabled" gs-id="bn_count_tickets_planned_0c7f3569-c23b-4ee3-8e85-279229b23e70" gs-w="4" gs-h="2" gs-x="16" gs-y="0" data-card-options="{&quot;color&quot;:&quot;#6298d5&quot;,&quot;widgettype&quot;:&quot;bigNumber&quot;,&quot;use_gradient&quot;:&quot;0&quot;,&quot;limit&quot;:&quot;7&quot;,&quot;card_id&quot;:&quot;bn_count_tickets_planned&quot;}" style="color: rgb(0, 0, 0); left: calc(16 * var(--gs-column-width)); width: calc(4 * var(--gs-column-width)); height: calc(2 * var(--gs-cell-height));">
+            <span class="controls">
+               <i class="refresh-item ti ti-refresh" title="Aggiorna scheda"></i>
+               <i class="edit-item ti ti-edit" title="Modifica scheda"></i>
+               <i class="delete-item ti ti-x" title="Elimina scheda"></i>
+            </span>
+            <div class="grid-stack-item-content">
+            <a id="bn_1802840233" data-testid="dashboard-widget" class="card big-number filter-dates filter-dates_mod filter-entity filter-itilcategory filter-location filter-requesttype filter-sla filter-tickettype filter-group_requester filter-group_tech filter-user_tech filter-user_assigned filter-ticketstatus demo-off" data-bs-placement="top" aria-disabled="true" tabindex="-1">
+                <span class="content">
+                <span class="formatted-number" data-precision="0">
+                    <span class="number">0</span>
+                    <span class="suffix"></span>
+                </span>
+            </span>
+                <div class="label">Chiamate pianificate</div>
+                <i class="main-icon ti ti-calendar" aria-hidden="true"></i>
+            </a></div>
+         </div>         <div class="grid-stack-item ui-draggable-disabled ui-resizable-disabled" gs-id="bn_count_tickets_solved_ae2406cf-e8e8-410b-b355-46e3f5705ee8" gs-w="4" gs-h="2" gs-x="20" gs-y="0" data-card-options="{&quot;color&quot;:&quot;#d7d7d7&quot;,&quot;widgettype&quot;:&quot;bigNumber&quot;,&quot;use_gradient&quot;:&quot;0&quot;,&quot;limit&quot;:&quot;7&quot;,&quot;card_id&quot;:&quot;bn_count_tickets_solved&quot;}" style="color: rgb(0, 0, 0); left: calc(20 * var(--gs-column-width)); width: calc(4 * var(--gs-column-width)); height: calc(2 * var(--gs-cell-height));">
+            <span class="controls">
+               <i class="refresh-item ti ti-refresh" title="Aggiorna scheda"></i>
+               <i class="edit-item ti ti-edit" title="Modifica scheda"></i>
+               <i class="delete-item ti ti-x" title="Elimina scheda"></i>
+            </span>
+            <div class="grid-stack-item-content">
+            <a id="bn_940711708" data-testid="dashboard-widget" class="card big-number filter-dates filter-dates_mod filter-entity filter-itilcategory filter-location filter-requesttype filter-sla filter-tickettype filter-group_requester filter-group_tech filter-user_tech filter-user_assigned filter-ticketstatus demo-off" data-bs-placement="top" aria-disabled="true" tabindex="-1">
+                <span class="content">
+                <span class="formatted-number" data-precision="0">
+                    <span class="number">14</span>
+                    <span class="suffix"></span>
+                </span>
+            </span>
+                <div class="label">Chiamate risolte</div>
+                <i class="main-icon ti ti-checkbox" aria-hidden="true"></i>
+            </a></div>
+         </div>         <div class="grid-stack-item lock-bottom ui-draggable-disabled ui-resizable-disabled" gs-no-resize="true" gs-no-move="true" gs-w="33" gs-x="0" gs-y="2" style="top: calc(2 * var(--gs-cell-height)); width: calc(33 * var(--gs-column-width));"></div>
+                </div>
+            </div>
+                                </div>
+                </div>
+   <div class="ajax-container search-display-data">
+<div class="card search-card" data-testid="search-format-table">
+    <div class="massiveactions-control card-header search-header ps-3 animate__animated animate__faster d-none animate__slideOutLeft">
+        <a role="button" data-bs-placement="bottom" class="btn btn-sm btn-primary me-2 demo-off" aria-disabled="true" tabindex="-1"><i class="ti ti-corner-left-down mt-1" style="margin-left: -2px;" aria-hidden="true"></i><span>Azioni</span></a>    </div>
+<div class="card-header search-header px-1 px-xl-3">
+            <div class="search-controls d-flex justify-content-between align-items-center">
+                                                    <form name="searchformTicket" class="search-form-container needs-validation" novalidate="" data-glpi-search-form="">
+                                        <div class="primary-controls">
+                <div class="btn-group me-1 me-xl-2">
+                                        <button type="button" class="btn btn-icon btn-sm p-1 btn-ghost-secondary show-saved-searches demo-off" data-itemtype="Ticket" data-bs-placement="top" aria-label="Mostra le riceche salvate" aria-disabled="true" tabindex="-1">
+                        <i class="ti ti-bookmarks" aria-hidden="true"></i>
+                    </button>
+                                                                    <button class="btn btn-sm py-1 show-search-filters btn-active-search btn-ghost-secondary dropdown-toggle demo-off" type="button" data-bs-auto-close="outside" data-bs-popper-config="{&quot;strategy&quot;:&quot;fixed&quot;}" data-testid="search-filters-button" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-list-search" aria-hidden="true"></i>
+                                                            <span class="d-none d-xl-inline-block text-truncate" style="max-width: 250px" data-bs-toggle="tooltip" data-bs-placement="top">
+                                    Filtrato da Stato
+                                </span>
+                                                    </button>
+                        <div class="dropdown-menu dropdown-menu-card animate__animated animate__zoomIn" style="width: max-content; max-width: 100vw;" data-testid="search-filters-panel">
+<div class="         search-form card card-sm
+   ">
+   <div id="searchcriteria1576362721" class="">
+      <div class="list-group list-group-flush list-group-hoverable criteria-list pt-2" id="criteriatableticket626707884">
+   <div class="list-group-item p-2 border-0 normalcriteria" id="searchrowticket681634492">
+      <div class="row g-1">
+                     <div class="col-auto">
+               <button class="btn btn-sm btn-icon btn-ghost-secondary remove-search-criteria demo-off" type="button" data-rowid="searchrowticket681634492" data-bs-placement="left" aria-label="Elimina una regola" aria-disabled="true" tabindex="-1">
+                  <i class="ti ti-square-rounded-minus" aria-hidden="true"></i>
+               </button>
+            </div>
+                     <div class="col-auto">
+   <div class="col-12  mb-0 ">
+            <select name="criteria[0][link]" id="dropdown_criteria_0__link_872082674" style="width: 100%" class="form-select select2-hidden-accessible" size="1" data-select2-id="select2-data-dropdown_criteria_0__link_872082674" tabindex="-1" aria-hidden="true" disabled=""><option value="AND" data-select2-id="select2-data-6-fhpz" selected="">-----</option><option value="AND NOT">NOT</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-5-iguw" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_criteria_0__link_872082674-container" aria-controls="select2-dropdown_criteria_0__link_872082674-container"><span class="select2-selection__rendered" id="select2-dropdown_criteria_0__link_872082674-container" role="textbox" aria-readonly="true" title="⁨-----⁩"><span>-----</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+   </div>
+            </div>
+         <div class="col-auto">
+   <div class="col-12  mb-0 ">
+            <select name="criteria[0][field]" id="dropdown_criteria_0__field_484705818" style="width: 100%" class="form-select select2-hidden-accessible" size="1" data-select2-id="select2-data-dropdown_criteria_0__field_484705818" tabindex="-1" aria-hidden="true" disabled=""><option value="view">Elementi visualizzati</option><optgroup label="Caratteristiche"><option value="1">Titolo</option><option value="21">Descrizione</option><option value="2">ID</option><option value="12" selected="" data-select2-id="select2-data-8-lmf0">Stato</option><option value="10">Urgenza</option><option value="11">Impatto</option><option value="3">Priorità</option><option value="15">Data di apertura</option><option value="16">Data di chiusura</option><option value="18">Tempo di risoluzione</option><option value="82">Tempo di risoluzione superato</option><option value="17">Data di risoluzione</option><option value="19">Ultima modifica</option><option value="7">Categoria</option><option value="80">Entità</option><option value="64">Ultima modifica di</option><option value="400">Motivo di sospensione</option><option value="401">Modello</option><option value="83">Posizione</option><option value="101">Indirizzo</option><option value="102">CAP</option><option value="103">Città</option><option value="104">Provincia</option><option value="105">Nazione</option><option value="106">Codice posizione</option><option value="107">Alias posizione</option><option value="84">Edificio</option><option value="85">Numero della stanza</option><option value="86">Commenti sulla posizione</option><option value="998">Latitudine</option><option value="999">Longitudine</option><option value="450">Progetto</option><option value="120">Risposte</option><option value="87">ID esterno</option><option value="155">Tempo di presa in carico</option><option value="159">Tempo di presa in carico superato</option><option value="188">Prossimo livello di escalation</option><option value="14">Tipo</option><option value="131">Tipi di elemento associati</option><option value="9">Origine delle richieste</option></optgroup><optgroup label="Richiedente"><option value="4">Richiedente</option><option value="500">Categoria di richiedente</option><option value="71">Gruppo richiedente</option><option value="22">Autore</option></optgroup><optgroup label="Osservatore"><option value="66">Osservatore</option><option value="501">Categoria di osservatore</option><option value="65">Gruppo osservatori</option></optgroup><optgroup label="Assegnatario"><option value="5">Tecnico</option><option value="6">Assegna ad un fornitore</option><option value="502">Categoria di assegnatario</option><option value="8">Gruppo tecnico</option></optgroup><optgroup label="Notifiche"><option value="35">Commenti per e-mail</option><option value="34">E-mail per i commenti</option></optgroup><optgroup label="SLA"><option value="37">SLA Tempo di presa in carico</option><option value="30">SLA Tempo di risoluzione</option><option value="32">SLA Livello di escalation</option></optgroup><optgroup label="OLA"><option value="190">OLA time to own</option><option value="185">OLA time to own - due time</option><option value="187">OLA time to own exceeded</option><option value="191">OLA time to resolve</option><option value="180">OLA time to resolve - due time</option><option value="182">OLA time to resolve exceeded</option><option value="192">OLA Livello di escalation</option></optgroup><optgroup label="Convalida"><option value="52">Convalida</option><option value="53">Richiesta di commento</option><option value="54">Commento alla convalida</option><option value="55">Stato convalida</option><option value="56">Data di richiesta</option><option value="57">Data di convalida</option><option value="58">Richiedente</option><option value="59">Validatore</option><option value="195">Sostituto approvatore</option><option value="196">Gruppo approvatore</option><option value="197">Sostituzione di un membro del gruppo degli approvatori</option><option value="198">Stato di approvazione per utente</option></optgroup><optgroup label="Sondaggio di gradimento"><option value="31">Tipo</option><option value="60">Data di creazione</option><option value="61">Data della risposta</option><option value="62">Gradimento</option><option value="63">Commenti</option><option value="75">Data di termine</option></optgroup><optgroup label="Commenti"><option value="25">Descrizione</option><option value="36">Data</option><option value="72">Ultime data</option><option value="27">Numero di risposte</option><option value="29">Origine delle richieste</option><option value="91">Commento privato</option><option value="93">Autore</option></optgroup><optgroup label="Attività"><option value="26">Descrizione</option><option value="28">Numero di attività</option><option value="20">Categoria</option><option value="92">Attività privata</option><option value="94">Autore</option><option value="95">Tecnico incaricato</option><option value="112">Gruppo incaricato</option><option value="96">Durata</option><option value="97">Data</option><option value="73">Ultime data</option><option value="33">Stato</option><option value="173">Data di inizio</option><option value="174">Data di termine</option><option value="175">Modello dell'attività</option></optgroup><optgroup label="Statistiche"><option value="154">Tempo di risoluzione</option><option value="152">Orario chiusura</option><option value="153">Tempo di attesa</option><option value="150">Tempi della presa in carico</option></optgroup><optgroup label="Chiamate collegate"><option value="40">Tutte le chiamate collegate</option><option value="47">Chiamate duplicate</option><option value="41">Numero di chiamate collegate</option><option value="46">Numero di chiamate duplicate</option><option value="50">Chiamate entità padre</option><option value="67">Chiamate nelle entità figlio</option><option value="68">Numero delle chiamate figlio</option><option value="69">Numero di chiamate entità padre</option></optgroup><optgroup label="Soluzione"><option value="23">Tipo di soluzione</option><option value="24">Soluzione</option><option value="38">Stato di tutte le soluzione</option><option value="39">Stato dell'ultima soluzione</option><option value="74">Ultime data</option></optgroup><optgroup label="Costo"><option value="48">Costo totale</option><option value="42">Costo orario</option><option value="49">Costo - Durata</option><option value="43">Costo fisso</option><option value="44">Costo del materiale</option></optgroup><optgroup label="Problemi"><option value="200">Numero di problemi</option><option value="201">Problema</option><option value="202">Stato</option><option value="203">Data di risoluzione</option><option value="204">Data di apertura</option></optgroup><optgroup label="Cambiamenti"><option value="210">Numero di modifiche</option></optgroup><optgroup label="Utilità"><option value="193">Contratto</option><option value="194">Tipo di contratto</option><option value="111">Attività per il progetto</option></optgroup><optgroup label="Documenti"><option value="119">Numero di documenti</option></optgroup></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-7-qgjm" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_criteria_0__field_484705818-container" aria-controls="select2-dropdown_criteria_0__field_484705818-container"><span class="select2-selection__rendered" id="select2-dropdown_criteria_0__field_484705818-container" role="textbox" aria-readonly="true" title="⁨Caratteristiche - Stato⁩"><span>Caratteristiche - Stato</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+   </div>
+         </div>
+                           <div class="col-auto">
+            <div class="row g-1" id="SearchSpanTicket0">
+      <div class="col-auto">
+   <div class="col-12  mb-0 ">
+            <select name="criteria[0][searchtype]" id="dropdown_criteria_0__searchtype_544900699" style="width: 100%" class="form-select select2-hidden-accessible" size="1" data-select2-id="select2-data-dropdown_criteria_0__searchtype_544900699" tabindex="-1" aria-hidden="true" disabled=""><option value="equals" selected="" data-select2-id="select2-data-10-a81t">è uguale a</option><option value="empty">è vuoto</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-9-psgx" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_criteria_0__searchtype_544900699-container" aria-controls="select2-dropdown_criteria_0__searchtype_544900699-container"><span class="select2-selection__rendered" id="select2-dropdown_criteria_0__searchtype_544900699-container" role="textbox" aria-readonly="true" title="⁨è uguale a⁩"><span>è uguale a</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+   </div>
+   </div>
+<div class="col-auto" id="spansearchtypecriteriaticket0" data-itemtype="Ticket" data-fieldname="criteria" data-prefix="" data-num="0">
+      <select name="criteria[0][value]" id="dropdown_criteria_0__value_1955336228" style="width: 100%" class="form-select select2-hidden-accessible" size="1" data-select2-id="select2-data-dropdown_criteria_0__value_1955336228" tabindex="-1" aria-hidden="true" disabled=""><option value="1">Nuova</option><option value="10">Convalida</option><option value="2">In lavorazione (assegnata)</option><option value="3">In lavorazione (pianificata)</option><option value="4">In sospeso</option><option value="5">Risolto</option><option value="6">Chiusa</option><option value="notold">Non risolta</option><option value="notclosed">Non chiusa</option><option value="process">In lavorazione</option><option value="old">Risolto + Chiuso</option><option value="all" selected="" data-select2-id="select2-data-12-px2d">Tutti</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-11-bfb0" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_criteria_0__value_1955336228-container" aria-controls="select2-dropdown_criteria_0__value_1955336228-container"><span class="select2-selection__rendered" id="select2-dropdown_criteria_0__value_1955336228-container" role="textbox" aria-readonly="true" title="⁨Tutti⁩"><span><i class="itilstatus " aria-hidden="true"></i> Tutti</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+</div>
+            </div>
+                     </div>
+      </div>
+   </div>
+                  <a id="more-criteria1576362721" role="button" class="normalcriteria list-group-item p-2 b-0 d-none demo-off" aria-disabled="true" tabindex="-1"></a>
+      </div>
+      <div class="card-footer d-flex search_actions">
+         <button id="addsearchcriteria1576362721" class="btn btn-sm btn-ghost-secondary me-1 demo-off" type="button" aria-disabled="true" tabindex="-1">
+            <i class="ti ti-square-plus" aria-hidden="true"></i>
+            <span class="d-none d-sm-block">Regola</span>
+         </button>
+                     <button id="addmetasearchcriteria1576362721" class="btn btn-sm btn-ghost-secondary me-1 demo-off" type="button" aria-disabled="true" tabindex="-1">
+               <i class="ti ti-circle-plus" aria-hidden="true"></i>
+               <span class="d-none d-sm-block">regola globale</span>
+            </button>
+                  <button id="addcriteriagroup1576362721" class="btn btn-sm btn-ghost-secondary me-1 demo-off" type="button" aria-disabled="true" tabindex="-1">
+            <i class="ti ti-code-plus" aria-hidden="true"></i>
+            <span class="d-none d-sm-block">gruppo</span>
+         </button>
+                                 <span class="ms-3 btn-group">
+                                                <button class="btn btn-sm btn-primary demo-off" type="button" name="search" aria-disabled="true" tabindex="-1">
+                    <i class="ti ti-search" aria-hidden="true"></i>
+                    <span class="d-none d-sm-block">Cerca</span>
+                </button>
+<button type="button" name="save_bookmark_record" class="btn btn-sm px-2 btn-outline-secondary btn-icon demo-off" data-bs-placement="bottom" aria-label="Salva la ricerca corrente" aria-disabled="true" tabindex="-1">
+   <i class="ti ti-bookmark-plus " aria-hidden="true"></i>
+</button>
+                                                <a class="btn btn-sm btn-outline-secondary btn-icon px-2 search-reset" data-bs-toggle="tooltip" data-bs-placement="bottom" href="tutte.html" aria-label="Ripristina">
+                    <i class="ti ti-square-x" aria-hidden="true"></i>
+                </a>
+                            </span>
+                        </div>
+         </div>
+</div>
+                        </div>
+                                    </div>
+                                                        <button class="btn btn-sm py-1 show-search-sorts btn-active-sort btn-ghost-secondary dropdown-toggle me-1 me-xl-2 demo-off" type="button" data-bs-auto-close="outside" data-bs-popper-config="{&quot;strategy&quot;:&quot;fixed&quot;}" data-testid="search-sorts-button" aria-disabled="true" tabindex="-1">
+                        <i class="ti ti-arrows-sort" aria-hidden="true"></i>
+                                                <span class="d-none d-xl-inline-block text-truncate" style="max-width: 250px" data-bs-toggle="tooltip" data-bs-placement="top">
+                            Ordinato da Ultima modifica
+                        </span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-card animate__animated animate__zoomIn" style="width: max-content; max-width: 100vw;" data-testid="search-sorts-panel">
+<div class="card card-sm sort-container">
+    <div class="list-group list-group-flush list-group-hoverable" id="sort-criteria-list-503693591">
+<div class="list-group-item border-0 p-2" id="orderrowticket1470306793">
+    <div class="row g-1">
+        <div class="col-auto">
+            <button class="btn btn-sm btn-icon btn-ghost-secondary remove-order-criteria demo-off" type="button" data-rowid="orderrowticket1470306793" data-bs-placement="left" aria-label="Rimuovi un ordinamento" aria-disabled="true" tabindex="-1">
+                <i class="ti ti-square-rounded-minus" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="col-auto">
+   <div class="col-12  mb-0 ">
+            <select name="sort[]" id="dropdown_sort__1665851859" style="width: 100%" class="form-select select2-hidden-accessible" size="1" data-select2-id="select2-data-dropdown_sort__1665851859" tabindex="-1" aria-hidden="true" disabled=""><optgroup label="Caratteristiche"><option value="1">Titolo</option><option value="21">Descrizione</option><option value="2">ID</option><option value="12">Stato</option><option value="10">Urgenza</option><option value="11">Impatto</option><option value="3">Priorità</option><option value="15">Data di apertura</option><option value="16">Data di chiusura</option><option value="18">Tempo di risoluzione</option><option value="82">Tempo di risoluzione superato</option><option value="17">Data di risoluzione</option><option value="19" selected="" data-select2-id="select2-data-14-11oz">Ultima modifica</option><option value="7">Categoria</option><option value="80">Entità</option><option value="64">Ultima modifica di</option><option value="400">Motivo di sospensione</option><option value="401">Modello</option><option value="83">Posizione</option><option value="101">Indirizzo</option><option value="102">CAP</option><option value="103">Città</option><option value="104">Provincia</option><option value="105">Nazione</option><option value="106">Codice posizione</option><option value="107">Alias posizione</option><option value="84">Edificio</option><option value="85">Numero della stanza</option><option value="86">Commenti sulla posizione</option><option value="998">Latitudine</option><option value="999">Longitudine</option><option value="450">Progetto</option><option value="120">Risposte</option><option value="87">ID esterno</option><option value="155">Tempo di presa in carico</option><option value="159">Tempo di presa in carico superato</option><option value="188">Prossimo livello di escalation</option><option value="14">Tipo</option><option value="131">Tipi di elemento associati</option><option value="9">Origine delle richieste</option></optgroup><optgroup label="Richiedente"><option value="4">Richiedente</option><option value="500">Categoria di richiedente</option><option value="71">Gruppo richiedente</option><option value="22">Autore</option></optgroup><optgroup label="Osservatore"><option value="66">Osservatore</option><option value="501">Categoria di osservatore</option><option value="65">Gruppo osservatori</option></optgroup><optgroup label="Assegnatario"><option value="5">Tecnico</option><option value="6">Assegna ad un fornitore</option><option value="502">Categoria di assegnatario</option><option value="8">Gruppo tecnico</option></optgroup><optgroup label="Notifiche"><option value="35">Commenti per e-mail</option><option value="34">E-mail per i commenti</option></optgroup><optgroup label="SLA"><option value="37">SLA Tempo di presa in carico</option><option value="30">SLA Tempo di risoluzione</option><option value="32">SLA Livello di escalation</option></optgroup><optgroup label="OLA"><option value="190">OLA time to own</option><option value="185">OLA time to own - due time</option><option value="187">OLA time to own exceeded</option><option value="191">OLA time to resolve</option><option value="180">OLA time to resolve - due time</option><option value="182">OLA time to resolve exceeded</option><option value="192">OLA Livello di escalation</option></optgroup><optgroup label="Convalida"><option value="52">Convalida</option><option value="53">Richiesta di commento</option><option value="54">Commento alla convalida</option><option value="55">Stato convalida</option><option value="56">Data di richiesta</option><option value="57">Data di convalida</option><option value="58">Richiedente</option><option value="59">Validatore</option><option value="195">Sostituto approvatore</option><option value="196">Gruppo approvatore</option><option value="197">Sostituzione di un membro del gruppo degli approvatori</option><option value="198">Stato di approvazione per utente</option></optgroup><optgroup label="Sondaggio di gradimento"><option value="31">Tipo</option><option value="60">Data di creazione</option><option value="61">Data della risposta</option><option value="62">Gradimento</option><option value="63">Commenti</option><option value="75">Data di termine</option></optgroup><optgroup label="Commenti"><option value="25">Descrizione</option><option value="36">Data</option><option value="72">Ultime data</option><option value="27">Numero di risposte</option><option value="29">Origine delle richieste</option><option value="91">Commento privato</option><option value="93">Autore</option></optgroup><optgroup label="Attività"><option value="26">Descrizione</option><option value="28">Numero di attività</option><option value="20">Categoria</option><option value="92">Attività privata</option><option value="94">Autore</option><option value="95">Tecnico incaricato</option><option value="112">Gruppo incaricato</option><option value="96">Durata</option><option value="97">Data</option><option value="73">Ultime data</option><option value="33">Stato</option><option value="173">Data di inizio</option><option value="174">Data di termine</option><option value="175">Modello dell'attività</option></optgroup><optgroup label="Statistiche"><option value="154">Tempo di risoluzione</option><option value="152">Orario chiusura</option><option value="153">Tempo di attesa</option><option value="150">Tempi della presa in carico</option></optgroup><optgroup label="Chiamate collegate"><option value="40">Tutte le chiamate collegate</option><option value="47">Chiamate duplicate</option><option value="41">Numero di chiamate collegate</option><option value="46">Numero di chiamate duplicate</option><option value="50">Chiamate entità padre</option><option value="67">Chiamate nelle entità figlio</option><option value="68">Numero delle chiamate figlio</option><option value="69">Numero di chiamate entità padre</option></optgroup><optgroup label="Soluzione"><option value="23">Tipo di soluzione</option><option value="24">Soluzione</option><option value="38">Stato di tutte le soluzione</option><option value="39">Stato dell'ultima soluzione</option><option value="74">Ultime data</option></optgroup><optgroup label="Costo"><option value="48">Costo totale</option><option value="42">Costo orario</option><option value="49">Costo - Durata</option><option value="43">Costo fisso</option><option value="44">Costo del materiale</option></optgroup><optgroup label="Problemi"><option value="200">Numero di problemi</option><option value="201">Problema</option><option value="202">Stato</option><option value="203">Data di risoluzione</option><option value="204">Data di apertura</option></optgroup><optgroup label="Cambiamenti"><option value="210">Numero di modifiche</option></optgroup><optgroup label="Utilità"><option value="193">Contratto</option><option value="194">Tipo di contratto</option><option value="111">Attività per il progetto</option></optgroup><optgroup label="Documenti"><option value="119">Numero di documenti</option></optgroup></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-13-bcfo" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_sort__1665851859-container" aria-controls="select2-dropdown_sort__1665851859-container"><span class="select2-selection__rendered" id="select2-dropdown_sort__1665851859-container" role="textbox" aria-readonly="true" title="⁨Caratteristiche - Ultima modifica⁩"><span>Caratteristiche - Ultima modifica</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+   </div>
+        </div>
+        <div class="col-auto">
+   <div class="col-12  mb-0 ">
+            <select name="order[]" id="dropdown_order__1665851859" style="width: 100%" class="form-select select2-hidden-accessible" size="1" data-select2-id="select2-data-dropdown_order__1665851859" tabindex="-1" aria-hidden="true" disabled=""><option value="ASC">ASC</option><option value="DESC" selected="" data-select2-id="select2-data-16-ml3h">DESC</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-15-p873" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_order__1665851859-container" aria-controls="select2-dropdown_order__1665851859-container"><span class="select2-selection__rendered" id="select2-dropdown_order__1665851859-container" role="textbox" aria-readonly="true" title="DESC"><span><i class="ti ti-sort-descending me-1" aria-hidden="true"></i>DESC</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+   </div>
+        </div>
+    </div>
+</div>
+                <a id="more-criteria503693591" role="button" class="normalcriteria list-group-item p-2 b-0 d-none demo-off" aria-disabled="true" tabindex="-1"></a>
+    </div>
+    <div class="card-footer d-flex sort_actions">
+        <button id="addsort503693591" class="btn btn-sm btn-ghost-secondary me-1 add_sort demo-off" type="button" aria-disabled="true" tabindex="-1">
+            <i class="ti ti-square-plus" aria-hidden="true"></i>
+            <span class="d-none d-sm-block">Aggiungi un ordinamento</span>
+        </button>
+        <div class="btn-group ms-auto me-1">
+            <button class="btn btn-sm btn-primary trigger-sort demo-off" type="button" name="sort" aria-disabled="true" tabindex="-1">
+                <i class="ti ti-arrows-sort" aria-hidden="true"></i>
+                <span class="d-none d-sm-block">Ordina</span>
+            </button>
+            <button class="btn btn-sm btn-icon px-2 sort-reset demo-off" type="button" data-bs-placement="bottom" aria-label="Reimposta l'ordinamento" aria-disabled="true" tabindex="-1">
+                <i class="ti ti-square-x" aria-hidden="true"></i>
+        </button></div>
+    </div>
+</div>
+                    </div>
+                            </div></form>
+            <div class="middle-controls d-flex">
+                            </div>
+                        <div class="secondary-controls">
+                                    <div class="btn-group me-1 me-xl-2 shadow-none" role="group">
+                                                <input type="radio" class="btn-check" name="as_map" value="1" autocomplete="off" id="show_as_table" checked="" disabled="">
+                            <label class="btn btn-icon btn-sm btn-pill px-2 py-1 btn-ghost-info" for="show_as_table" data-bs-toggle="tooltip" data-bs-placement="top">
+                                <i class="ti ti-table" aria-hidden="true"></i>
+                                <span class="visually-hidden">Mostra come tabella</span>
+                            </label>
+                                                <input type="radio" class="btn-check" name="as_map" value="1" autocomplete="off" id="show_as_map" disabled="">
+                        <label class="btn btn-icon btn-sm btn-pill px-2 py-1 " for="show_as_map" data-bs-toggle="tooltip" data-bs-placement="top">
+                            <i class="ti ti-map-2" aria-hidden="true"></i>
+                            <span class="visually-hidden">Mostra come mappa</span>
+                        </label>
+                    </div>
+                                    <button class="btn btn-icon btn-sm btn-ghost-danger me-1 me-xl-2 px-1 demo-off" type="button" data-bs-placement="top" aria-pressed="false" aria-label="Mostra il cestino" aria-disabled="true" tabindex="-1">
+                        <i class="ti ti-square" aria-hidden="true"></i>
+                        <span class="d-flex align-bottom">
+                            <i class="ti ti-trash" aria-hidden="true"></i>
+                        </span>
+                    </button>
+                                    <button class="show_displaypreference_modal btn btn-sm btn-ghost-secondary demo-off" type="button" data-bs-placement="top" aria-label="Seleziona elementi visualizzati per impostazione predefinita" aria-disabled="true" tabindex="-1">
+                        <i class="ti ti-table-row" aria-hidden="true"></i>
+                    </button>
+                                    <button type="button" class="btn btn-icon btn-sm p-1 btn-ghost-secondary refresh-search demo-off" data-bs-placement="top" data-bs-trigger="hover" aria-label="Ricarica" aria-disabled="true" tabindex="-1">
+                        <i class="ti ti-refresh" aria-hidden="true"></i>
+                    </button>
+                                    <button class="dropdown-toggle btn btn-sm btn-ghost-secondary demo-off" type="button" name="export" id="dropdown-export-1243446624" aria-expanded="false" data-bs-popper-config="{&quot;strategy&quot;:&quot;fixed&quot;}" aria-disabled="true" tabindex="-1">
+                        <span data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Esporta">
+                            <i id="export_dropdown_icon" class="ti ti-download" aria-hidden="true"></i>
+                        </span>
+                    </button>
+                                        <div class="dropdown-menu" style="z-index: 10001" aria-labelledby="dropdown-export-1243446624" role="menu">
+                        <div role="separator"><h6 class="dropdown-header">Pagina corrente</h6></div>
+                        <a class="dropdown-item demo-off" role="menuitem" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-file-type-pdf" aria-hidden="true"></i>PDF Orizzontale</a>
+                        <a class="dropdown-item demo-off" role="menuitem" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-file-type-pdf" aria-hidden="true"></i>
+                            PDF Verticale
+                        </a>
+                        <a class="dropdown-item demo-off" role="menuitem" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-file-type-csv" aria-hidden="true"></i>
+                            CSV
+                        </a>
+                        <a class="dropdown-item demo-off" role="menuitem" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-file-spreadsheet" aria-hidden="true"></i>
+                            Foglio di calcolo (ODS)
+                        </a>
+                        <a class="dropdown-item demo-off" role="menuitem" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-file-spreadsheet" aria-hidden="true"></i>
+                            Foglio di calcolo (XLSX)
+                        </a>
+                        <hr class="dropdown-divider">
+                        <div role="separator"><h6 class="dropdown-header">Tutte le pagine</h6></div>
+                        <a class="dropdown-item demo-off" role="menuitem" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-file-type-pdf" aria-hidden="true"></i>
+                            PDF Orizzontale
+                        </a>
+                        <a class="dropdown-item demo-off" role="menuitem" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-file-type-pdf" aria-hidden="true"></i>
+                            PDF Verticale
+                        </a>
+                        <a class="dropdown-item demo-off" role="menuitem" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-file-type-csv" aria-hidden="true"></i>
+                            CSV
+                        </a>
+                        <a class="dropdown-item demo-off" role="menuitem" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-file-spreadsheet" aria-hidden="true"></i>
+                            Foglio di calcolo (ODS)
+                        </a>
+                        <a class="dropdown-item demo-off" role="menuitem" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-file-spreadsheet" aria-hidden="true"></i>
+                            Foglio di calcolo (XLSX)
+                        </a>
+                                                <hr class="dropdown-divider">
+                        <a class="dropdown-item demo-off" id="copy_names_to_clipboard" role="menuitem" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-copy" aria-hidden="true"></i>
+                            Copia i nomi negli appunti
+                        </a>
+                                            </div>
+                            </div>
+        </div>
+    </div>
+        <form id="massformTicket1243446624" data-search-itemtype="Ticket" data-start="0" data-count="20" data-limit="20" data-submit-once="" class="masssearchform">
+<div class="table-responsive-lg">
+   <table class="search-results table card-table table-hover table-striped" data-testid="search-results" id="search_1243446624">
+      <thead>
+         <tr>
+                        <th style="width: 30px;">
+               <div>
+                  <input class="form-check-input massive_action_checkbox" type="checkbox" id="checkall_1243446624" value="" aria-label="Marca tutti come" form="massformTicket1243446624" disabled="">
+               </div>
+            </th>
+               <th data-searchopt-id="2" data-sort-order="nosort">
+                                    ID
+                                       <span class="sort-indicator"><i class="" aria-hidden="true"></i><span class="sort-num"></span></span>
+                                 </th>
+               <th data-searchopt-id="1" data-sort-order="nosort">
+                                    Titolo
+                                       <span class="sort-indicator"><i class="" aria-hidden="true"></i><span class="sort-num"></span></span>
+                                 </th>
+               <th data-searchopt-id="12" data-sort-order="nosort">
+                                    Stato
+                                       <span class="sort-indicator"><i class="" aria-hidden="true"></i><span class="sort-num"></span></span>
+                                 </th>
+               <th data-searchopt-id="19" data-sort-order="DESC" data-sort-num="0">
+                                    Ultima modifica
+                                       <span class="sort-indicator"><i class="ti ti-caret-down-filled" aria-hidden="true"></i><span class="sort-num"></span></span>
+                                 </th>
+               <th data-searchopt-id="15" data-sort-order="nosort">
+                                    Data di apertura
+                                       <span class="sort-indicator"><i class="" aria-hidden="true"></i><span class="sort-num"></span></span>
+                                 </th>
+               <th data-searchopt-id="3" data-sort-order="nosort">
+                                    Priorità
+                                       <span class="sort-indicator"><i class="" aria-hidden="true"></i><span class="sort-num"></span></span>
+                                 </th>
+               <th data-searchopt-id="4" data-sort-order="nosort">
+                                    Richiedente - Richiedente
+                                       <span class="sort-indicator"><i class="" aria-hidden="true"></i><span class="sort-num"></span></span>
+                                 </th>
+               <th data-searchopt-id="5" data-sort-order="nosort">
+                                    Assegnatario - Tecnico
+                                       <span class="sort-indicator"><i class="" aria-hidden="true"></i><span class="sort-num"></span></span>
+                                 </th>
+               <th data-searchopt-id="7" data-sort-order="nosort">
+                                    Categoria
+                                       <span class="sort-indicator"><i class="" aria-hidden="true"></i><span class="sort-num"></span></span>
+                                 </th>
+               <th data-searchopt-id="18" data-sort-order="nosort">
+                                    Tempo di risoluzione
+                                       <span class="sort-indicator"><i class="" aria-hidden="true"></i><span class="sort-num"></span></span>
+                                 </th>
+                                 </tr>
+      </thead>
+      <tbody>
+                                    <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][20]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">20</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket20" href="chiamata-20.html" data-hasqtip="0">Codice a barre non letto dal palmare</a> <div id="contentTicket20" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle assigned me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="In lavorazione (assegnata)"></i></span>&nbsp;In lavorazione (assegnata)</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">10-12-2026 08:35</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">10-12-2026 08:35</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffcece">
+                        <span style="background: #ffcece"></span>&nbsp;Media
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Galli Mauro <a id="tooltiplink238730270" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip238730270" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="1"></span></a><div id="contenttooltip238730270" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top"></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">ERP &gt; Magazzino</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><span class="text-nowrap">15-12-2026 08:35</span></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][19]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">19</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket19" href="chiamata-19.html" data-hasqtip="2">Email del cliente non aggiornata nel CRM</a> <div id="contentTicket19" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle assigned me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="In lavorazione (assegnata)"></i></span>&nbsp;In lavorazione (assegnata)</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">09-12-2026 16:00</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">09-12-2026 16:00</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffcece">
+                        <span style="background: #ffcece"></span>&nbsp;Media
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Riva Elena <a id="tooltiplink1742190824" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1742190824" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="3"></span></a><div id="contenttooltip1742190824" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top"></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">CRM &gt; Clienti e contatti</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><span class="text-nowrap">14-12-2026 16:00</span></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][17]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">17</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket17" href="chiamata-17.html" data-hasqtip="4">Nuova stampante per le etichette</a> <div id="contentTicket17" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle assigned me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="In lavorazione (assegnata)"></i></span>&nbsp;In lavorazione (assegnata)</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">09-12-2026 11:30</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">08-12-2026 14:30</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffe0e0">
+                        <span style="background: #ffe0e0"></span>&nbsp;Bassa
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Galli Mauro <a id="tooltiplink852248638" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip852248638" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="5"></span></a><div id="contenttooltip852248638" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top">Ferri Lia <a id="tooltiplink1326053993" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1326053993" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="6"></span></a><div id="contenttooltip1326053993" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">Postazione &gt; Stampanti</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><span class="text-nowrap">15-12-2026 14:30</span></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][18]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">18</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket18" href="chiamata-18.html" data-hasqtip="7">Totale diverso tra ordine e fattura</a> <div id="contentTicket18" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle assigned me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="In lavorazione (assegnata)"></i></span>&nbsp;In lavorazione (assegnata)</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">09-12-2026 09:55</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">09-12-2026 08:55</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffbfbf">
+                        <span style="background: #ffbfbf"></span>&nbsp;Alta
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Conti Sara <a id="tooltiplink871515632" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip871515632" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="8"></span></a><div id="contenttooltip871515632" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top">Nardi Dario <a id="tooltiplink1726438728" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1726438728" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="9"></span></a><div id="contenttooltip1726438728" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">ERP &gt; Fatturazione</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><div class="badge_block" style="border-color: #cf9b9b">
+                        <span style="background: #cf9b9b"></span>&nbsp;2026-12-10 08:55:00
+                       </div></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][16]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">16</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket16" href="chiamata-16.html" data-hasqtip="10">Accesso al CRM per il nuovo commerciale</a> <div id="contentTicket16" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle assigned me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="In lavorazione (assegnata)"></i></span>&nbsp;In lavorazione (assegnata)</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">07-12-2026 11:10</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">07-12-2026 09:10</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffcece">
+                        <span style="background: #ffcece"></span>&nbsp;Media
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Conti Sara <a id="tooltiplink1238295091" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1238295091" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="11"></span></a><div id="contenttooltip1238295091" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top">Ferri Lia <a id="tooltiplink594110032" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip594110032" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="12"></span></a><div id="contenttooltip594110032" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">Accessi &gt; Permessi</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><div class="badge_block" style="border-color: #cf9b9b">
+                        <span style="background: #cf9b9b"></span>&nbsp;2026-12-10 09:10:00
+                       </div></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][12]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">12</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket12" href="chiamata-12.html" data-hasqtip="13">Esportare le offerte perse con il motivo</a> <div id="contentTicket12" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle solved me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Risolto"></i></span>&nbsp;Risolto</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">07-12-2026 09:40</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">01-12-2026 11:40</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffe0e0">
+                        <span style="background: #ffe0e0"></span>&nbsp;Bassa
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Riva Elena <a id="tooltiplink1013138077" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1013138077" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="14"></span></a><div id="contenttooltip1013138077" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top">Nardi Dario <a id="tooltiplink1893947512" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1893947512" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="15"></span></a><div id="contenttooltip1893947512" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">Migliorie</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><span class="text-nowrap">08-12-2026 11:40</span></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][15]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">15</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket15" href="chiamata-15.html" data-hasqtip="16">Offerta non collegata al cliente</a> <div id="contentTicket15" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle assigned me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="In lavorazione (assegnata)"></i></span>&nbsp;In lavorazione (assegnata)</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">04-12-2026 14:30</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">04-12-2026 10:30</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffcece">
+                        <span style="background: #ffcece"></span>&nbsp;Media
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Riva Elena <a id="tooltiplink2070039450" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip2070039450" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="17"></span></a><div id="contenttooltip2070039450" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top">Nardi Dario <a id="tooltiplink487417926" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip487417926" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="18"></span></a><div id="contenttooltip487417926" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">CRM &gt; Offerte</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><div class="badge_block" style="border-color: #cf9b9b">
+                        <span style="background: #cf9b9b"></span>&nbsp;2026-12-09 10:30:00
+                       </div></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][14]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">14</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket14" href="chiamata-14.html" data-hasqtip="19">Giacenza negativa dopo un reso</a> <div id="contentTicket14" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle solved me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Risolto"></i></span>&nbsp;Risolto</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">04-12-2026 09:45</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">03-12-2026 13:45</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffbfbf">
+                        <span style="background: #ffbfbf"></span>&nbsp;Alta
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Galli Mauro <a id="tooltiplink1496748018" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1496748018" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="20"></span></a><div id="contenttooltip1496748018" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top">Nardi Dario <a id="tooltiplink92532882" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip92532882" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="21"></span></a><div id="contenttooltip92532882" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">ERP &gt; Magazzino</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><span class="text-nowrap">04-12-2026 13:45</span></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][13]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">13</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket13" href="chiamata-13.html" data-hasqtip="22">Il fornitore non compare nella ricerca</a> <div id="contentTicket13" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle solved me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Risolto"></i></span>&nbsp;Risolto</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">02-12-2026 16:40</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">02-12-2026 08:40</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffcece">
+                        <span style="background: #ffcece"></span>&nbsp;Media
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Conti Sara <a id="tooltiplink387490902" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip387490902" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="23"></span></a><div id="contenttooltip387490902" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top">Nardi Dario <a id="tooltiplink2049400895" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip2049400895" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="24"></span></a><div id="contenttooltip2049400895" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">ERP &gt; Ordini e acquisti</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><span class="text-nowrap">07-12-2026 08:40</span></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][10]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">10</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket10" href="chiamata-10.html" data-hasqtip="25">IVA sbagliata su una nota di credito</a> <div id="contentTicket10" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle solved me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Risolto"></i></span>&nbsp;Risolto</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">30-11-2026 14:20</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">27-11-2026 16:20</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffbfbf">
+                        <span style="background: #ffbfbf"></span>&nbsp;Alta
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Conti Sara <a id="tooltiplink1292696387" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1292696387" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="26"></span></a><div id="contenttooltip1292696387" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top">Nardi Dario <a id="tooltiplink1269260229" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1269260229" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="27"></span></a><div id="contenttooltip1269260229" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">ERP &gt; Fatturazione</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><span class="text-nowrap">30-11-2026 16:20</span></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][11]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">11</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket11" href="chiamata-11.html" data-hasqtip="28">Account bloccato dopo troppi tentativi</a> <div id="contentTicket11" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle solved me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Risolto"></i></span>&nbsp;Risolto</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">30-11-2026 11:15</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">30-11-2026 09:15</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffcece">
+                        <span style="background: #ffcece"></span>&nbsp;Media
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Galli Mauro <a id="tooltiplink1633124487" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1633124487" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="29"></span></a><div id="contenttooltip1633124487" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top">Ferri Lia <a id="tooltiplink781801091" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip781801091" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="30"></span></a><div id="contenttooltip781801091" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">Accessi &gt; Password e account</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><span class="text-nowrap">03-12-2026 09:15</span></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][9]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">9</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket9" href="chiamata-9.html" data-hasqtip="31">Lo sconto non compare nella stampa dell'offerta</a> <div id="contentTicket9" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle solved me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Risolto"></i></span>&nbsp;Risolto</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">27-11-2026 15:05</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">26-11-2026 10:05</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffcece">
+                        <span style="background: #ffcece"></span>&nbsp;Media
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Riva Elena <a id="tooltiplink1039604411" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1039604411" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="32"></span></a><div id="contenttooltip1039604411" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top">Nardi Dario <a id="tooltiplink1468664369" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1468664369" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="33"></span></a><div id="contenttooltip1468664369" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">CRM &gt; Offerte</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><span class="text-nowrap">01-12-2026 10:05</span></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][8]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">8</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket8" href="chiamata-8.html" data-hasqtip="34">Il computer del banco non si accende</a> <div id="contentTicket8" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle solved me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Risolto"></i></span>&nbsp;Risolto</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">26-11-2026 15:50</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">25-11-2026 08:50</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffbfbf">
+                        <span style="background: #ffbfbf"></span>&nbsp;Alta
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Galli Mauro <a id="tooltiplink1101893580" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1101893580" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="35"></span></a><div id="contenttooltip1101893580" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top">Ferri Lia <a id="tooltiplink268020817" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip268020817" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="36"></span></a><div id="contenttooltip268020817" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">Postazione &gt; Computer</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><div class="badge_block" style="border-color: #cf9b9b">
+                        <span style="background: #cf9b9b"></span>&nbsp;2026-11-26 08:50:00
+                       </div></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][6]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">6</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket6" href="chiamata-6.html" data-hasqtip="37">Unire due schede dello stesso cliente</a> <div id="contentTicket6" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle solved me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Risolto"></i></span>&nbsp;Risolto</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">26-11-2026 09:00</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">23-11-2026 11:00</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffe0e0">
+                        <span style="background: #ffe0e0"></span>&nbsp;Bassa
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Riva Elena <a id="tooltiplink1713564080" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1713564080" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="38"></span></a><div id="contenttooltip1713564080" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top">Nardi Dario <a id="tooltiplink374222769" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip374222769" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="39"></span></a><div id="contenttooltip374222769" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">CRM &gt; Clienti e contatti</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><span class="text-nowrap">30-11-2026 11:00</span></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][7]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">7</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket7" href="chiamata-7.html" data-hasqtip="40">Accesso in sola lettura ai listini</a> <div id="contentTicket7" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle solved me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Risolto"></i></span>&nbsp;Risolto</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">25-11-2026 16:00</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">24-11-2026 15:00</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffcece">
+                        <span style="background: #ffcece"></span>&nbsp;Media
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Conti Sara <a id="tooltiplink129486196" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip129486196" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="41"></span></a><div id="contenttooltip129486196" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top">Ferri Lia <a id="tooltiplink1552980461" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1552980461" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="42"></span></a><div id="contenttooltip1552980461" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">Accessi &gt; Permessi</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><span class="text-nowrap">27-11-2026 15:00</span></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][4]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">4</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket4" href="chiamata-4.html" data-hasqtip="43">Ordine duplicato dopo il salvataggio</a> <div id="contentTicket4" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle solved me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Risolto"></i></span>&nbsp;Risolto</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">23-11-2026 09:10</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">18-11-2026 14:10</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffcece">
+                        <span style="background: #ffcece"></span>&nbsp;Media
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Conti Sara <a id="tooltiplink1679270194" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1679270194" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="44"></span></a><div id="contenttooltip1679270194" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top">Nardi Dario <a id="tooltiplink2096139335" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip2096139335" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="45"></span></a><div id="contenttooltip2096139335" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">ERP &gt; Ordini e acquisti</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><span class="text-nowrap">23-11-2026 14:10</span></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][5]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">5</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket5" href="chiamata-5.html" data-hasqtip="46">Nessuno riesce a registrare i carichi</a> <div id="contentTicket5" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle solved me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Risolto"></i></span>&nbsp;Risolto</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">19-11-2026 12:30</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">19-11-2026 09:30</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffadad">
+                        <span style="background: #ffadad"></span>&nbsp;Molto alta
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Galli Mauro <a id="tooltiplink237216687" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip237216687" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="47"></span></a><div id="contenttooltip237216687" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top">Nardi Dario <a id="tooltiplink307088230" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip307088230" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="48"></span></a><div id="contenttooltip307088230" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">ERP &gt; Magazzino</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><span class="text-nowrap">19-11-2026 14:30</span></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][3]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">3</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket3" href="chiamata-3.html" data-hasqtip="49">Nuovo account per una collega</a> <div id="contentTicket3" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle solved me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Risolto"></i></span>&nbsp;Risolto</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">17-11-2026 13:45</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">17-11-2026 08:45</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffcece">
+                        <span style="background: #ffcece"></span>&nbsp;Media
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Riva Elena <a id="tooltiplink1991392427" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1991392427" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="50"></span></a><div id="contenttooltip1991392427" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top">Ferri Lia <a id="tooltiplink624350382" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip624350382" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="51"></span></a><div id="contenttooltip624350382" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">Accessi &gt; Password e account</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><span class="text-nowrap">20-11-2026 08:45</span></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][2]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">2</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket2" href="chiamata-2.html" data-hasqtip="52">La stampante del magazzino stampa righe bianche</a> <div id="contentTicket2" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle solved me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Risolto"></i></span>&nbsp;Risolto</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">16-11-2026 16:20</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">16-11-2026 10:20</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffcece">
+                        <span style="background: #ffcece"></span>&nbsp;Media
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Galli Mauro <a id="tooltiplink1283962872" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1283962872" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="53"></span></a><div id="contenttooltip1283962872" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top">Ferri Lia <a id="tooltiplink1807175892" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1807175892" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="54"></span></a><div id="contenttooltip1807175892" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">Postazione &gt; Stampanti</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><span class="text-nowrap">19-11-2026 10:20</span></td>
+                                                   </tr>
+                           <tr>
+                                    <td>
+                     <div>
+                                                                                                                                                                  <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[Ticket][1]" form="massformTicket1243446624" disabled="">
+                                                                        </div>
+                  </td>
+                                                                                                                                 <td data-searchopt-content-id="2" valign="top"><span class="text-nowrap">1</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="1" valign="top"><a id="Ticket1" href="chiamata-1.html" data-hasqtip="55">Fattura rifiutata: codice destinatario mancante</a> <div id="contentTicket1" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="12" valign="top"><span class="text-nowrap"><span><i class="itilstatus ti ti-circle solved me-1" data-bs-toggle="tooltip" aria-hidden="true" aria-label="Risolto"></i></span>&nbsp;Risolto</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="19" valign="top"><span class="text-nowrap">13-11-2026 12:05</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="15" valign="top"><span class="text-nowrap">13-11-2026 09:05</span></td>
+                                                                                                                                                      <td data-searchopt-content-id="3" valign="top"><div class="badge_block" style="border-color: #ffbfbf">
+                        <span style="background: #ffbfbf"></span>&nbsp;Alta
+                       </div></td>
+                                                                                                                                                      <td data-searchopt-content-id="4" valign="top">Conti Sara <a id="tooltiplink1042291533" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1042291533" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="56"></span></a><div id="contenttooltip1042291533" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="5" valign="top">Nardi Dario <a id="tooltiplink1365677732" class="dropdown_tooltip demo-off" target="_top" aria-disabled="true" tabindex="-1"><span id="tooltip1365677732" class="fas fa-info fa-fw" aria-hidden="true" data-hasqtip="57"></span></a><div id="contenttooltip1365677732" class="tooltip-invisible">Caricamento...</div></td>
+                                                                                                                                                      <td data-searchopt-content-id="7" valign="top">ERP &gt; Fatturazione</td>
+                                                                                                                                                      <td data-searchopt-content-id="18" valign="top"><span class="text-nowrap">16-11-2026 09:05</span></td>
+                                                   </tr>
+                           </tbody>
+   </table>
+</div>
+                                            <div class="card-footer search-footer d-block">
+<div class="flex-grow-1 d-flex flex-wrap flex-md-nowrap  align-items-center justify-content-between mb-2 search-pager">
+                        <span class="search-limit d-none d-md-block">
+                                                            <select id="list_limit1243446624" class="form-select form-select-sm mx-1 d-inline-block w-auto search-limit-dropdown" name="list_limit" aria-labelledby="list_limit1243446624_label" disabled="">
+         <option value="5">
+         5
+      </option>
+         <option value="10">
+         10
+      </option>
+         <option value="15">
+         15
+      </option>
+         <option value="20" selected="">
+         20
+      </option>
+         <option value="30">
+         30
+      </option>
+         <option value="40">
+         40
+      </option>
+         <option value="50">
+         50
+      </option>
+         <option value="100">
+         100
+      </option>
+         <option value="150">
+         150
+      </option>
+         <option value="200">
+         200
+      </option>
+         <option value="250">
+         250
+      </option>
+         <option value="500">
+         500
+      </option>
+         <option value="750">
+         750
+      </option>
+         <option value="1000">
+         1000
+      </option>
+         <option value="2000">
+         2000
+      </option>
+         <option value="3000">
+         3000
+      </option>
+         <option value="4000">
+         4000
+      </option>
+         <option value="4990">
+         4990
+      </option>
+         <option value="5000">
+         5000
+      </option>
+         <option value="10000">
+         10000
+      </option>
+         <option value="9999999">
+         9999999
+      </option>
+   </select>
+                <span id="list_limit1243446624_label">righe / pagina</span>
+            </span>
+                <span class="search-limit d-block d-md-none">
+                                                            <select id="list_limit1243446624_short_display" class="form-select form-select-sm mx-1 d-inline-block w-auto search-limit-dropdown" name="list_limit" disabled="">
+         <option value="5">
+         5
+      </option>
+         <option value="10">
+         10
+      </option>
+         <option value="15">
+         15
+      </option>
+         <option value="20" selected="">
+         20
+      </option>
+         <option value="30">
+         30
+      </option>
+         <option value="40">
+         40
+      </option>
+         <option value="50">
+         50
+      </option>
+         <option value="100">
+         100
+      </option>
+         <option value="150">
+         150
+      </option>
+         <option value="200">
+         200
+      </option>
+         <option value="250">
+         250
+      </option>
+         <option value="500">
+         500
+      </option>
+         <option value="750">
+         750
+      </option>
+         <option value="1000">
+         1000
+      </option>
+         <option value="2000">
+         2000
+      </option>
+         <option value="3000">
+         3000
+      </option>
+         <option value="4000">
+         4000
+      </option>
+         <option value="4990">
+         4990
+      </option>
+         <option value="5000">
+         5000
+      </option>
+         <option value="10000">
+         10000
+      </option>
+         <option value="9999999">
+         9999999
+      </option>
+   </select>
+        </span>
+            <p class="m-0 text-muted d-none d-md-block page-infos">
+            Visualizzazione da 1 a 20 di 20 righe
+        </p>
+        <p class="m-0 text-muted d-block d-md-none text-nowrap ms-2 page-infos">
+            1-20/20
+        </p>
+    <ul class="pagination m-0 mt-sm-2 mt-md-0 align-items-center ">
+            </ul>
+</div>
+                </div>
+                        </form>
+</div>
+   </div>
+   </div></div>
+            </main>          </div>       </div>    </div>
+
+<div class="demo-avviso" role="status" hidden>Nella demo questa funzione è spenta.</div>
+<script src="demo.js"></script>
+</body>
+</html>

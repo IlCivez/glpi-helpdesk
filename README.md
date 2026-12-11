@@ -2,6 +2,8 @@
 
 Configurazione di [GLPI](https://github.com/glpi-project/glpi), software libero per l'assistenza informatica, per un'azienda inventata: **Arredi Esempio Srl**, che usa un ERP e un CRM.
 
+**[Apri la demo](https://ilcivez.github.io/glpi-helpdesk/)**: le pagine vere di questa installazione, in sola lettura, senza accesso.
+
 Il problema di partenza: le richieste arrivano senza classificazione, nessuno sa chi se ne occupa ed entro quando. Qui basta scegliere la categoria e indicare l'urgenza; gruppo e scadenze li assegnano le regole.
 
 ![Elenco delle chiamate aperte, ordinate per scadenza](immagini/ticket.webp)
@@ -30,7 +32,9 @@ Il problema di partenza: le richieste arrivano senza classificazione, nessuno sa
 
 I 20 ticket sono inventati. Di 14 risolti, 13 rispettano i tempi; uno no, per un pezzo da sostituire. Al momento delle immagini dei 6 aperti 3 avevano superato il tempo di soluzione e altri 2 quello di presa in carico.
 
-## Provarlo
+## Provarlo davvero
+
+La demo è una copia statica delle pagine (cartella `docs`): si naviga, ma non si possono aprire o modificare chiamate. Per usare GLPI:
 
 Serve Docker. Solo sul proprio computer: le password del file `docker-compose.yml` sono di prova.
 
@@ -58,4 +62,4 @@ Lo script si esegue una volta sola; se trova la configurazione già presente si 
 
 ## Crediti
 
-GLPI è di [Teclib' e dei suoi collaboratori](https://github.com/glpi-project/glpi), con licenza GPL-3.0. Questo repository contiene solo la configurazione, anch'essa GPL-3.0, realizzata con agenti IA.
+GLPI è di [Teclib' e dei suoi collaboratori](https://github.com/glpi-project/glpi), con licenza GPL-3.0. Questo repository contiene la configurazione e, in `docs`, una copia delle pagine e degli stili di GLPI 12.0.3, modificata l'11 dicembre 2026 per la sola lettura: menu ridotto, moduli e pulsanti spenti. Anche questi sono GPL-3.0. Configurazione e demo realizzate con agenti IA.

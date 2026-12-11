@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="it" data-glpi-theme="auror" data-glpi-theme-dark="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Regola - Priorità Bassa: tempi · Demo helpdesk GLPI</title>
+<link rel="stylesheet" href="risorse/lib_base.min.css">
+<link rel="stylesheet" href="risorse/lib_leaflet.min.css">
+<link rel="stylesheet" href="risorse/lib_flatpickr.min.css">
+<link rel="stylesheet" href="risorse/lib_flatpickr_themes_dark.min.css">
+<link rel="stylesheet" href="risorse/lib_photoswipe.min.css">
+<link rel="stylesheet" href="risorse/lib_monaco.min.css">
+<link rel="stylesheet" href="risorse/lib_tabler.min.css">
+<link rel="stylesheet" href="risorse/css_compiled_css_glpi.min.css">
+<link rel="stylesheet" href="risorse/css_compiled_css_core_palettes.min.css">
+<style> </style>
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class=" vertical-layout  central">
+<p class="demo-barra"><span><strong>Demo in sola lettura.</strong> Azienda e richieste inventate, situazione all'11 dicembre 2026.</span> <a href="https://github.com/IlCivez/glpi-helpdesk">Come è configurato</a></p>
+
+   <div class="skip-links">
+      <a class="visually-hidden-focusable skip-link" href="#page">Vai al contenuto principale</a>
+   </div>
+   <div class="page">
+            <aside class="navbar navbar-vertical navbar-expand-lg sticky-lg-top sidebar" data-testid="sidebar" aria-label="Barra laterale">
+         <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-label="Attiva/disattiva la navigazione" id="apri-menu" aria-expanded="false">
+               <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+            <a href="index.html" accesskey="1" title="Pagina principale" class="navbar-brand">
+               <span class="glpi-logo"></span>
+               <span class="visually-hidden">Pagina principale</span>
+            </a>
+                           <span class="d-none d-lg-inline-block">
+               </span>
+                                          <div class="d-lg-none">
+<div class="btn-group">
+         </div>
+               </div>
+                           <nav class="collapse navbar-collapse" id="navbar-menu" aria-label="Navigazione principale" tabindex="-1">
+                   <span class="d-inline-block d-lg-none ms-2">
+                   </span>
+<ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="index.html"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i><span class="menu-label">Chiamate aperte</span></a></li><li class="nav-item"><a class="nav-link" href="tutte.html"><i class="ti ti-list me-1" aria-hidden="true"></i><span class="menu-label">Tutte le chiamate</span></a></li><li class="nav-item"><a class="nav-link" href="cruscotto.html"><i class="ti ti-dashboard me-1" aria-hidden="true"></i><span class="menu-label">Cruscotto</span></a></li><li class="nav-item"><a class="nav-link" href="statistiche.html"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i><span class="menu-label">Statistiche</span></a></li><li class="nav-item active"><a class="nav-link active" href="regole.html" aria-current="page"><i class="ti ti-book me-1" aria-hidden="true"></i><span class="menu-label">Regole</span></a></li><li class="nav-item"><a class="nav-link" href="tempi.html"><i class="ti ti-clock me-1" aria-hidden="true"></i><span class="menu-label">Tempi di risposta</span></a></li><li class="nav-item"><a class="nav-link" href="categorie.html"><i class="ti ti-tags me-1" aria-hidden="true"></i><span class="menu-label">Categorie</span></a></li><li class="nav-item"><a class="nav-link" href="guida-1.html"><i class="ti ti-lifebuoy me-1" aria-hidden="true"></i><span class="menu-label">Guide</span></a></li></ul>
+                                                      <p class="text-start">
+                  </p>
+               </nav>
+                     </div>
+      </aside>
+      <header class="navbar d-print-none sticky-lg-top shadow-sm navbar-light navbar-expand-md" data-testid="main-header" role="banner">
+                  <div class="header-container container-fluid flex-xl-nowrap pe-xl-0 ">
+<nav aria-label="Percorso di navigazione">
+   <ol class="breadcrumb breadcrumb-alternate pe-1 pe-sm-3">
+      <li class="breadcrumb-item text-truncate">
+      <a href="index.html" class="d-inline-flex align-items-center gap-1">
+            <i class="ti ti-home-2" aria-hidden="true"></i>
+            Pagina principale
+         </a>
+      </li>
+            <li class="breadcrumb-item text-truncate">
+      <a class="d-inline-flex align-items-center gap-1 demo-off" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-shield-check" aria-hidden="true"></i>
+                        Amministrazione
+         </a>
+      </li>
+                                       <li class="breadcrumb-item text-truncate">
+            <a class="d-inline-flex align-items-center gap-1 demo-off" aria-disabled="true" tabindex="-1">
+                                  <i class="ti ti-book" aria-hidden="true"></i>
+                              Regole
+            </a>
+         </li>
+                  <li class="breadcrumb-item text-truncate">
+            <a href="regole.html" class="d-inline-flex align-items-center gap-1" aria-current="page" data-bs-toggle="tooltip" data-bs-placement="bottom">
+                              Regole per le...
+            </a>
+         </li>
+         </ol>
+</nav>
+                <div class="ms-lg-auto d-none d-lg-block flex-grow-1 flex-lg-grow-0">
+                </div>
+            <div class="ms-md-4 d-none d-lg-block">
+<div class="btn-group">
+         </div>
+            </div>
+         </div>
+      </header>
+      <div class="page-wrapper mb-0">
+         <div class="page-body container-fluid ">
+            <main role="main" id="page" class="legacy" tabindex="-1">
+<div class="d-flex flex-column"><div class="row">
+<div class="col"><div id="navigationheader" class="navigationheader justify-content-sm-between "><div class="pagination-left"><a class="btn btn-sm btn-icon btn-ghost-secondary me-2 demo-off" data-bs-placement="bottom" aria-label="Primo" aria-disabled="true" tabindex="-1">
+                 <i class="fs-2 ti ti-chevrons-left" aria-hidden="true"></i>
+              </a><a href="regola-103.html" id="previouspage" class="btn btn-sm btn-icon btn-ghost-secondary me-2 " data-bs-toggle="tooltip" data-bs-placement="bottom" aria-label="Precedente">
+                 <i class="fs-2 ti ti-chevron-left" aria-hidden="true"></i>
+              </a><a href="regole.html" class="btn btn-sm btn-icon btn-ghost-secondary me-2" data-bs-toggle="tooltip" data-bs-placement="bottom" aria-label="Lista">
+                  <i class="ti ti-list-search fs-2" aria-hidden="true"></i>
+               </a></div>
+   <form name="massaction_1906748784" id="massaction_1906748784" data-submit-once="">
+      <div id="massive_container_1906748784"></div>
+   </form>
+<div id="header_1906748784" class="card-header main-header d-flex flex-wrap flex-md-nowrap me-2 mt-n2 align-items-stretch  align-self-end  flex-grow-1" style="min-width: 100px;">
+      <h1 class="card-title d-flex align-items-center ps-0 ps-sm-5">
+                                 <span class="status rounded-1 me-1">
+                           <i class="ti ti-alert-circle" aria-hidden="true"></i>
+                                       Regola - <span id="header-friendlyname"> Priorità Bassa: tempi - ID 104 </span>
+                     </span>
+         </h1>
+         <div class="d-none d-sm-block btn-group ms-auto" aria-labelledby="single-action">
+   <button class="btn dropdown-toggle btn-outline-secondary demo-off" type="button" id="single-action" aria-haspopup="true" aria-expanded="false" aria-disabled="true" tabindex="-1">
+      <i class="ti ti-dots-vertical" aria-hidden="true"></i>
+               <span>Azioni</span>
+         </button>
+   <div id="single-ma-action-menu" class="dropdown-menu dropdown-menu-end dropdown-menu-arrow mt-2">
+               <a class="dropdown-item demo-off" data-action="MassiveAction:clone" role="button" aria-disabled="true" tabindex="-1"><i class="ti ti-copy" aria-hidden="true"></i>Duplica</a>
+               <a class="dropdown-item demo-off" data-action="Rule:export" role="button" aria-disabled="true" tabindex="-1"><i class="ti ti-file-download" aria-hidden="true"></i>Esporta</a>
+               <a class="dropdown-item demo-off" data-action="MassiveAction:amend_comment" role="button" aria-disabled="true" tabindex="-1"><i class="ti ti-message-circle" aria-hidden="true"></i>Modifica commento</a>
+         </div>
+</div>
+</div>
+<div class="pagination-right"><span class="py-1 px-3 ">11/11</span><a id="nextpage" class="btn btn-sm btn-icon btn-ghost-secondary ms-2 bs-invisible demo-off" data-bs-placement="bottom" aria-label="Successivo" aria-disabled="true" tabindex="-1"><i class="fs-2 ti ti-chevron-right" aria-hidden="true"></i>
+                </a><a class="btn btn-sm btn-icon btn-ghost-secondary ms-2 bs-invisible demo-off" data-bs-placement="bottom" aria-label="Ultimo" aria-disabled="true" tabindex="-1"><i class="fs-2 ti ti-chevrons-right" aria-hidden="true"></i></a></div></div><div class="row"><div class="col"><div class="d-flex card-tabs flex-column flex-md-row vertical"><ul class="nav nav-tabs flex-row flex-md-column d-none d-md-block" id="tabspanel" style="min-width: 200px" role="tablist">
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 active" data-bs-toggle="tab" href="regola-104.html" data-bs-target="#tab-RuleTicket_main-493479696" aria-label="Regola" aria-selected="true" role="tab"><span><i class="ti ti-alert-circle me-2" aria-hidden="true"></i>Regola</span></a>
+                        </li>
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-bs-target="#tab-Rule_1-177084773" aria-label="Criteri (1)" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-list-check me-2" aria-hidden="true"></i>Criteri <span class="badge glpi-badge" data-testid="tab-count-badge">1</span></span></a>
+                        </li>
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-bs-target="#tab-Rule_2-1927589438" aria-label="Azioni (2)" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-player-play me-2" aria-hidden="true"></i>Azioni <span class="badge glpi-badge" data-testid="tab-count-badge">2</span></span></a>
+                        </li>
+                        <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-bs-target="#tab-Log_1-1544437703" aria-label="Storico (5)" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-history me-2" aria-hidden="true"></i>Storico <span class="badge glpi-badge" data-testid="tab-count-badge">5</span></span></a>
+                        </li>
+                                            <li class="nav-item ms-0" role="presentation">
+                            <a class="nav-link justify-content-between pe-1 demo-off" data-show-all-tabs="true" aria-selected="false" tabindex="-1" role="tab" aria-disabled="true"><span class="d-flex align-items-center"><i class="ti ti-layout-list me-2" aria-hidden="true"></i>Tutti</span></a>
+                        </li></ul><select class="form-select border-2 rounded-0 rounded-top d-md-none mb-2" id="tabspanel-select" aria-label="Select a tab" disabled=""><option value="0" selected="">Regola</option><option value="1">Criteri (1)</option><option value="2">Azioni (2)</option><option value="3">Storico (5)</option><option value="4">Tutti</option></select><div class="tab-content p-2 flex-grow-1 card border-start-0" style="min-height: 150px"><div data-glpi-tab-content="" class="tab-pane fade show active" role="tabpanel" id="tab-RuleTicket_main-493479696">
+<div class="asset ">
+<form id="main-form" name="asset_form" enctype="multipart/form-data" data-submit-once="">
+         <div id="mainformtable">
+   <div class="card-body d-flex flex-wrap">
+      <div class="col-12 col-xxl-12 flex-column">
+         <div class="d-flex flex-row flex-wrap flex-xl-nowrap">
+            <div class="row flex-row align-items-start flex-grow-1" style="min-width: 0;">
+               <div class="row flex-row">
+   <div class="form-field row align-items-center col-12 col-sm-6  mb-2" data-testid="form-field-name">
+    <label class="col-form-label col-xxl-5 text-xxl-end " for="name_954445263">
+        Nome
+            </label>
+            <div class="col-xxl-7  field-container">
+            <input type="text" id="name_954445263" class="form-control  " name="name" value="Priorità Bassa: tempi" autocomplete="off" disabled="">
+      </div>
+   </div>
+   <div class="form-field row align-items-center col-12 col-sm-6  mb-2" data-testid="form-field-description">
+    <label class="col-form-label col-xxl-5 text-xxl-end " for="description_1553403798">
+        Descrizione
+            </label>
+            <div class="col-xxl-7  field-container">
+            <input type="text" id="description_1553403798" class="form-control  " name="description" value="" disabled="">
+      </div>
+   </div>
+   <div class="form-field row align-items-center col-12 col-sm-6  mb-2" data-testid="form-field-match">
+    <label class="col-form-label col-xxl-5 text-xxl-end " for="dropdown_match330213250">
+        Operatore logico
+            </label>
+            <div class="col-xxl-7  field-container">
+               <select name="match" id="dropdown_match330213250" style="width: 100%" class="form-select select2-hidden-accessible" size="1" data-select2-id="select2-data-dropdown_match330213250" tabindex="-1" aria-hidden="true" disabled=""><option value="AND" selected="" data-select2-id="select2-data-6-nyda">AND</option><option value="OR">OR</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-5-7tz3" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_match330213250-container" aria-controls="select2-dropdown_match330213250-container"><span class="select2-selection__rendered" id="select2-dropdown_match330213250-container" role="textbox" aria-readonly="true" title="⁨AND⁩"><span>AND</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+      </div>
+   </div>
+   <div class="form-field row align-items-center col-12 col-sm-6  mb-2" data-testid="form-field-is_active">
+    <label class="col-form-label col-xxl-5 text-xxl-end " for="dropdown_is_active1092430144">
+        Attivo
+            </label>
+            <div class="col-xxl-7  field-container">
+               <select name="is_active" id="dropdown_is_active1092430144" style="width: 65px" class="form-select select2-hidden-accessible" size="1" data-select2-id="select2-data-dropdown_is_active1092430144" tabindex="-1" aria-hidden="true" disabled=""><option value="0">No</option><option value="1" selected="" data-select2-id="select2-data-8-u8li">Sì</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-7-wxiz" style="width: 65px;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_is_active1092430144-container" aria-controls="select2-dropdown_is_active1092430144-container"><span class="select2-selection__rendered" id="select2-dropdown_is_active1092430144-container" role="textbox" aria-readonly="true" title="⁨Sì⁩"><span>Sì</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+      </div>
+   </div>
+   <div class="form-field row align-items-center col-12 col-sm-6  mb-2" data-testid="form-field-condition">
+    <label class="col-form-label col-xxl-5 text-xxl-end " for="dropdown_condition534926401">
+        Usa regola per
+            </label>
+            <div class="col-xxl-7  field-container">
+               <select name="condition" id="dropdown_condition534926401" style="width: 100%" class="form-select select2-hidden-accessible" size="1" data-select2-id="select2-data-dropdown_condition534926401" tabindex="-1" aria-hidden="true" disabled=""><option value="1" selected="" data-select2-id="select2-data-10-x4ey">Aggiungi</option><option value="2">Aggiorna</option><option value="3">Aggiungi / Aggiorna</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-9-2gca" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_condition534926401-container" aria-controls="select2-dropdown_condition534926401-container"><span class="select2-selection__rendered" id="select2-dropdown_condition534926401-container" role="textbox" aria-readonly="true" title="⁨Aggiungi⁩"><span>Aggiungi</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+      </div>
+   </div>
+   <div class="form-field row align-items-center col-12 col-sm-6  mb-2" data-testid="form-field-comment">
+    <label class="col-form-label col-xxl-5 text-xxl-end " for="comment_1730725331">
+        Commenti
+            </label>
+            <div class="col-xxl-7  field-container">
+        <textarea class="form-control " id="comment_1730725331" name="comment" rows="3" style="width: 100%;" disabled=""></textarea>
+      </div>
+   </div>
+                                                       </div>             </div>          </div>       </div>
+       <div class="col-12 col-xxl-3 flex-column">
+           <div class="flex-row asset-pictures">
+           </div>
+       </div>
+   </div>
+          <div class="form-button-separator card-body mx-n2 border-top d-flex flex-row-reverse align-items-start flex-wrap  ">
+                           <button class="btn btn-primary me-2 demo-off" type="submit" name="update" value="1" aria-label="Salva" aria-disabled="true" tabindex="-1">
+                  <i class="ti ti-device-floppy" aria-hidden="true"></i>
+                  <span>Salva</span>
+               </button>
+                                                                                          <button class="btn btn-outline-danger me-2 demo-off" type="submit" name="purge" value="1" aria-label="Elimina definitivamente" aria-disabled="true" tabindex="-1">
+                           <i class="ti ti-trash" aria-hidden="true"></i>
+                           <span>Elimina definitivamente</span>
+                        </button>
+                                                                                        <button class="btn btn-outline-secondary me-2 demo-off" type="button" name="0" value="1" title="" aria-disabled="true" tabindex="-1">
+                                                               <i class="ti ti-stethoscope" aria-hidden="true"></i>
+                                          <span>Test</span>
+                                 </button>
+      </div>
+   </div> </form>
+         <div class="card-footer mx-n2 mb-n2">
+<div class="row">
+      <div class="col-sm-6 col-12">
+      Creata il 10-12-2026 23:11
+   </div>
+      <div class="col-sm-6 col-12">
+      Ultimo aggiornamento il 10-12-2026 23:11
+   </div>
+   </div>
+      </div>
+   </div>
+</div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab-Rule_1-177084773"></div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab-Rule_2-1927589438"></div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab-Log_1-1544437703"></div><div data-glpi-tab-content="" class="tab-pane fade" role="tabpanel" id="tab--1-1107929568"></div></div></div></div></div></div></div>
+            </div></main>          </div>       </div>    </div>
+
+<div class="demo-avviso" role="status" hidden>Nella demo questa funzione è spenta.</div>
+<script src="demo.js"></script>
+</body>
+</html>

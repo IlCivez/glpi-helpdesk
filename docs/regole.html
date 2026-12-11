@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="it" data-glpi-theme="auror" data-glpi-theme-dark="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Regole · Demo helpdesk GLPI</title>
+<link rel="stylesheet" href="risorse/lib_base.min.css">
+<link rel="stylesheet" href="risorse/lib_leaflet.min.css">
+<link rel="stylesheet" href="risorse/lib_flatpickr.min.css">
+<link rel="stylesheet" href="risorse/lib_flatpickr_themes_dark.min.css">
+<link rel="stylesheet" href="risorse/lib_photoswipe.min.css">
+<link rel="stylesheet" href="risorse/lib_monaco.min.css">
+<link rel="stylesheet" href="risorse/lib_tabler.min.css">
+<link rel="stylesheet" href="risorse/css_compiled_css_glpi.min.css">
+<link rel="stylesheet" href="risorse/css_compiled_css_core_palettes.min.css">
+<style> </style>
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class=" vertical-layout  central">
+<p class="demo-barra"><span><strong>Demo in sola lettura.</strong> Azienda e richieste inventate, situazione all'11 dicembre 2026.</span> <a href="https://github.com/IlCivez/glpi-helpdesk">Come è configurato</a></p>
+
+   <div class="skip-links">
+      <a class="visually-hidden-focusable skip-link" href="#page">Vai al contenuto principale</a>
+   </div>
+   <div class="page">
+            <aside class="navbar navbar-vertical navbar-expand-lg sticky-lg-top sidebar" data-testid="sidebar" aria-label="Barra laterale">
+         <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-label="Attiva/disattiva la navigazione" id="apri-menu" aria-expanded="false">
+               <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+            <a href="index.html" accesskey="1" title="Pagina principale" class="navbar-brand">
+               <span class="glpi-logo"></span>
+               <span class="visually-hidden">Pagina principale</span>
+            </a>
+                           <span class="d-none d-lg-inline-block">
+               </span>
+                                          <div class="d-lg-none">
+<div class="btn-group">
+         </div>
+               </div>
+                           <nav class="collapse navbar-collapse" id="navbar-menu" aria-label="Navigazione principale" tabindex="-1">
+                   <span class="d-inline-block d-lg-none ms-2">
+                   </span>
+<ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="index.html"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i><span class="menu-label">Chiamate aperte</span></a></li><li class="nav-item"><a class="nav-link" href="tutte.html"><i class="ti ti-list me-1" aria-hidden="true"></i><span class="menu-label">Tutte le chiamate</span></a></li><li class="nav-item"><a class="nav-link" href="cruscotto.html"><i class="ti ti-dashboard me-1" aria-hidden="true"></i><span class="menu-label">Cruscotto</span></a></li><li class="nav-item"><a class="nav-link" href="statistiche.html"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i><span class="menu-label">Statistiche</span></a></li><li class="nav-item active"><a class="nav-link active" href="regole.html" aria-current="page"><i class="ti ti-book me-1" aria-hidden="true"></i><span class="menu-label">Regole</span></a></li><li class="nav-item"><a class="nav-link" href="tempi.html"><i class="ti ti-clock me-1" aria-hidden="true"></i><span class="menu-label">Tempi di risposta</span></a></li><li class="nav-item"><a class="nav-link" href="categorie.html"><i class="ti ti-tags me-1" aria-hidden="true"></i><span class="menu-label">Categorie</span></a></li><li class="nav-item"><a class="nav-link" href="guida-1.html"><i class="ti ti-lifebuoy me-1" aria-hidden="true"></i><span class="menu-label">Guide</span></a></li></ul>
+                                                      <p class="text-start">
+                  </p>
+               </nav>
+                     </div>
+      </aside>
+      <header class="navbar d-print-none sticky-lg-top shadow-sm navbar-light navbar-expand-md" data-testid="main-header" role="banner">
+                  <div class="header-container container-fluid flex-xl-nowrap pe-xl-0 ">
+<nav aria-label="Percorso di navigazione">
+   <ol class="breadcrumb breadcrumb-alternate pe-1 pe-sm-3">
+      <li class="breadcrumb-item text-truncate">
+      <a href="index.html" class="d-inline-flex align-items-center gap-1">
+            <i class="ti ti-home-2" aria-hidden="true"></i>
+            Pagina principale
+         </a>
+      </li>
+            <li class="breadcrumb-item text-truncate">
+      <a class="d-inline-flex align-items-center gap-1 demo-off" aria-disabled="true" tabindex="-1">
+                            <i class="ti ti-shield-check" aria-hidden="true"></i>
+                        Amministrazione
+         </a>
+      </li>
+                                       <li class="breadcrumb-item text-truncate">
+            <a class="d-inline-flex align-items-center gap-1 demo-off" aria-disabled="true" tabindex="-1">
+                                  <i class="ti ti-book" aria-hidden="true"></i>
+                              Regole
+            </a>
+         </li>
+                  <li class="breadcrumb-item text-truncate">
+            <a href="regole.html" class="d-inline-flex align-items-center gap-1" aria-current="page" data-bs-toggle="tooltip" data-bs-placement="bottom">
+                              Regole per le...
+            </a>
+         </li>
+         </ol>
+</nav>
+                <div class="ms-lg-auto d-none d-lg-block flex-grow-1 flex-lg-grow-0">
+                </div>
+            <div class="ms-md-4 d-none d-lg-block">
+<div class="btn-group">
+         </div>
+            </div>
+         </div>
+      </header>
+      <div class="page-wrapper mb-0">
+         <div class="page-body container-fluid ">
+            <main role="main" id="page" class="legacy" tabindex="-1">
+<div class="d-flex flex-column"><div class="row">
+<div class="col"><div class="row"><div class="col"><div class="d-flex card-tabs flex-column horizontal"><ul class="nav nav-tabs flex-row d-none d-md-flex" id="tabspanel" role="tablist">
+                        <li class="nav-item " role="presentation">
+                            <a class="nav-link justify-content-between d-none active demo-off" data-bs-target="#tab-RuleCollection_2-1114577875" aria-label="Regole locali: Arredi Esempio Srl" aria-selected="true" role="tab" aria-disabled="true" tabindex="-1"><span class="d-flex align-items-center"><i class="ti ti-square bs-invisible me-2" aria-hidden="true"></i>Regole locali: Arredi Esempio Srl</span></a>
+                        </li>
+                    </ul><select class="form-select border-2 rounded-0 rounded-top d-md-none mb-2" id="tabspanel-select" aria-label="Select a tab" disabled=""><option value="0" selected="">Regole locali: Arredi Esempio Srl</option></select><div class="tab-content p-2 flex-grow-1 card " style="min-height: 150px"><div data-glpi-tab-content="" class="tab-pane fade show active" role="tabpanel" id="tab-RuleCollection_2-1114577875">
+<div class="alert alert-info">
+         <span>Il motore eseguirà tutte le regole per cui il criterio è soddisfatto.</span>
+      <br>
+         <span>Il motore passerà il risultato di ogni regola alla regola successiva per cui è soddisfatto il criterio.</span>
+      <br>
+            <span>Le regole sono condizionali e si basano su un tipo di azione.</span>
+   </div>
+                                <div class="d-flex justify-content-center">
+   <div class="form-field row align-items-center col-12 col-sm-6  mb-2" data-testid="form-field-condition">
+    <label class="col-form-label col-xxl-5 text-xxl-end " for="dropdown_condition496449865">
+        Regole usate per
+            </label>
+            <div class="col-xxl-7  field-container">
+               <select name="condition" id="dropdown_condition496449865" style="width: 100%" class="form-select select2-hidden-accessible" size="1" data-select2-id="select2-data-dropdown_condition496449865" tabindex="-1" aria-hidden="true" disabled=""><option value="1">Aggiungi</option><option value="2">Aggiorna</option><option value="3" selected="" data-select2-id="select2-data-6-lobp">Aggiungi / Aggiorna</option></select><span class="select2 select2-container select2-container--default" dir="undefined" data-select2-id="select2-data-5-py62" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-dropdown_condition496449865-container" aria-controls="select2-dropdown_condition496449865-container"><span class="select2-selection__rendered" id="select2-dropdown_condition496449865-container" role="textbox" aria-readonly="true" title="⁨Aggiungi / Aggiorna⁩"><span>Aggiungi / Aggiorna</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+      </div>
+   </div>
+                </div>
+<div class="flex-grow-1 d-flex flex-wrap flex-md-nowrap  align-items-center justify-content-between mb-2 search-pager">
+                        <span class="search-limit d-none d-md-block">
+                                                            <select id="list_limit1183719645" class="form-select form-select-sm mx-1 d-inline-block w-auto search-limit-dropdown" name="list_limit" aria-labelledby="list_limit1183719645_label" disabled="">
+         <option value="5">
+         5
+      </option>
+         <option value="10">
+         10
+      </option>
+         <option value="15">
+         15
+      </option>
+         <option value="20" selected="">
+         20
+      </option>
+         <option value="30">
+         30
+      </option>
+         <option value="40">
+         40
+      </option>
+         <option value="50">
+         50
+      </option>
+         <option value="100">
+         100
+      </option>
+         <option value="150">
+         150
+      </option>
+         <option value="200">
+         200
+      </option>
+         <option value="250">
+         250
+      </option>
+         <option value="500">
+         500
+      </option>
+         <option value="750">
+         750
+      </option>
+         <option value="1000">
+         1000
+      </option>
+         <option value="2000">
+         2000
+      </option>
+         <option value="3000">
+         3000
+      </option>
+         <option value="4000">
+         4000
+      </option>
+         <option value="4990">
+         4990
+      </option>
+         <option value="5000">
+         5000
+      </option>
+         <option value="10000">
+         10000
+      </option>
+         <option value="9999999">
+         9999999
+      </option>
+   </select>
+                <span id="list_limit1183719645_label">righe / pagina</span>
+            </span>
+                <span class="search-limit d-block d-md-none">
+                                                            <select id="list_limit1183719645_short_display" class="form-select form-select-sm mx-1 d-inline-block w-auto search-limit-dropdown" name="list_limit" disabled="">
+         <option value="5">
+         5
+      </option>
+         <option value="10">
+         10
+      </option>
+         <option value="15">
+         15
+      </option>
+         <option value="20" selected="">
+         20
+      </option>
+         <option value="30">
+         30
+      </option>
+         <option value="40">
+         40
+      </option>
+         <option value="50">
+         50
+      </option>
+         <option value="100">
+         100
+      </option>
+         <option value="150">
+         150
+      </option>
+         <option value="200">
+         200
+      </option>
+         <option value="250">
+         250
+      </option>
+         <option value="500">
+         500
+      </option>
+         <option value="750">
+         750
+      </option>
+         <option value="1000">
+         1000
+      </option>
+         <option value="2000">
+         2000
+      </option>
+         <option value="3000">
+         3000
+      </option>
+         <option value="4000">
+         4000
+      </option>
+         <option value="4990">
+         4990
+      </option>
+         <option value="5000">
+         5000
+      </option>
+         <option value="10000">
+         10000
+      </option>
+         <option value="9999999">
+         9999999
+      </option>
+   </select>
+        </span>
+            <p class="m-0 text-muted d-none d-md-block page-infos">
+            Visualizzazione da 1 a 11 di 11 righe
+        </p>
+        <p class="m-0 text-muted d-block d-md-none text-nowrap ms-2 page-infos">
+            1-11/11
+        </p>
+    <ul class="pagination m-0 mt-sm-2 mt-md-0 align-items-center ">
+            </ul>
+</div>
+    <div class="table-responsive " id="massRuleTicketCollection1846297287">
+                    <div class="mb-2">
+                <a role="button" data-bs-placement="bottom" class="btn btn-sm btn-outline-secondary me-2 demo-off" aria-disabled="true" tabindex="-1"><i class="ti ti-corner-left-down mt-1" style="margin-left: -2px;" aria-hidden="true"></i><span>Azioni</span></a>            </div>
+                <table id="rulelist" class="table table-striped table-hover card-table" aria-label="">
+            <thead>
+                                                                                                <tr>
+                        <th colspan="9">                                                        Regole per le chiamate
+                                                    </th>                    </tr>
+                                                    <tr>
+                                                    <th scope="col" style="width: 30px;">
+                                <div>
+                                    <input class="form-check-input massive_action_checkbox" type="checkbox" id="checkall_massRuleTicketCollection1846297287" value="" aria-label="Seleziona tutto" disabled="">
+                                </div>
+                            </th>
+                            <th scope="col">
+                                                                <span>Nome</span>
+                                                            </th>
+                            <th scope="col">
+                                                                <span>Descrizione</span>
+                                                            </th>
+                            <th scope="col">
+                                                                <span>Usa regola per</span>
+                                                            </th>
+                            <th scope="col">
+                                                                <span>Criteri</span>
+                                                            </th>
+                            <th scope="col">
+                                                                <span>Azioni</span>
+                                                            </th>
+                            <th scope="col">
+                                                                <span>Attivo</span>
+                                                            </th>
+                            <th scope="col">
+                                                                <span>Posizione</span>
+                                                            </th>
+                            <th scope="col">
+                                                                <span></span>
+                                                            </th>
+                                           </tr>
+                                            </thead>
+            <tbody aria-dropeffect="move">
+                                                                                    <tr class="  " data-itemtype="RuleTicket" data-id="82" role="option" aria-grabbed="false">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[RuleTicket][82]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a data-bs-placement="bottom" class="demo-off" aria-disabled="true" tabindex="-1">Ticket location from item</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Aggiungi
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">Posizione<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>non esiste<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Sì</span><br><span class="glpi-badge mb-1">Posizione dell'elemento<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>esiste<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Sì</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">Posizione<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Copia da elemento<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Sì</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-circle-filled text-danger" title="La regola non è attiva" aria-hidden="true"></i><span class="visually-hidden">La regola non è attiva</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="badge">1</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-grip-horizontal grip-rule cursor-grab" aria-hidden="true" draggable="true"></i>
+                                                                            </td>
+                                                                                                                </tr>
+                                                                    <tr class="  " data-itemtype="RuleTicket" data-id="83" role="option" aria-grabbed="false">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[RuleTicket][83]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a data-bs-placement="bottom" class="demo-off" aria-disabled="true" tabindex="-1">Ticket location from user</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Aggiungi
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">Posizione<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>non esiste<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Sì</span><br><span class="glpi-badge mb-1">Posizione del richiedente<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>esiste<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Sì</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">Posizione<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Copia da utente<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Sì</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-circle-filled text-danger" title="La regola non è attiva" aria-hidden="true"></i><span class="visually-hidden">La regola non è attiva</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="badge">2</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-grip-horizontal grip-rule cursor-grab" aria-hidden="true" draggable="true"></i>
+                                                                            </td>
+                                                                                                                </tr>
+                                                                    <tr class="  " data-itemtype="RuleTicket" data-id="96" role="option" aria-grabbed="false">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[RuleTicket][96]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a href="regola-96.html" data-bs-toggle="tooltip" data-bs-placement="bottom">ERP → Applicativi</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Aggiungi
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">Categoria<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>sotto<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>ERP (Arredi Esempio Srl)</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">Gruppo tecnico<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Assegna<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Applicativi</span><br><span class="glpi-badge mb-1">Ritardo nella presa in carico<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Non calcolare<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Sì</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-circle-filled text-success" title="La regola è attiva" aria-hidden="true"></i><span class="visually-hidden">La regola è attiva</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="badge">3</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-grip-horizontal grip-rule cursor-grab" aria-hidden="true" draggable="true"></i>
+                                                                            </td>
+                                                                                                                </tr>
+                                                                    <tr class="  " data-itemtype="RuleTicket" data-id="97" role="option" aria-grabbed="false">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[RuleTicket][97]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a href="regola-97.html" data-bs-toggle="tooltip" data-bs-placement="bottom">CRM → Applicativi</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Aggiungi
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">Categoria<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>sotto<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>CRM (Arredi Esempio Srl)</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">Gruppo tecnico<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Assegna<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Applicativi</span><br><span class="glpi-badge mb-1">Ritardo nella presa in carico<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Non calcolare<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Sì</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-circle-filled text-success" title="La regola è attiva" aria-hidden="true"></i><span class="visually-hidden">La regola è attiva</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="badge">4</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-grip-horizontal grip-rule cursor-grab" aria-hidden="true" draggable="true"></i>
+                                                                            </td>
+                                                                                                                </tr>
+                                                                    <tr class="  " data-itemtype="RuleTicket" data-id="98" role="option" aria-grabbed="false">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[RuleTicket][98]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a href="regola-98.html" data-bs-toggle="tooltip" data-bs-placement="bottom">Migliorie → Applicativi</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Aggiungi
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">Categoria<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>sotto<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Migliorie (Arredi Esempio Srl)</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">Gruppo tecnico<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Assegna<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Applicativi</span><br><span class="glpi-badge mb-1">Ritardo nella presa in carico<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Non calcolare<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Sì</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-circle-filled text-success" title="La regola è attiva" aria-hidden="true"></i><span class="visually-hidden">La regola è attiva</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="badge">5</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-grip-horizontal grip-rule cursor-grab" aria-hidden="true" draggable="true"></i>
+                                                                            </td>
+                                                                                                                </tr>
+                                                                    <tr class="  " data-itemtype="RuleTicket" data-id="99" role="option" aria-grabbed="false">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[RuleTicket][99]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a href="regola-99.html" data-bs-toggle="tooltip" data-bs-placement="bottom">Accessi → Primo livello</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Aggiungi
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">Categoria<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>sotto<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Accessi (Arredi Esempio Srl)</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">Gruppo tecnico<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Assegna<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Primo livello</span><br><span class="glpi-badge mb-1">Ritardo nella presa in carico<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Non calcolare<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Sì</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-circle-filled text-success" title="La regola è attiva" aria-hidden="true"></i><span class="visually-hidden">La regola è attiva</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="badge">6</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-grip-horizontal grip-rule cursor-grab" aria-hidden="true" draggable="true"></i>
+                                                                            </td>
+                                                                                                                </tr>
+                                                                    <tr class="  " data-itemtype="RuleTicket" data-id="100" role="option" aria-grabbed="false">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[RuleTicket][100]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a href="regola-100.html" data-bs-toggle="tooltip" data-bs-placement="bottom">Postazione → Primo livello</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Aggiungi
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">Categoria<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>sotto<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Postazione (Arredi Esempio Srl)</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">Gruppo tecnico<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Assegna<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Primo livello</span><br><span class="glpi-badge mb-1">Ritardo nella presa in carico<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Non calcolare<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Sì</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-circle-filled text-success" title="La regola è attiva" aria-hidden="true"></i><span class="visually-hidden">La regola è attiva</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="badge">7</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-grip-horizontal grip-rule cursor-grab" aria-hidden="true" draggable="true"></i>
+                                                                            </td>
+                                                                                                                </tr>
+                                                                    <tr class="  " data-itemtype="RuleTicket" data-id="101" role="option" aria-grabbed="false">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[RuleTicket][101]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a href="regola-101.html" data-bs-toggle="tooltip" data-bs-placement="bottom">Priorità Molto alta: tempi</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Aggiungi
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">Priorità<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>è uguale a<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Molto alta</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">SLA Tempo di presa in carico<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Assegna<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Molto alta: presa in carico in 1 ora</span><br><span class="glpi-badge mb-1">SLA Tempo di risoluzione<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Assegna<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Molto alta: soluzione in 4 ore</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-circle-filled text-success" title="La regola è attiva" aria-hidden="true"></i><span class="visually-hidden">La regola è attiva</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="badge">8</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-grip-horizontal grip-rule cursor-grab" aria-hidden="true" draggable="true"></i>
+                                                                            </td>
+                                                                                                                </tr>
+                                                                    <tr class="  " data-itemtype="RuleTicket" data-id="102" role="option" aria-grabbed="false">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[RuleTicket][102]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a href="regola-102.html" data-bs-toggle="tooltip" data-bs-placement="bottom">Priorità Alta: tempi</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Aggiungi
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">Priorità<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>è uguale a<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Alta</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">SLA Tempo di presa in carico<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Assegna<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Alta: presa in carico in 2 ore</span><br><span class="glpi-badge mb-1">SLA Tempo di risoluzione<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Assegna<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Alta: soluzione in 8 ore</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-circle-filled text-success" title="La regola è attiva" aria-hidden="true"></i><span class="visually-hidden">La regola è attiva</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="badge">9</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-grip-horizontal grip-rule cursor-grab" aria-hidden="true" draggable="true"></i>
+                                                                            </td>
+                                                                                                                </tr>
+                                                                    <tr class="  " data-itemtype="RuleTicket" data-id="103" role="option" aria-grabbed="false">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[RuleTicket][103]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a href="regola-103.html" data-bs-toggle="tooltip" data-bs-placement="bottom">Priorità Media: tempi</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Aggiungi
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">Priorità<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>è uguale a<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Media</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">SLA Tempo di presa in carico<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Assegna<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Media: presa in carico in 4 ore</span><br><span class="glpi-badge mb-1">SLA Tempo di risoluzione<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Assegna<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Media: soluzione in 24 ore</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-circle-filled text-success" title="La regola è attiva" aria-hidden="true"></i><span class="visually-hidden">La regola è attiva</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="badge">10</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-grip-horizontal grip-rule cursor-grab" aria-hidden="true" draggable="true"></i>
+                                                                            </td>
+                                                                                                                </tr>
+                                                                    <tr class="border-transparent  " data-itemtype="RuleTicket" data-id="104" role="option" aria-grabbed="false">
+                                                            <td style="width: 10px">
+                                                                                                                        <input class="form-check-input massive_action_checkbox" type="checkbox" data-glpicore-ma-tags="common" value="1" aria-label="Seleziona un elemento" name="item[RuleTicket][104]" disabled="">
+                                                                                                            </td>
+                                                                                                                                                                                                    <td colspan="1" aria-label="">
+                                                                                    <a href="regola-104.html" data-bs-toggle="tooltip" data-bs-placement="bottom">Priorità Bassa: tempi</a>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    Aggiungi
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">Priorità<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>è uguale a<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Bassa</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="glpi-badge mb-1">SLA Tempo di presa in carico<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Assegna<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Bassa: presa in carico in 8 ore</span><br><span class="glpi-badge mb-1">SLA Tempo di risoluzione<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Assegna<i class="ti ti-caret-right-filled mx-1" aria-hidden="true"></i>Bassa: soluzione in 40 ore</span><br>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-circle-filled text-success" title="La regola è attiva" aria-hidden="true"></i><span class="visually-hidden">La regola è attiva</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <span class="badge">11</span>
+                                                                            </td>
+                                                                                                                                                                                                        <td colspan="1" aria-label="">
+                                                                                    <i class="ti ti-grip-horizontal grip-rule cursor-grab" aria-hidden="true" draggable="true"></i>
+                                                                            </td>
+                                                                                                                </tr>
+                                                </tbody>
+                    </table>
+    </div>
+            <div class="ms-auto d-inline-flex align-items-center d-none d-md-block my-2">
+            Entrate da mostrare:
+                                                            <select id="list_limit2023282644" class="form-select form-select-sm mx-1 d-inline-block w-auto " name="list_limit" disabled="">
+         <option value="5">
+         5
+      </option>
+         <option value="10">
+         10
+      </option>
+         <option value="15">
+         15
+      </option>
+         <option value="20" selected="">
+         20
+      </option>
+         <option value="30">
+         30
+      </option>
+         <option value="40">
+         40
+      </option>
+         <option value="50">
+         50
+      </option>
+         <option value="100">
+         100
+      </option>
+         <option value="150">
+         150
+      </option>
+         <option value="200">
+         200
+      </option>
+         <option value="250">
+         250
+      </option>
+         <option value="500">
+         500
+      </option>
+         <option value="750">
+         750
+      </option>
+         <option value="1000">
+         1000
+      </option>
+         <option value="2000">
+         2000
+      </option>
+         <option value="3000">
+         3000
+      </option>
+         <option value="4000">
+         4000
+      </option>
+         <option value="4990">
+         4990
+      </option>
+         <option value="5000">
+         5000
+      </option>
+         <option value="10000">
+         10000
+      </option>
+         <option value="9999999">
+         9999999
+      </option>
+   </select>
+        </div>
+                        <div class="d-flex justify-content-center">
+                                    <button type="button" class="btn btn-ghost-danger mx-1 demo-off" data-bs-target="#reset_rules" aria-disabled="true" tabindex="-1">
+                        Reset regole
+                    </button>
+<!-- Modal -->
+                                <button type="button" class="btn btn-primary mx-1 demo-off" data-bs-target="#allruletest" aria-disabled="true" tabindex="-1"><i class="ti ti-stethoscope" aria-hidden="true"></i> <span>Verifica motore di regole</span></button>
+                                            </div><div class="mb-2"></div></div></div></div></div></div></div></div>
+            </div></main>          </div>       </div>    </div>
+
+<div class="demo-avviso" role="status" hidden>Nella demo questa funzione è spenta.</div>
+<script src="demo.js"></script>
+</body>
+</html>
